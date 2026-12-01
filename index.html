@@ -133,6 +133,7 @@
                     <div class="flex flex-wrap gap-1.5 items-center">
                         <span class="text-xs font-bold text-amber-700 mr-1">快速搜尋熱詞：</span>
                         <button onclick="quickSearch('生合成')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-950 px-2.5 py-1 rounded-lg font-semibold transition">🧬 生合成前驅物</button>
+                        <button onclick="quickSearch('四級銨')" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-950 px-2.5 py-1 rounded-lg font-semibold transition">⚡ 四級氮/四級銨</button>
                         <button onclick="quickSearch('中藥典')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg font-semibold transition">中藥典限量</button>
                         <button onclick="quickSearch('C-glycoside')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg font-semibold transition">C-glycoside</button>
                         <button onclick="quickSearch('炮製')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg font-semibold transition">炮製/典籍</button>
@@ -367,6 +368,7 @@
                             <tr><td class="p-3 font-bold">Isoquinoline</td><td class="p-3">Tyrosine / Dopamine</td><td class="p-3">Morphine、Emetine、Hydrastine、Berberine、Tubocurarine</td></tr>
                             <tr><td class="p-3 font-bold">Indole</td><td class="p-3">Tryptophan + Secologanin</td><td class="p-3">Reserpine、Vinblastine、Strychnine、Physostigmine、Ergot</td></tr>
                             <tr><td class="p-3 font-bold">Purine 氮來源</td><td class="p-3">Aspartic acid、Glutamine、Glycine (非 Serine)</td><td class="p-3">Caffeine (1,3,7)、Theophylline (1,3)、Theobromine (3,7)</td></tr>
+                            <tr class="bg-purple-50/60"><td class="p-3 font-bold text-purple-900">四級氮 (四級銨鹽)<br>Quaternary N⁺</td><td class="p-3">Tyrosine 衍生物（原小檗鹼、苯並菲啶、雙苄基異喹啉）或毒蕈</td><td class="p-3 font-bold text-purple-950">Tubocurarine（箭毒）、Berberine（小檗鹼）、Palmatine（巴馬汀）、Sanguinarine（血根鹼）、Muscarine（毒蕈鹼）</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -543,8 +545,9 @@
                 </div>
                 <button onclick="closeStructModal()" class="w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-black flex items-center justify-center">✕</button>
             </div>
-            <div class="bg-amber-50/50 rounded-xl border border-amber-200 flex items-center justify-center p-2 min-h-[260px]">
-                <canvas id="smiles-canvas" width="420" height="260" class="max-w-full h-auto"></canvas>
+            <div class="bg-white rounded-xl border border-stone-200 flex items-center justify-center p-3 min-h-[320px]">
+                <canvas id="smiles-canvas" width="520" height="330" class="max-w-full h-auto"></canvas>
+                <div id="custom-struct-svg" class="hidden w-full flex items-center justify-center"></div>
                 <div id="smiles-fallback" class="hidden text-center text-xs text-amber-800 p-4">無法載入 2D 結構繪圖引擎，請確認網路連線。</div>
             </div>
             <div id="modal-struct-sar" class="text-xs sm:text-sm bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-950 leading-relaxed"></div>
@@ -584,16 +587,19 @@
             digitoxigenin: {
                 title: "Digitoxigenin（毛地黃苷元，Cardenolide）",
                 smiles: "C[C@]12CC[C@H](O)C[C@@H]1CC[C@@H]3[C@@H]2CC[C@]4(C)[C@H](C5=CC(=O)OC5)CC[C@]34O",
+                noTerminalCarbons: true,
                 sar: "【SAR 核心】23 碳骨架，A/B/C/D 環呈 cis-trans-cis 連接；C-3 β-OH、C-14 β-OH（必備）、C-17 β-五員單不飽和內酯環。"
             },
             ouabain: {
                 title: "Ouabagenin（毒毛旋花子苷元 G）",
                 smiles: "C[C@]12[C@@H](O)C[C@H]3[C@@H]([C@]1(O)CC[C@@H]2C4=CC(=O)OC4)CC[C@@]5(O)C[C@@H](O)C[C@H](O)[C@]35CO",
+                noTerminalCarbons: true,
                 sar: "【藥動重點】含有多組極性羥基 (-OH)，水溶性極高、口服吸收差，臨床上可作靜脈注射使用。"
             },
             bufalin: {
                 title: "Bufalin（蟾毒靈，Bufadienolide 骨架代表）",
                 smiles: "C[C@]12CC[C@H](O)C[C@@H]1CC[C@@H]3[C@@H]2CC[C@]4(C)[C@H](C5=COC(=O)C=C5)CC[C@]34O",
+                noTerminalCarbons: true,
                 sar: "【SAR 核心】24 碳骨架，C-17 接六員雙不飽和內酯環 (α-pyrone)，代表生藥為海蔥 (Squill) 與黑藜蘆。"
             },
             aloin: {
@@ -614,6 +620,7 @@
             glycyrrhetic: {
                 title: "Glycyrrhetic acid（甘草次酸，五環三萜）",
                 smiles: "CC1(C)[C@@H](O)CC[C@@]2(C)[C@H]1CC[C@]3(C)[C@@H]2C(=O)C=C4[C@@H]5C[C@@](C)(C(=O)O)CC[C@]5(C)CC[C@]34C",
+                noTerminalCarbons: true,
                 sar: "【結構重點】屬 β-amyrin 型五環三萜。甘草甜素 (Glycyrrhizin) 水解去掉 2 分子 glucuronic acid 成為甘草次酸後即失去甜味。"
             },
             amygdalin: {
@@ -662,9 +669,42 @@
                 sar: "【考點】前驅物為 Lysine（形成 piperidine 環），具呼吸興奮、催吐與戒菸輔助作用。"
             },
             cocaine: {
-                title: "(-)-Cocaine（古柯鹼，Tropane 雙酯）",
+                title: "(-)-Cocaine（古柯鹼，Tropane 椅式雙酯）",
                 smiles: "COC(=O)[C@H]1[C@@H](OC(=O)C2=CC=CC=C2)C[C@@H]3CC[C@H]1N3C",
-                sar: "【水解考點】同時含苯甲酸酯與甲酯，完全水解得 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。"
+                sar: "【立體與水解考點】具 Tropane 椅式橋環構形，C-2 甲氧羰基（β-軸向）與 C-3 苯甲醯氧基（β-平伏向）皆與 N-CH₃ 橋位於同側 (cis)；完全水解得 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。",
+                customSvg: `<svg viewBox="0 0 345 198" class="w-full max-w-[330px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="345" height="198" fill="#FFFFFF"/>
+                    <!-- 頂部 CH3-N 橋 -->
+                    <text x="86" y="24" fill="#000000" font-size="16">CH<tspan dy="3" font-size="11">3</tspan></text>
+                    <line x1="91" y1="29" x2="85" y2="39" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                    <text x="75" y="55" fill="#000000" font-size="17">N</text>
+                    <!-- Tropane 椅式橋環骨架 -->
+                    <polyline points="38,118 55,90 72,85" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="88,80 105,75 144,90 166,134 126,114 82,104 38,118" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- N 到 C-1 與 C-5 的橋鍵 -->
+                    <line x1="82" y1="59" x2="82" y2="104" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="90" y1="58" x2="105" y2="75" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                    <!-- C-2 β-軸向甲氧羰基 -COOCH3 -->
+                    <line x1="126" y1="114" x2="126" y2="68" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="124" y1="69" x2="110" y2="54" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="128" y1="66" x2="114" y2="51" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="100" y="50" fill="#000000" font-size="14">O</text>
+                    <line x1="126" y1="68" x2="147" y2="56" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                    <text x="150" y="60" fill="#000000" font-size="14">OCH<tspan dy="3" font-size="10.5">3</tspan></text>
+                    <!-- C-3 β-平伏向苯甲醯氧基 -O-CO-Ph -->
+                    <line x1="166" y1="134" x2="194" y2="141" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                    <text x="197" y="147" fill="#000000" font-size="15">O</text>
+                    <polyline points="211,141 234,128 260,143" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="231" y1="128" x2="231" y2="103" stroke="#000000" stroke-width="1.9" stroke-linecap="round"/>
+                    <line x1="237" y1="128" x2="237" y2="103" stroke="#000000" stroke-width="1.9" stroke-linecap="round"/>
+                    <text x="228" y="99" fill="#000000" font-size="15">O</text>
+                    <!-- 苯環 -->
+                    <polygon points="260,143 284,129 308,143 308,171 284,185 260,171" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="266" y1="146.5" x2="284" y2="136" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <line x1="302" y1="146.5" x2="302" y2="167.5" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <line x1="284" y1="178" x2="266" y2="167.5" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <text x="12" y="186" fill="#57534E" font-size="11.5" font-weight="700">Tropane 椅式橋環 (C-2, C-3 皆為 β 順式)</text>
+                </svg>`
             },
             emetine: {
                 title: "Emetine（吐根鹼，Isoquinoline 類）",
@@ -679,17 +719,93 @@
             tubocurarine: {
                 title: "(+)-Tubocurarine（箭毒鹼，雙苄基異喹啉）",
                 smiles: "COC1=C2C=C3CCN(C)[C@H]4CC5=CC=C(OC6=C(O)C=CC(C[C@@H]7[N+](C)(C)CCC8=CC(OC)=C(O2)C=C78)=C6)C=C5OC4=C31",
-                sar: "【考點】具四級銨與三級胺結構，水溶性高、口服無效須注射，阻斷神經肌肉接合處（兔子垂頭試驗測效價）。"
+                sar: "【考點】具四級銨與三級胺結構，水溶性高、口服無效須注射，阻斷神經肌肉接合處（兔子垂頭試驗測效價）。",
+                customSvg: `<svg viewBox="0 0 340 205" class="w-full max-w-[330px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="340" height="205" fill="#FFFFFF"/>
+                    <polygon points="48,46 74,31 100,46 100,76 74,91 48,76" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <circle cx="74" cy="61" r="14" fill="none" stroke="#000000" stroke-width="1.4"/>
+                    <polyline points="100,46 128,46 138,72 118,91 100,76" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <text x="122" y="42" fill="#000000" font-size="13" font-weight="700">N<tspan dy="-4" font-size="10">+</tspan><tspan dy="4">(CH</tspan><tspan dy="3" font-size="10">3</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="10">2</tspan></text>
+                    <text x="8" y="46" fill="#000000" font-size="13">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">CO</tspan></text>
+                    <line x1="39" y1="43" x2="48" y2="46" stroke="#000000" stroke-width="1.8"/>
+                    <polyline points="48,76 34,98 48,118" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <text x="20" y="103" fill="#000000" font-size="14">O</text>
+                    <polygon points="48,118 74,118 88,141 74,164 48,164 34,141" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <circle cx="61" cy="141" r="13" fill="none" stroke="#000000" stroke-width="1.4"/>
+                    <text x="12" y="177" fill="#000000" font-size="13">HO</text>
+                    <line x1="34" y1="168" x2="48" y2="164" stroke="#000000" stroke-width="1.8"/>
+                    <polyline points="88,141 124,141 152,155" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <polyline points="152,155 174,132 204,132 214,158 192,176 164,172 152,155" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <text x="186" y="192" fill="#000000" font-size="13">N–CH<tspan dy="3" font-size="10">3</tspan></text>
+                    <polygon points="204,132 230,117 256,132 256,162 230,177 204,162" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <circle cx="230" cy="147" r="14" fill="none" stroke="#000000" stroke-width="1.4"/>
+                    <text x="264" y="168" fill="#000000" font-size="13">OCH<tspan dy="3" font-size="10">3</tspan></text>
+                    <line x1="256" y1="162" x2="262" y2="164" stroke="#000000" stroke-width="1.8"/>
+                    <text x="264" y="132" fill="#000000" font-size="13">OH</text>
+                    <line x1="256" y1="132" x2="262" y2="129" stroke="#000000" stroke-width="1.8"/>
+                    <polyline points="174,132 174,104 198,88" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <polygon points="198,88 198,58 224,43 250,58 250,88 224,103" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <circle cx="224" cy="73" r="14" fill="none" stroke="#000000" stroke-width="1.4"/>
+                    <polyline points="198,58 172,46 138,72" fill="none" stroke="#000000" stroke-width="1.8"/>
+                    <text x="164" y="45" fill="#000000" font-size="14">O</text>
+                </svg>`
             },
             vinblastine: {
                 title: "Vinblastine（長春花鹼，雙聚吲哚生物鹼）",
                 smiles: "CC[C@]1(O)C[C@@H]2CN(CCc3c([nH]c4ccccc34)[C@@](C(=O)OC)(c5cc6c(cc5OC)N(C)[C@H]7[C@](O)(C(=O)OC)[C@H](OC(C)=O)[C@]8(CC)C=CCN9CC[C@]67[C@@H]89)C2)C1",
-                sar: "【考點】由 Catharanthine（ibogane 骨架）與 Vindoline（aspidospermane 骨架）偶聯而成，抑制微管聚合阻滯有絲分裂於 M 期。"
+                sar: "【考點】由 Catharanthine（ibogane 骨架）與 Vindoline（aspidospermane 骨架）偶聯而成，抑制微管聚合阻滯有絲分裂於 M 期。",
+                customSvg: `<svg viewBox="0 0 340 215" class="w-full max-w-[330px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="340" height="215" fill="#FFFFFF"/>
+                    <polygon points="36,34 60,20 84,34 84,62 60,76 36,62" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <circle cx="60" cy="48" r="12" fill="none" stroke="#000000" stroke-width="1.3"/>
+                    <polyline points="84,34 112,42 112,68 84,62" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <text x="108" y="81" fill="#000000" font-size="12">NH</text>
+                    <polyline points="112,42 138,28 164,42 164,68 138,82 112,68" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <text x="122" y="100" fill="#000000" font-size="11.5">COOCH<tspan dy="2" font-size="9">3</tspan></text>
+                    <line x1="138" y1="82" x2="138" y2="89" stroke="#000000" stroke-width="1.7"/>
+                    <polyline points="164,42 192,28 220,42 220,70 192,84 164,68" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <text x="187" y="25" fill="#000000" font-size="12">N</text>
+                    <polyline points="220,42 248,30 274,46 266,74 238,76 220,70" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <text x="278" y="45" fill="#000000" font-size="11.5">OH</text>
+                    <text x="272" y="83" fill="#000000" font-size="11.5">C<tspan dy="2" font-size="9">2</tspan><tspan dy="-2">H</tspan><tspan dy="2" font-size="9">5</tspan></text>
+                    <line x1="164" y1="68" x2="164" y2="112" stroke="#000000" stroke-width="2.1"/>
+                    <polygon points="116,126 140,112 164,126 164,154 140,168 116,154" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <circle cx="140" cy="140" r="12" fill="none" stroke="#000000" stroke-width="1.3"/>
+                    <text x="72" y="131" fill="#000000" font-size="11.5">H<tspan dy="2" font-size="9">3</tspan><tspan dy="-2">CO</tspan></text>
+                    <line x1="106" y1="126" x2="116" y2="126" stroke="#000000" stroke-width="1.7"/>
+                    <polyline points="116,154 126,180 156,180 164,154" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <text x="95" y="191" fill="#000000" font-size="11.5">N–CH<tspan dy="2" font-size="9">3</tspan></text>
+                    <polyline points="164,126 194,116 222,130 222,160 194,174 164,154" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <polyline points="222,130 252,120 276,140 266,168 236,172 222,160" fill="none" stroke="#000000" stroke-width="1.7"/>
+                    <text x="158" y="201" fill="#000000" font-size="11.5">COOCH<tspan dy="2" font-size="9">3</tspan> / OH</text>
+                    <text x="242" y="191" fill="#000000" font-size="11.5">OAc, C<tspan dy="2" font-size="9">2</tspan><tspan dy="-2">H</tspan><tspan dy="2" font-size="9">5</tspan></text>
+                </svg>`
             },
             strychnine: {
                 title: "Strychnine（番木鱉鹼，單萜吲哚生物鹼）",
                 smiles: "O=C1C[C@H]2OCC=C3CN4CC[C@@]56[C@@H]4C[C@@H]3[C@H]2[C@H]6N1c7ccccc75",
-                sar: "【考點】阻斷脊髓抑制性神經傳導物質 Glycine 受體，引起劇烈強直性痙攣（中樞興奮毒）。"
+                sar: "【考點】阻斷脊髓抑制性神經傳導物質 Glycine 受體，引起劇烈強直性痙攣（中樞興奮毒）。",
+                customSvg: `<svg viewBox="0 0 320 205" class="w-full max-w-[310px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="320" height="205" fill="#FFFFFF"/>
+                    <polygon points="34,76 64,58 94,76 94,112 64,130 34,112" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="42" y1="80" x2="64" y2="67" stroke="#000000" stroke-width="1.7"/>
+                    <line x1="86" y1="80" x2="86" y2="108" stroke="#000000" stroke-width="1.7"/>
+                    <line x1="64" y1="121" x2="42" y2="108" stroke="#000000" stroke-width="1.7"/>
+                    <polyline points="94,76 130,86 130,120 104,115" fill="none" stroke="#000000" stroke-width="2"/>
+                    <text x="89" y="122" fill="#000000" font-size="15">N</text>
+                    <polyline points="94,126 88,158 122,174 148,150 130,120" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="87" y1="155" x2="62" y2="168" stroke="#000000" stroke-width="2"/>
+                    <line x1="91" y1="161" x2="66" y2="174" stroke="#000000" stroke-width="2"/>
+                    <text x="46" y="182" fill="#000000" font-size="15">O</text>
+                    <polyline points="130,86 158,60 194,68 198,104 166,122 130,120" fill="none" stroke="#000000" stroke-width="2"/>
+                    <text x="193" y="74" fill="#000000" font-size="15">N</text>
+                    <polyline points="158,60 172,32 204,38 202,58" fill="none" stroke="#000000" stroke-width="2"/>
+                    <polyline points="208,68 242,74 252,110 226,134 198,104" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="236" y1="81" x2="244" y2="108" stroke="#000000" stroke-width="1.8"/>
+                    <polyline points="226,134 220,164 194,174" fill="none" stroke="#000000" stroke-width="2"/>
+                    <text x="177" y="183" fill="#000000" font-size="15">O</text>
+                    <polyline points="174,174 148,150" fill="none" stroke="#000000" stroke-width="2"/>
+                </svg>`
             },
             physostigmine: {
                 title: "Physostigmine / Eserine（毒扁豆鹼）",
@@ -699,12 +815,92 @@
             ergotamine: {
                 title: "Ergotamine（麥角胺，胜肽類麥角生物鹼）",
                 smiles: "CN1C[C@H](C(=O)N[C@]2(C)O[C@@]3(O)[C@@H]4CCCN4C(=O)[C@H](Cc5ccccc5)N3C2=O)C=C6c7cccc8[nH]cc(c78)C[C@H]61",
-                sar: "【考點】由 Lysergic acid 與三胜肽環縮合而成（分子含 5 個氮原子），具血管收縮作用治療急性偏頭痛。"
+                sar: "【考點】由 Lysergic acid 與三胜肽環縮合而成（分子含 5 個氮原子），具血管收縮作用治療急性偏頭痛。",
+                customSvg: `<svg viewBox="0 0 335 178" class="w-full max-w-[330px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="335" height="178" fill="#FFFFFF"/>
+                    <polygon points="24,92 46,79 68,92 68,118 46,131 24,118" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+                    <line x1="28.5" y1="94.5" x2="46" y2="84.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="63.5" y1="94.5" x2="63.5" y2="115.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="46" y1="125.5" x2="28.5" y2="115.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="46" y1="131" x2="51" y2="147" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="43" y="160" fill="#000000" font-size="12.5">HN</text>
+                    <polyline points="63,154 80,150 89,126 68,118" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="77" y1="146" x2="84.5" y2="127" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <polyline points="68,92 90,79 112,92 112,118 89,126" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="90,79 90,53 112,40 134,53 134,70" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="112" y1="92" x2="127" y2="83" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="94.5" y1="76" x2="94.5" y2="56" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <text x="130" y="84" fill="#000000" font-size="12.5">N</text>
+                    <line x1="139" y1="87" x2="150" y2="102" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="145" y="115" fill="#000000" font-size="12">CH<tspan dy="2.5" font-size="9">3</tspan></text>
+                    <polyline points="112,40 136,26 155,37" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="134" y1="26" x2="134" y2="12" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <line x1="138" y1="26" x2="138" y2="12" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <text x="131" y="10" fill="#000000" font-size="12">O</text>
+                    <text x="157" y="44" fill="#000000" font-size="12">NH</text>
+                    <line x1="176" y1="38" x2="196" y2="32" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="196" y1="32" x2="196" y2="16" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="190" y="13" fill="#000000" font-size="12">CH<tspan dy="2.5" font-size="9">3</tspan></text>
+                    <polyline points="196,32 220,44 220,62" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="219" y1="42" x2="234" y2="32" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <line x1="221.5" y1="45.5" x2="236.5" y2="35.5" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <text x="237" y="33" fill="#000000" font-size="12">O</text>
+                    <line x1="196" y1="32" x2="184" y2="49" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="174" y="61" fill="#000000" font-size="12.5">O</text>
+                    <line x1="184" y1="64" x2="196" y2="80" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="196" y1="80" x2="213" y2="73" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="196" y1="80" x2="174" y2="80" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="154" y="84" fill="#000000" font-size="12">HO</text>
+                    <text x="215" y="75" fill="#000000" font-size="12.5">N</text>
+                    <polyline points="226,73 244,80 244,106 226,115" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="213,115 196,106 196,80" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="245" y1="104" x2="260" y2="112" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <line x1="243" y1="107.5" x2="258" y2="115.5" stroke="#000000" stroke-width="1.7" stroke-linecap="round"/>
+                    <text x="261" y="120" fill="#000000" font-size="12">O</text>
+                    <text x="215" y="123" fill="#000000" font-size="12.5">N</text>
+                    <polyline points="223,126 230,144 206,156 188,136 196,106" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="244" y1="80" x2="268" y2="66" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
+                    <polygon points="268,66 268,42 289,30 310,42 310,66 289,78" fill="none" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+                    <line x1="272.5" y1="63.5" x2="272.5" y2="44.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="289" y1="35" x2="305.5" y2="44.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="305.5" y1="63.5" x2="289" y2="73" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>`
             },
             pilocarpine: {
                 title: "(+)-Pilocarpine（毛果芸香鹼，Imidazole 類）",
                 smiles: "CC[C@H]1[C@@H](CC2=CN=CN2C)COC1=O",
-                sar: "【考點】含 Imidazole 環與 γ-lactone 內酯環，直接興奮 M 受體縮瞳治窄角型青光眼；內酯環水解開環成無活性 pilocarpic acid。"
+                sar: "【考點】含 Imidazole 環與 γ-lactone 內酯環，直接興奮 M 受體縮瞳治窄角型青光眼；內酯環水解開環成無活性 pilocarpic acid。",
+                customSvg: `<svg viewBox="0 0 320 165" class="w-full max-w-[310px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="320" height="165" fill="#FFFFFF"/>
+                    <text x="14" y="29" fill="#000000" font-size="18" font-weight="500">H<tspan dy="4" font-size="13">3</tspan><tspan dy="-4">C</tspan></text>
+                    <polyline points="54,25 84,33 96,72" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="51" y="76" fill="#000000" font-size="18">H</text>
+                    <line x1="91" y1="71" x2="88" y2="71" stroke="#000000" stroke-width="2"/>
+                    <line x1="84" y1="72" x2="84" y2="68" stroke="#000000" stroke-width="2"/>
+                    <line x1="78" y1="73" x2="78" y2="66" stroke="#000000" stroke-width="2"/>
+                    <line x1="72" y1="74" x2="72" y2="64" stroke="#000000" stroke-width="2"/>
+                    <text x="135" y="42" fill="#000000" font-size="18">H</text>
+                    <line x1="141" y1="76" x2="143" y2="76" stroke="#000000" stroke-width="2"/>
+                    <line x1="140" y1="69" x2="144" y2="69" stroke="#000000" stroke-width="2"/>
+                    <line x1="139" y1="62" x2="145" y2="62" stroke="#000000" stroke-width="2"/>
+                    <line x1="138" y1="55" x2="146" y2="55" stroke="#000000" stroke-width="2"/>
+                    <line x1="137" y1="48" x2="147" y2="48" stroke="#000000" stroke-width="2"/>
+                    <polyline points="96,72 142,84 142,126 112,137" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="96,72 74,108 91,131" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="75" y1="104" x2="49" y2="108" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="76" y1="112" x2="50" y2="116" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="29" y="121" fill="#000000" font-size="19">O</text>
+                    <text x="92" y="151" fill="#000000" font-size="19">O</text>
+                    <polyline points="142,84 176,64 210,83 213,125 242,138" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="210" y1="83" x2="238" y2="70" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <polyline points="260,74 281,97 262,131" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="218" y1="88" x2="220" y2="120" stroke="#000000" stroke-width="2.1" stroke-linecap="round"/>
+                    <line x1="272" y1="98" x2="256" y2="126" stroke="#000000" stroke-width="2.1" stroke-linecap="round"/>
+                    <text x="242" y="73" fill="#000000" font-size="19">N</text>
+                    <line x1="259" y1="56" x2="275" y2="41" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="277" y="42" fill="#000000" font-size="18">CH<tspan dy="4" font-size="13">3</tspan></text>
+                    <text x="245" y="152" fill="#000000" font-size="19">N</text>
+                </svg>`
             },
             colchicine: {
                 title: "Colchicine（秋水仙素，Tropolone 類生物鹼胺）",
@@ -722,413 +918,429 @@
                 sar: "【生合成必考】Pyridine 環來自 Aspartic acid + G3P（經 nicotinic acid）；Pyrrolidine 環來自 Ornithine。常溫液態具揮發性。"
             },
             atropine: {
-                title: "Atropine / Hyoscyamine（Tropane 骨架）",
+                title: "Atropine / Hyoscyamine（Tropane 椅式橋環構形）",
                 smiles: "CN1[C@H]2CC[C@@H]1C[C@@H](C2)OC(=O)C(CO)C3=CC=CC=C3",
-                sar: "【結構比較】前驅物 Ornithine + Phenylalanine；Scopolamine 比 Hyoscyamine 在 C-6,7 多一個環氧基 (epoxide)。"
+                sar: "【結構比較】前驅物 Ornithine + Phenylalanine；具經典 Tropane 椅式橋環（N-CH₃ 橋接 C-1 與 C-5，C-3 α-酯鍵接 Tropic acid）；Scopolamine 於 C-6,7 多一環氧基。",
+                customSvg: `<svg viewBox="0 0 280 175" class="w-full max-w-[260px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="280" height="175" fill="#FFFFFF"/>
+                    <text x="108" y="25" fill="#000000" font-size="18">CH<tspan dy="4" font-size="13">3</tspan></text>
+                    <line x1="112" y1="30" x2="106" y2="39" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="95" y="56" fill="#000000" font-size="19">N</text>
+                    <polyline points="62,115 78,88 94,83" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="108,79 124,74 162,88 184,132 146,112 103,102 62,115" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="103" y1="60" x2="103" y2="102" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="110" y1="59" x2="124" y2="74" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="184" y1="132" x2="184" y2="151" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="176" y="168" fill="#000000" font-size="16">O–Tropyl</text>
+                    <text x="12" y="166" fill="#57534E" font-size="11.5" font-weight="700">Tropane 椅式橋環</text>
+                </svg>`
             },
             quinine: {
                 title: "Quinine（奎寧，Quinoline 類）",
                 smiles: "COC1=CC2=C(C=CN=C2C=C1)[C@@H](O)[C@H]3C[C@@H]4CCN3C[C@@H]4C=C",
-                sar: "【專一檢驗】具甲氧基喹啉環與 Quinuclidine 環，Thalleioquin test 呈翠綠色；右旋立體異構物為抗心律不整藥 Quinidine。"
+                sar: "【專一檢驗】具甲氧基喹啉環與 Quinuclidine 環，Thalleioquin test 呈翠綠色；右旋立體異構物為抗心律不整藥 Quinidine。",
+                customSvg: `<svg viewBox="0 0 340 195" class="w-full max-w-[330px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="340" height="195" fill="#FFFFFF"/>
+                    <polygon points="48,76 76,60 104,76 104,108 76,124 48,108" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <line x1="55" y1="80" x2="76" y2="68" stroke="#000000" stroke-width="1.6"/>
+                    <line x1="97" y1="80" x2="97" y2="104" stroke="#000000" stroke-width="1.6"/>
+                    <line x1="76" y1="116" x2="55" y2="104" stroke="#000000" stroke-width="1.6"/>
+                    <text x="4" y="68" fill="#000000" font-size="13.5">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">CO</tspan></text>
+                    <line x1="39" y1="68" x2="48" y2="76" stroke="#000000" stroke-width="1.9"/>
+                    <polyline points="104,76 132,60 160,76 160,108 139,120" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <polyline points="124,119 104,108" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <line x1="132" y1="68" x2="153" y2="80" stroke="#000000" stroke-width="1.6"/>
+                    <text x="126" y="130" fill="#000000" font-size="15">N</text>
+                    <polyline points="160,76 190,58 220,76" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <line x1="190" y1="58" x2="190" y2="32" stroke="#000000" stroke-width="1.9"/>
+                    <text x="183" y="27" fill="#000000" font-size="14.5">OH</text>
+                    <polyline points="220,76 250,58 282,76 282,102" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <polyline points="274,114 250,128 220,110 220,76" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <polyline points="250,58 250,94 274,108" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <text x="276" y="117" fill="#000000" font-size="15">N</text>
+                    <polyline points="250,128 250,156 278,172" fill="none" stroke="#000000" stroke-width="1.9"/>
+                    <line x1="256" y1="153" x2="281" y2="167" stroke="#000000" stroke-width="1.9"/>
+                    <text x="282" y="180" fill="#000000" font-size="13.5">CH<tspan dy="3" font-size="10">2</tspan></text>
+                </svg>`
             },
             morphine: {
                 title: "Morphine（嗎啡，Phenanthrene 類異喹啉）",
                 smiles: "CN1CC[C@]23[C@H]4OC5=C(O)C=CC(=C25)C[C@H]1[C@@H]3C=C[C@@H]4O",
-                sar: "【SAR】具 C-3 酚羥基（甲基化即為 Codeine）與 C-6 醇羥基（雙乙醯化即為 Heroin）；具 C-13 四級碳接苯環。"
+                sar: "【SAR】具 C-3 酚羥基（甲基化即為 Codeine）與 C-6 醇羥基（雙乙醯化即為 Heroin）；具 C-13 四級碳接苯環。",
+                customSvg: `<svg viewBox="0 0 320 205" class="w-full max-w-[310px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="320" height="205" fill="#FFFFFF"/>
+                    <polygon points="56,56 88,38 120,56 120,92 88,110 56,92" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="63" y1="60" x2="88" y2="46" stroke="#000000" stroke-width="1.7"/>
+                    <line x1="113" y1="60" x2="113" y2="88" stroke="#000000" stroke-width="1.7"/>
+                    <line x1="88" y1="102" x2="63" y2="88" stroke="#000000" stroke-width="1.7"/>
+                    <line x1="56" y1="56" x2="34" y2="43" stroke="#000000" stroke-width="2"/>
+                    <text x="8" y="46" fill="#000000" font-size="15">HO</text>
+                    <polyline points="120,56 156,46 184,74 156,102 120,92" fill="none" stroke="#000000" stroke-width="2"/>
+                    <polyline points="120,92 142,112 120,132" fill="none" stroke="#000000" stroke-width="2"/>
+                    <text x="143" y="118" fill="#000000" font-size="15">O</text>
+                    <polyline points="120,132 156,102 192,120 192,158 156,178 120,158 120,132" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="127" y1="154" x2="156" y2="170" stroke="#000000" stroke-width="1.8"/>
+                    <line x1="120" y1="158" x2="94" y2="174" stroke="#000000" stroke-width="2"/>
+                    <text x="68" y="184" fill="#000000" font-size="15">HO</text>
+                    <polyline points="184,74 226,64 252,98 232,134 192,120" fill="none" stroke="#000000" stroke-width="2"/>
+                    <text x="249" y="104" fill="#000000" font-size="15">N</text>
+                    <line x1="263" y1="94" x2="284" y2="82" stroke="#000000" stroke-width="2"/>
+                    <text x="286" y="85" fill="#000000" font-size="14.5">CH<tspan dy="3" font-size="11">3</tspan></text>
+                </svg>`
             },
             berberine: {
-                title: "Berberine（小檗鹼，四級銨異喹啉）",
+                title: "Berberine（小檗鹼，原小檗鹼型四級銨）",
                 smiles: "COC1=C(OC)C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5",
-                sar: "【考點】黃連、黃柏、北美黃連之主要抗菌成分，具四級銨鹽結構，水溶性較一般生物鹼佳。"
+                sar: "【四級氮考點】黃連、黃柏、北美黃連之主要抗菌成分，具永久帶正電之四級銨 (N⁺) 結構，水溶性極佳、口服吸收較差。"
+            },
+            sanguinarine: {
+                title: "Sanguinarine（血根鹼，苯並菲啶型四級銨）",
+                smiles: "C[n+]1cc2c3cc4c(cc3ccc2c5c(c1)ccc6c5OCO6)OCO4",
+                sar: "【四級氮考點】苯並菲啶類 (Benzophenanthridine) 四級銨生物鹼，具 N⁺-CH₃ 陽離子與兩個亞甲二氧基，在稀酸中形成鮮明淡紅色鹽類。"
             },
             reserpine: {
-                title: "Reserpine（利血平，Indole Corynane 骨架）",
-                smiles: "COC1=CC2=C(C=C1)NC3=C2CCN4C[C@@H]5C[C@@H](OC(=O)C6=CC(OC)=C(OC)C(OC)=C6)[C@H](OC)[C@@H](C(=O)OC)[C@H]5C[C@H]34",
-                sar: "【考點】蘿芙木主成分，具 corynane 骨架與 3,4,5-trimethoxybenzoate 酯側鏈，耗竭正腎上腺素降血壓。"
+                title: "Reserpine（利血平，單萜吲哚生物鹼）",
+                smiles: "COC(=O)[C@H]1[C@H](OC(=O)c2cc(OC)c(OC)c(OC)c2)CC[C@@H]3CN4CCc5c([nH]c6cc(OC)ccc56)[C@H]4C[C@@H]13",
+                sar: "【考點】前驅物 Tryptophan + Secologanin，耗竭交感神經末梢正腎上腺素，具降血壓與鎮靜作用（易致抑鬱與胃酸分泌）。"
             },
             caffeine: {
-                title: "Caffeine（1,3,7-Trimethylxanthine）",
+                title: "Caffeine（咖啡因，1,3,7-Trimethylxanthine）",
                 smiles: "CN1C=NC2=C1C(=O)N(C)C(=O)N2C",
-                sar: "【考點】三個甲基取代使脂溶性最高、穿透 BBB 能力最強；Theophylline 為 1,3-二甲基，Theobromine 為 3,7-二甲基。"
-            },
-            baicalin: {
-                title: "Baicalein（黃芩素，黃酮類）",
-                smiles: "O=C1C=C(OC2=CC(O)=C(O)C(O)=C12)C3=CC=CC=C3",
-                sar: "【考點】唇形科黃芩主成分，清熱燥濕、瀉火解毒、安胎。"
-            },
-            tanshinone: {
-                title: "Tanshinone IIA（丹參酮 IIA，脂溶性雙萜醌）",
-                smiles: "CC1=COC2=C1C(=O)C(=O)C3=C2C=CC4=C3CCCC4(C)C",
-                sar: "【中藥典第四版】丹參脂溶性指標成分，規範含量 ≥ 0.20%；水溶性指標 Salvianolic acid B ≥ 3.0%。"
-            },
-            menthol: {
-                title: "(-)-Menthol（薄荷腦，單環單萜醇）",
-                smiles: "CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O",
-                sar: "【生合成考點】由 (-)-(4S)-Limonene 在 C-3 羥基化生成；若在 C-6 羥基化則生成綠薄荷的 Carvone。"
+                sar: "【嘌呤氮來源考點】嘌呤環四個氮原子分別來自 Aspartic acid (N-1)、Glutamine (N-3, N-9) 與 Glycine (N-7)，與 Serine 無關。"
             },
             artemisinin: {
-                title: "Artemisinin（青蒿素，倍半萜內酯）",
+                title: "Artemisinin（青蒿素，倍半萜內酯過氧化物）",
                 smiles: "C[C@@H]1CC[C@H]2[C@@H](C)C(=O)O[C@@H]3O[C@@]4(C)CC[C@@H]1[C@@]23OO4",
-                sar: "【考點】具獨特分子內過氧橋 (endoperoxide bridge) 與內酯環，抗藥性瘧疾特效藥；甲醚衍生物 Artemether 脂溶性提高。"
+                sar: "【結構必考】倍半萜內酯 (Sesquiterpene lactone)，分子內具獨特「1,2,4-三氧六環 (endoperoxide bridge)」過氧橋鍵，為抗瘧疾活性關鍵。",
+                customSvg: `<svg viewBox="0 0 310 195" class="w-full max-w-[300px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+                    <rect width="310" height="195" fill="#FFFFFF"/>
+                    <!-- 環己烷環與異丙基衍生環 -->
+                    <polygon points="56,74 88,56 120,74 120,110 88,128 56,110" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="56" y1="74" x2="34" y2="62" stroke="#000000" stroke-width="2"/>
+                    <text x="8" y="65" fill="#000000" font-size="13.5">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">C</tspan></text>
+                    <!-- 內酯環 (Lactone) -->
+                    <polyline points="88,128 88,162 122,176 150,156 150,118 120,110" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="88" y1="162" x2="64" y2="174" stroke="#000000" stroke-width="2"/>
+                    <text x="38" y="182" fill="#000000" font-size="13.5">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">C</tspan></text>
+                    <line x1="120" y1="175" x2="120" y2="191" stroke="#000000" stroke-width="1.8"/>
+                    <line x1="125" y1="175" x2="125" y2="191" stroke="#000000" stroke-width="1.8"/>
+                    <text x="148" y="164" fill="#000000" font-size="15">O</text>
+                    <!-- 右上含氧七員環與過氧橋 O-O -->
+                    <polyline points="120,74 156,56 196,74 196,112 150,118" fill="none" stroke="#000000" stroke-width="2"/>
+                    <line x1="196" y1="74" x2="222" y2="60" stroke="#000000" stroke-width="2"/>
+                    <text x="225" y="63" fill="#000000" font-size="13.5">CH<tspan dy="3" font-size="10">3</tspan></text>
+                    <!-- 關鍵過氧橋 (Endoperoxide -O-O-) -->
+                    <polyline points="120,110 148,88 172,88 196,74" fill="none" stroke="#000000" stroke-width="2.1"/>
+                    <rect x="141" y="77" width="38" height="19" fill="#FFFFFF"/>
+                    <text x="143" y="92" fill="#000000" font-size="14" font-weight="700">O–O</text>
+                    <text x="172" y="142" fill="#57534E" font-size="11.5" font-weight="700">Endoperoxide 過氧橋</text>
+                </svg>`
             },
             podophyllotoxin: {
-                title: "Podophyllotoxin（鬼臼毒素，Lignan）",
-                smiles: "COC1=CC(=CC(OC)=C1OC)[C@H]2C3=CC4=C(C=C3[C@H](O)[C@H]5COC(=O)[C@@H]25)OCO4",
-                sar: "【SAR】兩分子 coniferyl alcohol 聚合，具 trans-lactone ring（cis 型無活性）；半合成 Etoposide 抑制 Topoisomerase II。"
+                title: "Podophyllotoxin（鬼臼毒素，木脂素 Lignan）",
+                smiles: "COC1=CC(=CC(OC)=C1OC)[C@H]2[C@@H]3[C@H](COC3=O)[C@H](O)C4=CC5=C(C=C24)OCO5",
+                noTerminalCarbons: true,
+                sar: "【考點】由兩分子 C6-C3 苯丙烷單元偶聯之木脂素，外用治尖圭濕疣；半合成衍生物 Etoposide 抑制 Topoisomerase II。"
             },
             abietic: {
-                title: "Abietic acid（松香酸，雙萜樹脂酸）",
-                smiles: "CC(C)C1=CC2=CC[C@@H]3[C@](C)(CCC[C@@]3(C)C(=O)O)C2CC1",
-                sar: "【考點】松香 (Rosin) 主成分為 abietic acid 酸酐，屬純 resin（非 balsam），作硬膏硬化劑。"
+                title: "Abietic acid（松香酸，三環雙萜酸）",
+                smiles: "CC(C)C1=CC2=CC[C@@H]3[C@](C)(CCC[C@@]3(C)C(=O)O)[C@H]2CC1",
+                noTerminalCarbons: true,
+                sar: "【考點】松香 (Rosin / Colophony) 之主要成分（佔 90%），具三環雙萜共軛雙鍵與羧酸基。"
+            },
+            baicalein: {
+                title: "Baicalein（黃芩素，黃酮類苷元）",
+                smiles: "O=C1C=C(C2=CC=CC=C2)OC3=C1C(O)=C(O)C(O)=C3",
+                sar: "【考點】黃芩主含 Baicalin（黃芩苷，水解得 Baicalein + Glucuronic acid），具清熱燥濕與抗發炎作用。"
+            },
+            tanshinone: {
+                title: "Tanshinone IIA（丹參酮 IIA，鄰醌型雙萜）",
+                smiles: "CC1=COC2=C1C(=O)C(=O)C3=C2C=CC4=C3CCCC4(C)C",
+                sar: "【中藥典第四版】丹參脂溶性指標成分（≥ 0.20%），水溶性指標成分為 Salvianolic acid B（≥ 3.0%）。"
             }
         };
 
-        // ==================== 完整生藥重點資料庫 ====================
-        const HERB_DATA = [
-            // ---------- 0. 天然物生合成途徑 ----------
+        // ==================== 生藥與中藥重點百科資料庫 ====================
+        const HERB_CARDS = [
+            // ---------- 0. 生合成途徑總論 ----------
             {
-                id: "bio_acetate_malonate",
+                id: "bio_acetate",
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
-                name: "Acetate-Malonate 途徑（脂肪酸、聚酮與植物蒽醌生合成）",
-                origin: "起始單元：Acetyl-CoA；延伸單元：Malonyl-CoA（由 Acetyl-CoA + CO2 經 Biotin 依賴性酵素 Acetyl-CoA carboxylase 生成）",
-                family: "生合成總論 I（聚酮與脂質路徑）",
-                part: "細胞質脂肪酸合成酶 (FAS) 與聚酮合成酶 (PKS)",
-                constituents: "飽和/不飽和脂肪酸、前列腺素 (Prostaglandins，來自花生四烯酸 Arachidonic acid 20:4)、大環內酯抗生素 (Erythromycin)、四環黴素、灰黃黴素、植物性蒽醌",
-                use: "建構偶數碳長鏈脂肪酸與間位多酚芳香環 (Meta-hydroxylated aromatics)",
-                notes: "【必考比較】植物性蒽醌（大黃、番瀉葉、蘆薈之 Emodin）由 8 分子 Acetate 頭尾縮合，因此羥基呈「間位 (meta)」排列；茜草素 (Alizarin) 則走 Shikimic acid + MVA 途徑（無間位雙酚基）！",
+                name: "Acetate-Malonate 途徑（脂肪酸與聚酮類生合成）",
+                origin: "Acetyl-CoA + Malonyl-CoA",
+                family: "生合成代謝核心路徑",
+                part: "聚酮合酶 (PKS) / 脂肪酸合酶",
+                constituents: "1. 關鍵反應：Acetyl-CoA 經 Acetyl-CoA carboxylase（需 Biotin 生物素、ATP、CO2）羧化生成 Malonyl-CoA。\n2. 產物類型：飽和與不飽和脂肪酸、前列腺素 (Prostaglandins)、大環內酯抗生素（紅黴素）、灰黃黴素及植物性蒽醌（大黃、番瀉葉、蘆薈）。",
+                use: "理解脂質、聚酮抗生素與植物蒽醌羥基排列規律之基礎",
+                notes: "【高頻陷阱】植物蒽醌走 Acetate-Malonate 途徑，苯環上的酚羥基 (-OH) 呈「間位 (meta)」排列；茜草素 (Alizarin) 則例外走 Shikimic acid + MVA 途徑（無間位雙酚基）。",
                 structKey: null
             },
             {
-                id: "bio_mva_mep_terpenes",
+                id: "bio_mva_mep",
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
-                name: "Mevalonate (MVA) 與 MEP 途徑（萜類、固醇與強心苷生合成）",
-                origin: "MVA 途徑（細胞質）：3×Acetyl-CoA → HMG-CoA → Mevalonic acid；MEP 途徑（質體/葉綠體）：Pyruvate + G3P → DOXP → MEP",
-                family: "生合成總論 II（異戊二烯路徑）",
-                part: "基本建構單元：IPP (Isopentenyl pyrophosphate) 與 DMAPP (Dimethylallyl pyrophosphate)",
-                constituents: "GPP (C10 單萜) → FPP (C15 倍半萜) → GGPP (C20 雙萜) → Squalene (C30，兩分子 FPP 頭對頭縮合，三萜/固醇/強心苷共同前驅物) → Phytoene (C40 四萜胡蘿蔔素)",
-                use: "決定各類萜類、皂苷、強心苷與類胡蘿蔔素之碳數骨架",
-                notes: "【高頻考點】① 葉綠體合成單萜 (C10)、雙萜 (C20)、四萜 (C40) 主要走 MEP 途徑；細胞質合成倍半萜 (C15) 與三萜/固醇 (C30) 主要走 MVA 途徑。② 膽固醇與植物固醇環化中間體為 Squalene 2,3-oxide（動物生成 Lanosterol，植物生成 Cycloartenol）。",
+                name: "Mevalonate (MVA) 與 MEP 途徑（萜類與固醇生合成）",
+                origin: "IPP & DMAPP (C5 異戊二烯單元)",
+                family: "生合成代謝核心路徑",
+                part: "細胞質 (MVA) vs 葉綠體 (MEP)",
+                constituents: "1. MVA 途徑（細胞質）：3×Acetyl-CoA → HMG-CoA → Mevalonic acid（限速酶 HMG-CoA reductase）→ IPP / DMAPP。\n2. MEP / DOXP 途徑（葉綠體）：Pyruvate + Glyceraldehyde 3-phosphate (G3P) → DOXP → MEP → IPP / DMAPP。\n3. 碳鏈延長：GPP (C10 單萜) → FPP (C15 倍半萜) → GGPP (C20 雙萜) → Squalene (C30 三萜/固醇) → Phytoene (C40 四萜)。",
+                use: "揮發油萜類、皂苷、強心苷、紫杉醇與胡蘿蔔素生合成來源",
+                notes: "【高頻考點】角鯊烯 (Squalene, C30) 是由兩分子 FPP (C15) 頭對頭 (head-to-head) 縮合而成，為五環三萜皂苷與膽固醇／強心苷之共同中間體。",
                 structKey: "mevalonic"
             },
             {
-                id: "bio_shikimic_acid",
+                id: "bio_shikimic",
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
-                name: "Shikimic Acid 莽草酸途徑（苯丙烷、香豆素、木脂素與鞣質）",
-                origin: "Phosphoenolpyruvate (PEP，來自糖解) + D-Erythrose 4-phosphate (來自五碳糖磷酸途徑 PPP)",
-                family: "生合成總論 III（芳香族天然物路徑）",
-                part: "關鍵中間體：Shikimic acid → Chorismic acid → Prephenic acid → Phenylalanine / Tyrosine / Tryptophan",
-                constituents: "Phenylalanine 經 PAL (Phenylalanine ammonia-lyase) 脫氨生成 trans-Cinnamic acid (C6-C3 苯丙烷骨架)，進而生成丁香酚、香豆素 (Coumarins)、木脂素 (Lignans)、水楊酸及水解型鞣質之 Gallic acid",
-                use: "植物與微生物合成芳香族胺基酸與多元酚類之唯一主幹路徑",
-                notes: "【高頻陷阱】① 人類與動物沒有 Shikimic acid 途徑（故無法自行合成 Phe、Trp，而 Tyrosine 可由 Phe 羥基化生成）。② Gallic acid（沒食子酸）可直接由 3-dehydroshikimic acid 脫氫生成。",
+                name: "Shikimic Acid 途徑（莽草酸與苯丙烷類生合成）",
+                origin: "PEP + D-Erythrose 4-phosphate",
+                family: "生合成代謝核心路徑",
+                part: "植物與微生物特有代謝路徑",
+                constituents: "1. 起始物：Phosphoenolpyruvate (PEP，來自糖解) + D-Erythrose 4-phosphate（來自五碳糖磷酸途徑）→ Shikimic acid → Chorismic acid。\n2. 分支產物：經 Prephenic acid 生成 Phenylalanine (Phe) 與 Tyrosine (Tyr)，經 PAL 脫胺形成肉桂酸 (C6-C3)；另一支生成 Tryptophan (Trp) 與沒食子酸 (Gallic acid)。",
+                use: "香豆素、木脂素 (Lignans)、水楊酸、水解性鞣質與芳香族生物鹼來源",
+                notes: "【高頻考點】八角茴香 (Illicium verum) 富含 Shikimic acid，為抗流感藥物 Oseltamivir (Tamiflu) 之半合成起始原料。",
                 structKey: "shikimic"
             },
             {
-                id: "bio_mixed_flavonoids",
+                id: "bio_mixed",
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
-                name: "混合生合成途徑（類黃酮 C6-C3-C6、單萜吲哚生物鹼與大麻素）",
-                origin: "結合兩條以上不同生合成路徑之天然物（Shikimic acid + Acetate-Malonate 或 MVA/MEP）",
-                family: "生合成總論 IV（跨途徑縮合）",
-                part: "類黃酮、異黃酮、花青素、單萜吲哚生物鹼、大麻素",
-                constituents: "1. 類黃酮 (Flavonoids, C6-C3-C6)：A 環來自 3×Malonyl-CoA（Acetate 途徑）；B 環與三碳橋來自 p-Coumaroyl-CoA（Shikimic acid 途徑），經 Chalcone synthase 縮合為 Chalcone，再閉環成 Flavanone。\n2. 單萜吲哚/喹啉生物鹼（長春花鹼、奎寧、吐根鹼）：Tryptophan/Tyrosine (Shikimic) + Secologanin（環烯醚萜單萜，MVA/MEP 途徑）。\n3. 大麻素 (THC/CBD)：Olivetolic acid（Acetate 聚酮途徑）+ Geranyl pyrophosphate (GPP，單萜途徑)。",
-                use: "理解複雜天然物之雙重碳骨架來源",
-                notes: "【必考題型】考題常問：「下列何者之生合成同時涉及 Shikimic acid 與 Acetate-malonate 兩條途徑？」標準答案即為「類黃酮 (Flavonoids / Rutin / Quercetin / Genistein)」！",
+                name: "混合生合成途徑（類黃酮、單萜吲哚與大麻素）",
+                origin: "多途徑交匯縮合",
+                family: "生合成代謝核心路徑",
+                part: "Chalcone synthase / Strictosidine synthase",
+                constituents: "1. 類黃酮 (Flavonoids, C6-C3-C6)：A 環來自 3 分子 Malonyl-CoA（Acetate 途徑）；B 環與三碳橋來自 p-Coumaroyl-CoA（Shikimic acid 途徑），先縮合成 Chalcone（查耳酮）。\n2. 單萜吲哚生物鹼：Tryptophan（Shikimic 途徑）+ Secologanin（MEP 單萜途徑）→ Strictosidine。\n3. 大麻素 (THC / CBD)：Olivetolic acid（聚酮途徑）+ Geranyl pyrophosphate (GPP，單萜途徑)。",
+                use: "黃酮、異黃酮、花青素、長春花鹼、奎寧及大麻素生合成解析",
+                notes: "【必考題型】考題常問類黃酮 A 環與 B 環各自生合成來源：口訣「A 環 Acetate（3×Malonyl-CoA），B 環 Shikimic（C6-C3）」。",
                 structKey: "chalcone"
             },
             {
-                id: "bio_alkaloid_amino_acids",
+                id: "bio_alkaloid_precursors",
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
-                name: "生物鹼胺基酸前驅物總整理（Ornithine、Lysine、Tyr、Trp、His）",
-                origin: "五大主要胺基酸前驅物 + Purine 核苷酸途徑",
-                family: "生合成總論 V（含氮天然物路徑）",
-                part: "各類生物鹼雜環骨架",
-                constituents: "1. L-Ornithine (C4N)：Pyrrolidine 環（菸鹼 Pyrrolidine 環）、Tropane 生物鹼（Atropine、Cocaine，搭配 Phenylalanine）。\n2. L-Lysine (C5N)：Piperidine 環（Lobeline、Coniine）、Quinolizidine（Sparteine）。\n3. L-Tyrosine / L-DOPA：Isoquinoline 類（Morphine、Codeine、Berberine、Tubocurarine、Emetine）、Colchicine（搭配 Phe）、Ephedrine/Mescaline。\n4. L-Tryptophan：Indole 類（Reserpine、Strychnine、Vinblastine、Ergot、Physostigmine）與 Quinoline 類（Quinine，由單萜吲哚重排）。\n5. L-Histidine：Imidazole 類（Pilocarpine）。",
-                use: "快速判斷任意生物鹼之生合成前驅物",
-                notes: "【易錯口訣】① Nicotine（菸鹼）是雙前驅物：Pyrrolidine 環來自 Ornithine，Pyridine 環來自 Aspartic acid + G3P（Nicotinic acid）。② Quinine（奎寧）雖為 Quinoline 骨架，但前驅物是「Tryptophan + Secologanin」（非 Anthranilic acid）。",
-                structKey: "nicotine"
+                name: "生物鹼五大胺基酸前驅物與環系對應總整理",
+                origin: "Ornithine · Lysine · Phe/Tyr · Trp · Histidine",
+                family: "生合成代謝核心路徑",
+                part: "胺基酸脫羧與環化",
+                constituents: "1. Ornithine（鳥胺酸，C4N）：形成五員 Pyrrolidine 環（Nicotine 吡咯烷環、Stachydrine）及 Tropane 雙環（Atropine、Cocaine）。\n2. Lysine（離胺酸，C5N）：形成六員 Piperidine 環（Lobeline、Coniine 側鏈外之典型、Pelletierine）及 Quinolizidine（Sparteine）。\n3. Tyrosine / DOPA：形成 Isoquinoline 異喹啉（Morphine、Berberine、Tubocurarine、Emetine）及 Phenylethylamine（Ephedrine、Mescaline）。\n4. Tryptophan：形成 Indole 吲哚（Reserpine、Strychnine、Ergot）及 Quinoline 喹啉（Quinine 經重排）。\n5. Histidine：形成 Imidazole 咪唑環（Pilocarpine）。",
+                use: "快速判定各類生物鹼之生合成起始胺基酸",
+                notes: "【易混淆陷阱】Coniine（毒芹鹼）雖具 piperidine 環，但其生合成走「Acetate 聚酮途徑」（4 分子 Acetyl-CoA + 氨），非來自 Lysine！",
+                structKey: null
             },
 
             // ---------- 1. 多醣與樹膠 ----------
             {
-                id: "inulin_sources",
+                id: "inulin",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "菊糖 (Inulin) 與菊科多醣來源",
-                origin: "牛蒡 (Lappa)、菊苣 (Chicory)、紫錐菊 (Echinacea)、桔梗 (Platycodon)",
-                family: "菊科 Asteraceae（桔梗為桔梗科 Campanulaceae）",
-                part: "根部 / 地下部",
-                constituents: "Inulin（果聚醣 Fructan，β-2,1 鍵結之 D-fructose 聚合物）",
-                use: "評估腎絲球過濾率 (GFR)、益生元",
-                notes: "【高頻陷阱】大頭菜 (Kohlrabi，十字花科) 不含菊糖！菊糖對酸極不穩定，易水解為果糖。",
-                structKey: null
-            },
-            {
-                id: "dextran",
-                cat: "polysaccharide",
-                catLabel: "1. 多醣與樹膠",
-                name: "右旋糖酐 (Dextran)",
-                origin: "由細菌 Leuconostoc mesenteroides 發酵蔗糖合成",
-                family: "微生物發酵產物",
-                part: "胞外多醣",
-                constituents: "α-1,6 鍵結之 glucan（主鏈 α-1,6，支鏈 α-1,3/1,4）",
-                use: "代用血漿 (Plasma expander)，用於休克或失血時擴充血容積",
-                notes: "【重點】Dextran 為 α-1,6 glucan（非 β-glucan，亦非植物直接抽提）；另有半合成支鏈澱粉衍生物 Hetastarch 亦作代用血漿。",
+                name: "菊糖 (Inulin)",
+                origin: "菊科植物塊根（牛蒡、菊苣、紫錐菊、桔梗）",
+                family: "菊科 Asteraceae / 桔梗科",
+                part: "地下塊根",
+                constituents: "由 D-fructofuranose 以 β-(2→1) 鍵結而成之聚果糖（末端接 1 分子葡萄糖）",
+                use: "益生元、腎絲球過濾率 (GFR) 測定劑",
+                notes: "【陷阱】大頭菜 (Kohlrabi，十字花科) 不含菊糖！菊糖不被人類澱粉酶水解，溶於熱水、不溶於冷水。",
                 structKey: null
             },
             {
                 id: "acacia",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "阿拉伯膠 (Acacia / Gum arabic)",
+                name: "阿拉伯膠 (Acacia / Gum Arabic)",
                 origin: "Acacia senegal",
                 family: "豆科 Fabaceae",
-                part: "樹幹與枝條之乾燥膠狀滲出物",
-                constituents: "Arabinogalactan（鈣、鎂、鉀鹽），含過氧化酶 (oxidase，加熱可破壞)",
+                part: "樹幹滲出樹膠",
+                constituents: "Arabinogalactan（阿拉伯半乳聚醣）與鈣、鎂、鉀鹽；含氧化酶 (oxidase)",
                 use: "乳化劑、懸浮劑、緩和劑 (Demulcent)",
-                notes: "【陷阱】主成分為 arabinogalactan（非 arabinoxylan）；非膨脹性瀉劑（刺梧桐膠、車前子才是膨脹性瀉劑）。",
+                notes: "【陷阱】主成分為 Arabinogalactan（非 arabinoxylan）；非膨脹性瀉劑；配伍易氧化藥物前須加熱破壞氧化酶。",
                 structKey: null
             },
             {
                 id: "tragacanth",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "西黃耆膠 (Tragacanth)",
+                name: "西黃蓍膠 (Tragacanth)",
                 origin: "Astragalus gummifer",
                 family: "豆科 Fabaceae",
-                part: "樹幹切傷後滲出之乾燥膠狀物",
-                constituents: "水溶性 Tragacanthin (約 30%) 與水膨脹性 Bassorin (約 60–70%)",
-                use: "耐酸性最佳之天然懸浮劑、乳化劑",
-                notes: "【重點】天然樹膠中耐酸性最佳；胖大海 (Sterculiae Lychnophorae Semen) 亦含西黃耆膠黏素 bassorin。",
-                structKey: null
-            },
-            {
-                id: "karaya",
-                cat: "polysaccharide",
-                catLabel: "1. 多醣與樹膠",
-                name: "刺梧桐膠 (Karaya gum / Sterculia gum)",
-                origin: "Sterculia urens",
-                family: "梧桐科 Sterculiaceae",
-                part: "樹幹乾燥滲出物",
-                constituents: "乙醯化支鏈雜多醣（具強烈醋酸味）",
-                use: "膨脹性瀉劑、牙用黏合劑、乳化劑",
-                notes: "【陷阱】不作為製錠黏合劑 (tablet binder)！其吸水膨脹性極佳，為常用膨脹性瀉劑。",
+                part: "樹幹切傷滲出樹膠",
+                constituents: "水溶性 Tragacanthin (30–40%) + 水不溶性膨脹部分 Bassorin (60–70%)",
+                use: "懸浮劑、乳化劑、凝膠基質（耐酸性極佳）",
+                notes: "【比較】黏度為所有天然植物樹膠中最高，耐酸穩定性優於阿拉伯膠。",
                 structKey: null
             },
             {
                 id: "guar_gum",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "瓜爾膠 (Guar gum)",
+                name: "瓜爾膠 (Guar Gum)",
                 origin: "Cyamopsis tetragonolobus",
                 family: "豆科 Fabaceae",
-                part: "種子胚乳 (Endosperm) 磨碎而得",
-                constituents: "Galactomannan（半乳甘露聚醣，半乳糖：甘露糖 ≈ 1:2）",
-                use: "增稠劑、安定劑、膨脹性瀉劑、降血糖輔助",
-                notes: "【陷阱】取自種子「胚乳 (endosperm)」，陷阱選項常寫「外胚乳 (perisperm)」！",
+                part: "種子胚乳粉末",
+                constituents: "Galactomannan（半乳甘露聚醣，半乳糖與甘露糖比例約 1:2）",
+                use: "膨脹性瀉劑、增稠劑、錠劑崩散與黏合劑",
+                notes: "【比較】半乳糖側鏈比例高（1:2），故冷水溶解度與黏度皆高於刺槐豆膠。",
                 structKey: null
             },
             {
-                id: "locust_bean_gum",
+                id: "locust_bean",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "刺槐豆膠 (Locust bean gum / Carob gum)",
+                name: "刺槐豆膠 (Locust Bean Gum / Carob Gum)",
                 origin: "Ceratonia siliqua",
                 family: "豆科 Fabaceae",
-                part: "種子胚乳 (Endosperm)",
-                constituents: "Galactomannan（半乳甘露聚醣，半乳糖：甘露糖 ≈ 1:4）",
-                use: "增稠劑、食品與藥品安定劑",
-                notes: "【重點】與瓜爾膠皆取自豆科種子「胚乳 (endosperm)」，非外胚乳。",
+                part: "種子胚乳",
+                constituents: "Galactomannan（半乳甘露聚醣，半乳糖與甘露糖比例約 1:4）",
+                use: "增稠劑、穩定劑、巧克力與烘焙食品代用品",
+                notes: "【比較】半乳糖支鏈較少（1:4），須加熱始能完全水合溶解。",
                 structKey: null
             },
             {
                 id: "xanthan",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "黃原膠 (Xanthan gum)",
-                origin: "細菌 Xanthomonas campestris 發酵碳水化合物而得",
-                family: "黃單胞菌科（細菌發酵產物）",
-                part: "微生物胞外多醣",
-                constituents: "高分子量陰離子雜多醣（含 D-glucose、D-mannose、D-glucuronic acid）",
-                use: "藥品與食品懸浮劑、增稠劑（具假塑性 pseudoplastic 流動特性）",
-                notes: "【重點】常用樹膠中「唯一非豆科植物來源」者！",
-                structKey: null
-            },
-            {
-                id: "algin",
-                cat: "polysaccharide",
-                catLabel: "1. 多醣與樹膠",
-                name: "藻酸 (Algin / Sodium alginate)",
-                origin: "褐海藻 Macrocystis pyrifera（巨藻）",
-                family: "褐藻綱 Phaeophyceae",
-                part: "藻體鹼液抽提物",
-                constituents: "Alginic acid（由 D-mannuronic acid 與 L-guluronic acid 組成之線性共聚物）",
-                use: "懸浮劑、錠劑崩散劑、制酸劑胃部漂浮層 (Alginate raft)",
-                notes: "【重點】Algin 來自「褐藻」（鹿角菜與瓊脂才是紅藻）；遇鈣離子可交聯形成凝膠。",
-                structKey: null
-            },
-            {
-                id: "carrageenan",
-                cat: "polysaccharide",
-                catLabel: "1. 多醣與樹膠",
-                name: "鹿角菜膠 (Carrageenan / Irish moss)",
-                origin: "紅海藻 Chondrus crispus、Gigartina mamillosa",
-                family: "紅藻綱 Rhodophyceae",
-                part: "乾燥藻體水抽提物",
-                constituents: "硫酸化半乳聚醣（Sulfated galactan，含較高硫酸酯基，分 κ、ι、λ 三型）",
-                use: "懸浮劑、凝膠劑、乳化安定劑（λ 型不凝膠作增稠劑）",
-                notes: "【重點】與瓊脂皆來自紅藻並以半乳糖為主，但鹿角菜膠的硫酸酯基 (sulfate ester) 含量顯著高於瓊脂。",
+                name: "黃原膠 (Xanthan Gum)",
+                origin: "Xanthomonas campestris（甘藍黑腐病黃單胞菌）",
+                family: "細菌發酵多醣",
+                part: "微生物胞外發酵產物",
+                constituents: "纖維素主鏈 (β-1,4-glucan) 接三糖側鏈（含甘露糖、葡萄糖醛酸）",
+                use: "懸浮劑、假塑性增稠劑（搖變性佳）",
+                notes: "【必考陷阱】藥用樹膠中唯一「非豆科植物」來源，而是細菌發酵製得！",
                 structKey: null
             },
             {
                 id: "agar",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "瓊脂 / 洋菜 (Agar)",
-                origin: "紅海藻 Gelidium cartilagineum（石花菜）、Gracilaria confervoides",
-                family: "紅藻綱 Rhodophyceae",
-                part: "乾燥親水性膠體抽提物",
-                constituents: "瓊脂糖 (Agarose，中性無硫酸基，具凝膠力) 與瓊脂膠 (Agaropectin，含少量硫酸基與糖醛酸)",
-                use: "微生物培養基、膨脹性瀉劑、凝膠基質",
-                notes: "【重點】人體腸道缺乏分解瓊脂的酵素，吸水膨脹可作物理性緩瀉劑；硫酸酯基含量低於鹿角菜膠。",
+                name: "洋菜 / 瓊脂 (Agar)",
+                origin: "Gelidium cartilagineum（石花菜）等紅藻",
+                family: "紅藻門 Rhodophyta",
+                part: "乾燥親水膠體抽出物",
+                constituents: "瓊脂糖 Agarose（中性線性多醣，凝膠主力）+ 瓊脂膠 Agaropectin（含硫酸酯基）",
+                use: "細菌培養基、膨脹性瀉劑、凝膠基質",
+                notes: "【考點】不被腸道細菌分解，吸水膨脹促進腸蠕動。",
                 structKey: null
             },
             {
-                id: "psyllium",
+                id: "algin",
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
-                name: "車前子膠 (Psyllium / Plantago seed)",
-                origin: "Plantago psyllium、P. ovata（洋車前子）",
-                family: "車前科 Plantaginaceae",
-                part: "種皮黏液質 (Seed coat mucilage)",
-                constituents: "阿拉伯木聚醣 (Arabinoxylan) 黏液質多醣",
-                use: "膨脹性瀉劑（Bulk-forming laxative）、輔助降低血膽固醇",
-                notes: "【重點】富含 arabinoxylan 黏液質（與阿拉伯膠的 arabinogalactan 區分）；另 β-Amylase 水解直鏈澱粉產物為雙醣 Maltose。",
+                name: "海藻酸鈉 (Sodium Alginate / Algin)",
+                origin: "Macrocystis pyrifera（巨藻）等褐藻",
+                family: "褐藻門 Phaeophyta",
+                part: "細胞壁抽出多醣",
+                constituents: "D-Mannuronic acid (M) 與 L-Guluronic acid (G) 組成之線性嵌段共聚物",
+                use: "懸浮劑、錠劑崩散劑、抗胃食道逆流漂浮劑、牙科印模材",
+                notes: "【考點】遇鈣離子 (Ca²⁺) 產生「蛋盒模型 (Egg-box model)」交聯形成不溶性海藻酸鈣凝膠。",
+                structKey: null
+            },
+            {
+                id: "carrageenan",
+                cat: "polysaccharide",
+                catLabel: "1. 多醣與樹膠",
+                name: "鹿角菜膠 (Carrageenan)",
+                origin: "Chondrus crispus（愛爾蘭苔）",
+                family: "紅藻門 Rhodophyta",
+                part: "全藻抽出物",
+                constituents: "硫酸化半乳聚醣：κ (kappa)、ι (iota) 可形成凝膠；λ (lambda) 僅增稠不凝膠",
+                use: "懸浮劑、牙膏與食品增稠穩定劑",
+                notes: "【比較】硫酸酯含量高於洋菜，λ-carrageenan 常用於動物實驗誘發足蹠水腫（抗發炎篩選模型）。",
                 structKey: null
             },
 
             // ---------- 2. 強心配醣體 ----------
             {
-                id: "digitalis_sar",
+                id: "digitalis",
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
-                name: "毛地黃 (Digitalis) 與強心苷 SAR 核心",
-                origin: "Digitalis purpurea（紫花毛地黃）、D. lanata（狹葉毛地黃）",
-                family: "車前科 Plantaginaceae（原玄參科）",
-                part: "乾燥葉（須迅速在 60°C 以下乾燥，防 digilanidase 水解初級苷）",
-                constituents: "Digitoxin（含 3 分子 D-digitoxose）、Digoxin（多一個 C-12 β-OH，半衰期較短、安全性較高）、Lanatoside C",
-                use: "抑制心肌 Na+/K+-ATPase → 細胞內 Na+ 升、K+ 降、Ca2+ 升，增強心肌收縮力",
-                notes: "【必考 SAR】A/B/C/D 環為 cis-trans-cis；C-3 β-OH、C-14 β-OH（非 α）、C-17 β-不飽和內酯環；Keller-Kiliani 試驗專一檢驗 2-去氧糖（交界處紅棕色、上層冰醋酸轉藍綠色）；併用類固醇易致低血鉀增加中毒風險。",
+                name: "毛地黃 (Digitalis) & 長葉毛地黃 (D. lanata)",
+                origin: "Digitalis purpurea / Digitalis lanata",
+                family: "車前草科 Plantaginaceae（舊玄參科）",
+                part: "乾燥葉（採收後迅速於 60°C 以下乾燥防止酶解）",
+                constituents: "Cardenolide (23C)：Digitoxin、Gitoxin、Digoxin（僅長葉毛地黃含有，具 C-12 β-OH）；糖基含 2-去氧糖 Digitoxose",
+                use: "抑制心肌細胞膜 Na+/K+-ATPase，正性肌力作用治療心衰竭與心房顫動",
+                notes: "【SAR 必考】A/B/C/D 環呈 cis-trans-cis 連接；C-14 必須為 β-OH（非 α-OH）；C-17 接五員單不飽和內酯環。Keller-Kiliani test 檢驗 2-去氧糖呈藍綠色。",
                 structKey: "digitoxigenin"
             },
             {
                 id: "strophanthus",
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
-                name: "羊角拗 / 毒毛旋花子 (Strophanthus)",
-                origin: "Strophanthus kombe、S. gratus",
+                name: "毒毛旋花子 (Strophanthus) [Ouabain 來源]",
+                origin: "Strophanthus gratus / Strophanthus kombe",
                 family: "夾竹桃科 Apocynaceae",
                 part: "乾燥成熟種子",
-                constituents: "K-strophanthoside（含 cymarose + 2 分子 glucose）、Ouabain（G-strophanthin，來自 S. gratus，含 L-rhamnose）",
-                use: "強心劑（Ouabain 極性極高、口服吸收差，作靜脈注射速效強心藥與藥理研究標準品）",
-                notes: "【重點】Ouabain 含多組羥基水溶性極高；同屬 Cardenolide（23 碳五員內酯環）生藥尚有夾竹桃、鈴蘭、羅布麻、福壽草。",
+                constituents: "G-Strophanthin (Ouabain，來自 S. gratus，糖基為 L-rhamnose)、K-Strophanthin",
+                use: "速效型強心劑（靜脈注射）",
+                notes: "【藥動重點】Ouabain 分子上含有多個極性羥基 (-OH)，水溶性極高、口服吸收率極低，故須靜脈注射給藥。",
                 structKey: "ouabain"
+            },
+            {
+                id: "squill",
+                cat: "cardiac",
+                catLabel: "2. 強心配醣體",
+                name: "海蔥 (Squill) [Bufadienolide 代表]",
+                origin: "Urginea maritima（白海蔥 / 紅海蔥）",
+                family: "天門冬科 Asparagaceae（舊百合科）",
+                part: "鱗莖肉質鱗片",
+                constituents: "Bufadienolide (24C)：Scillaren A（白海蔥）、Scilliroside（紅海蔥，具殺鼠毒力）",
+                use: "白海蔥作強心劑與祛痰劑；紅海蔥作殺鼠劑",
+                notes: "【SAR 比較】Bufadienolide 為 24 碳骨架，C-17 接「六員雙不飽和內酯環 (α-pyrone)」，與毛地黃的五員單不飽和內酯環不同。",
+                structKey: "bufalin"
             },
             {
                 id: "convallaria_oleander",
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
-                name: "鈴蘭 (Convallaria) & 夾竹桃 (Oleander)",
-                origin: "Convallaria majalis（鈴蘭）；Nerium oleander（夾竹桃）",
-                family: "百合科 Liliaceae / 夾竹桃科 Apocynaceae",
-                part: "乾燥根莖與根 / 葉片",
-                constituents: "鈴蘭：Convallatoxin（strophanthidin + L-rhamnose）；夾竹桃：Oleandrin（gitoxigenin 衍生物 + L-oleandrose）",
-                use: "強心作用（Cardenolide 23 碳骨架）",
-                notes: "【高頻陷阱】白藜蘆與綠藜蘆含「固醇類生物鹼」具降血壓作用（無強心作用）；積雪草 (Centella) 含三萜皂苷 asiaticoside（非強心苷）。",
-                structKey: "digitoxigenin"
-            },
-            {
-                id: "squill_bufadienolide",
-                cat: "cardiac",
-                catLabel: "2. 強心配醣體",
-                name: "海蔥 (Squill) & 黑藜蘆 [Bufadienolide 24碳]",
-                origin: "Urginea maritima（白海蔥/紅海蔥）、Helleborus niger（黑藜蘆）",
-                family: "百合科 Liliaceae / 毛茛科",
-                part: "乾燥鱗莖肉質鱗片",
-                constituents: "Scillaren A、Glucoscillaren A（Bufadienolide：24 碳，C-17 接六員雙不飽和內酯環）",
-                use: "強心劑、祛痰劑（紅海蔥含 scilliroside 作殺鼠劑）",
-                notes: "【陷阱區分】黑藜蘆 (Helleborus niger) 含強心苷 bufadienolide；綠藜蘆 (Veratrum viride) 含降血壓固醇類生物鹼！",
-                structKey: "bufalin"
+                name: "鈴蘭 (Convallaria)、夾竹桃 (Oleander) 與黑藜蘆",
+                origin: "Convallaria majalis / Nerium oleander / Helleborus niger",
+                family: "天門冬科 / 夾竹桃科 / 毛茛科",
+                part: "根莖 / 葉 / 根莖",
+                constituents: "鈴蘭含 Convallatoxin (Cardenolide)；夾竹桃含 Oleandrin (Cardenolide)；黑藜蘆含 Hellebrin (Bufadienolide)",
+                use: "強心作用",
+                notes: "【超級陷阱】黑藜蘆 (Helleborus niger，毛茛科) 含強心苷 Bufadienolide；但「白藜蘆 (Veratrum album) 與綠藜蘆 (V. viride，黑藥花科)」含固醇類生物鹼，用於降血壓而非強心！另積雪草 (Centella) 含三萜皂苷，亦非強心苷。",
+                structKey: null
             },
 
             // ---------- 3. 蒽醌類 ----------
             {
-                id: "aloe",
+                id: "senna",
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
-                name: "蘆薈 (Aloe) [純 C-glycoside]",
-                origin: "Aloe barbadensis（庫拉索蘆薈）、A. ferox（好望角蘆薈）",
-                family: "阿福花科 Asphodelaceae（原百合科）",
-                part: "葉片之乾燥乳汁（Aloe latex）",
-                constituents: "Aloin A & B（Barbaloin，C-10 接葡萄糖之純 C-glycoside）、Aloe-emodin",
-                use: "刺激性瀉下劑（蒽醌類中瀉下作用最弱）；新鮮葉片黏液凝膠 (Aloe vera gel) 外用治療燒燙傷與放射性皮膚炎",
-                notes: "【瀉下強度排序】雙蒽酮苷 (Sennoside A) ≥ 混合型 (Cascaroside A) >> 單蒽醌苷 (Frangulin B) >> C-糖苷 (Aloin B，最弱，且耐酸水解)。",
-                structKey: "aloin"
-            },
-            {
-                id: "cochineal",
-                cat: "anthraquinone",
-                catLabel: "3. 蒽醌類",
-                name: "胭脂蟲 (Cochineal) [純 C-glycoside 色素]",
-                origin: "Dactylopius coccus（寄生於仙人掌之雌性介殼蟲）",
-                family: "介殼蟲科 Dactylopiidae",
-                part: "乾燥雌蟲蟲體",
-                constituents: "Carminic acid（胭脂紅酸，蒽醌類純 C-glycoside，約占 10%）",
-                use: "藥品、化妝品與食品之天然紅色著色劑（與鋁鹽沉澱製成 Carmine 胭脂紅）",
-                notes: "【陷阱】雖屬蒽醌類 C-glycoside，但「無瀉下作用」，專作天然紅色色素！",
-                structKey: "aloin"
+                name: "番瀉葉 (Senna) [瀉下最強雙蒽酮 O-苷]",
+                origin: "Cassia acutifolia (Alexandria) / C. angustifolia (Tinnevelly)",
+                family: "豆科 Fabaceae",
+                part: "乾燥小葉",
+                constituents: "Sennosides A, B（雙蒽酮 dianthrone 之純 O-glycoside）、Sennosides C, D",
+                use: "刺激性瀉劑（大腸菌叢還原為 rhein anthrone 刺激腸蠕動）",
+                notes: "【考點】瀉下效力最強（雙蒽酮 O-苷 ≥ 混合型 >> 單蒽醌 O-苷 >> 純 C-苷）。須先加 FeCl3 氧化並酸水解始能做 Modified Borntrager's test。",
+                structKey: "sennoside"
             },
             {
                 id: "cascara",
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
-                name: "美鼠李皮 (Cascara sagrada) [C+O 混合型]",
-                origin: "Rhamnus purshiana (Frangula purshiana)",
+                name: "美鼠李皮 (Cascara Sagrada) [C/O 混合苷]",
+                origin: "Rhamnus purshiana",
                 family: "鼠李科 Rhamnaceae",
-                part: "乾燥樹皮（須貯存陳化 Aging 1 年以上）",
-                constituents: "Cascarosides A, B, C, D（同時具 C-10 C-糖苷與 C-8 O-糖苷；水解 C-8 葡萄糖得 aloin A/B 或 chrysaloin）",
-                use: "溫和緩瀉劑",
-                notes: "【重點】新鮮樹皮含還原型 anthranol 具強烈嘔吐刺激性，須陳化 1 年以上使其氧化為較溫和的 anthraquinone 才可使用。",
+                part: "陳化至少 1 年之乾燥樹皮",
+                constituents: "Cascarosides A, B, C, D（同時具 C-10 C-glycoside 與 C-8 O-glycoside）、Aloin",
+                use: "溫和刺激性瀉劑",
+                notes: "【必考炮製】新鮮樹皮含有還原態 anthranol（會引起劇烈嘔吐與腹絞痛），採收後必須存放陳化 (aging) 至少 1 年或加熱氧化成蒽醌方可使用。",
                 structKey: "cascaroside"
-            },
-            {
-                id: "senna",
-                cat: "anthraquinone",
-                catLabel: "3. 蒽醌類",
-                name: "番瀉葉 (Senna) [雙蒽酮 O-glycoside]",
-                origin: "Senna alexandrina（亞歷山大與印度番瀉葉）",
-                family: "豆科 Fabaceae",
-                part: "乾燥小葉 (Leaflets)",
-                constituents: "Sennosides A, B（由兩分子 rhein anthrone 經 C-10/C-10' 連接之雙蒽酮 O-glycoside，互為光學異構物）",
-                use: "強效刺激性瀉劑（瀉下活性最強）",
-                notes: "【檢驗考點】Sennosides 屬雙蒽酮苷，直接做 Borntrager's test 呈陰性，須先加 FeCl3 氧化並酸水解 (Modified Borntrager's test) 才呈紅色正反應。",
-                structKey: "sennoside"
             },
             {
                 id: "frangula",
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
-                name: "歐鼠李皮 (Frangula / Buckthorn bark)",
-                origin: "Rhamnus frangula (Frangula alnus)",
+                name: "歐鼠李皮 (Frangula / Buckthorn Bark)",
+                origin: "Rhamnus frangula",
                 family: "鼠李科 Rhamnaceae",
-                part: "乾燥樹皮（亦須陳化 1 年以上除去還原型成分）",
-                constituents: "Glucofrangulin A & B、Frangulin A & B（純 O-glycoside 單蒽醌苷，水解得 emodin + rhamnose / glucose）",
-                use: "溫和瀉下劑（瀉下強度弱於番瀉葉與美鼠李皮，強於蘆薈）",
-                notes: "【重點】Glucofrangulin A 完全酸水解產物為 emodin + L-rhamnose + D-glucose。",
-                structKey: "sennoside"
+                part: "乾燥樹皮（亦須陳化 1 年）",
+                constituents: "Glucofrangulin A（含 rhamnose + glucose）、Glucofrangulin B（含 apiose + glucose），皆為單蒽醌純 O-glycoside",
+                use: "刺激性瀉劑",
+                notes: "【比較】歐鼠李皮主含單蒽醌「純 O-glycoside」，完全水解得 Frangula-emodin + rhamnose + glucose。",
+                structKey: null
             },
             {
                 id: "rhubarb",
@@ -1137,222 +1349,248 @@
                 name: "大黃 (Rhubarb / Rhei Radix et Rhizoma)",
                 origin: "Rheum palmatum（掌葉大黃）、R. tanguticum、R. officinale",
                 family: "蓼科 Polygonaceae",
-                part: "乾燥根及根莖（除去外皮）",
-                constituents: "Rhein、Emodin、Chrysophanol、Aloe-emodin、Physcion 及其 O-glycosides 與 sennosides；另含大量鞣質 (Rhatannin)",
-                use: "雙向調節：大劑量瀉下攻積，小劑量因鞣質收斂而止瀉",
-                notes: "【中藥典重點】《臺灣中藥典》規定總蒽醌衍生物（以 rhein 計）不得少於 1.5%；久煎會使蒽醌苷水解破壞而減弱瀉下力（宜後下）。",
-                structKey: "sennoside"
+                part: "除去外皮之乾燥根及根莖",
+                constituents: "大黃素 Emodin、大黃酸 Rhein、大黃酚 Chrysophanol、蘆薈大黃素 Aloe-emodin、大黃素甲醚 Physcion 及 Sennosides；另含鞣質",
+                use: "瀉下攻積、清熱瀉火（小劑量因含鞣質呈收斂止瀉，大劑量呈蒽醌瀉下）",
+                notes: "【中藥典第四版】《臺灣中藥典》規定大黃「總蒽醌」含量不得少於 1.5%；注意「土大黃 (Rhapontic rhubarb)」含二苯乙烯類 Rhaponticin，在紫外光下呈藍紫色螢光，不得充當正品大黃使用！",
+                structKey: null
+            },
+            {
+                id: "aloe",
+                cat: "anthraquinone",
+                catLabel: "3. 蒽醌類",
+                name: "蘆薈 (Aloe) [純 C-glycoside]",
+                origin: "Aloe barbadensis (Curacao aloe) / Aloe ferox (Cape aloe)",
+                family: "阿福花科 Asphodelaceae（舊百合科）",
+                part: "葉片切口流出之乾燥乳汁",
+                constituents: "Aloin A / B (Barbaloin，為 aloe-emodin anthrone 之 C-10 C-glycoside)",
+                use: "刺激性瀉劑（新鮮葉肉凝膠 Aloe vera gel 含多醣，外用治燒燙傷與保濕）",
+                notes: "【比較】Aloin 為純 C-glycoside，耐一般稀酸水解（須用 FeCl3 氧化斷裂），在所有蒽醌生藥中瀉下作用最弱。",
+                structKey: "aloin"
+            },
+            {
+                id: "cochineal",
+                cat: "anthraquinone",
+                catLabel: "3. 蒽醌類",
+                name: "胭脂蟲 (Cochineal) [非瀉下用 C-glycoside]",
+                origin: "Dactylopius coccus（寄生於仙人掌之雌性介殼蟲）",
+                family: "介殼蟲科 Dactylopiidae",
+                part: "乾燥雌蟲蟲體",
+                constituents: "Carminic acid（胭脂紅酸，蒽醌類純 C-glycoside，含量約 10%）",
+                use: "天然紅色食用與藥用色素（Carmine 胭脂紅為其鋁鈣色澱）",
+                notes: "【常考陷阱】胭脂蟲與蘆薈一樣含有「蒽醌 C-glycoside」，但胭脂蟲「完全無瀉下作用」，專作著色劑使用！",
+                structKey: null
             },
 
-            // ---------- 4. 皂苷 / 氰 / 硫 / 醇酚苷 ----------
+            // ---------- 4. 皂苷/氰/硫/醇酚苷 ----------
             {
-                id: "licorice_saponins",
+                id: "licorice",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "甘草 (Licorice) & 三萜/固醇皂苷理化性質",
-                origin: "Glycyrrhiza glabra（西班牙甘草）、G. uralensis（烏拉爾甘草）",
+                name: "甘草 (Glycyrrhiza / Licorice)",
+                origin: "Glycyrrhiza uralensis（烏拉爾甘草）、G. glabra",
                 family: "豆科 Fabaceae",
                 part: "乾燥根及根莖",
-                constituents: "五環三萜皂苷 Glycyrrhizin（甜度為蔗糖 50 倍，水解得甘草次酸 glycyrrhetic acid + 2 分子 glucuronic acid 則失去甜味）、黃酮 Liquiritin",
-                use: "矯味劑、祛痰、抗潰瘍、調和諸藥（過量致假性醛固酮增多症：水腫、高血壓、低血鉀）",
-                notes: "【重點】皂苷具界面活性、溶血性、水中形成膠體溶液；Sapogenin 乙醯化後結晶性變佳（利於分離）。固醇類皂苷代表：sarsaponin、digitonin、dioscin、timosaponin A-III。",
+                constituents: "三萜皂苷 Glycyrrhizin（甘草甜素，甜度為蔗糖 50–100 倍，水解得甘草次酸 Glycyrrhetic acid + 2 分子 glucuronic acid）、黃酮類 Liquiritin（甘草苷，呈黃色）",
+                use: "祛痰止咳、抗消化性潰瘍（Carbenoxolone 原型）、矯味劑、調和諸藥",
+                notes: "【中藥典第四版 & 副作用】《臺灣中藥典》規定 Glycyrrhizic acid ≥ 2.0%、Liquiritin ≥ 0.5%。長期大量服用會抑制 11β-HSD2 導致「假性醛固酮增多症」（鈉水滯留、水腫、高血壓、低血鉀）。",
                 structKey: "glycyrrhetic"
+            },
+            {
+                id: "ginseng",
+                cat: "glycoside_other",
+                catLabel: "4. 皂苷/氰/硫/醇酚苷",
+                name: "人參 (Ginseng) [Dammarane 四環三萜皂苷]",
+                origin: "Panax ginseng（亞洲參）/ Panax quinquefolius（西洋參）",
+                family: "五加科 Araliaceae",
+                part: "乾燥根及根莖（生曬參 vs 蒸製紅參）",
+                constituents: "Dammarane 型四環三萜皂苷：Protopanaxadiol 類 (Rb1, Rb2, Rc, Rd) 與 Protopanaxatriol 類 (Rg1, Re)；另含少量 Oleanolic acid 型 Ro",
+                use: "大補元氣、適應原 (Adaptogen)、增強免疫與抗疲勞",
+                notes: "【中藥典第四版】《臺灣中藥典》規定人參指標成分：Ginsenoside Rg1 + Re ≥ 0.30%，Ginsenoside Rb1 ≥ 0.20%。西洋參含較高 Rb1 且幾乎不含 Rf。",
+                structKey: null
             },
             {
                 id: "bitter_almond",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "苦杏仁 (Bitter almond) [雙葡萄糖氰苷]",
+                name: "苦杏仁 (Bitter Almond) [雙糖氰苷]",
                 origin: "Prunus amygdalus var. amara",
                 family: "薔薇科 Rosaceae",
                 part: "乾燥成熟種子",
-                constituents: "Amygdalin（苦杏仁苷，由 gentiobiose 與 (R)-mandelonitrile 組成）與水解酵素 Emulsin",
-                use: "鎮咳、祛痰（微量 HCN 輕度抑制呼吸中樞）",
-                notes: "【三階段酶解】Amygdalin →(amygdalin hydrolase)→ Prunasin + glucose →(prunasin hydrolase)→ (R)-Mandelonitrile (cyanohydrin 類) + glucose →(mandelonitrile lyase)→ Benzaldehyde + HCN。",
+                constituents: "Amygdalin（苦杏仁苷，苷元為 (R)-Mandelonitrile，糖基為雙糖 Gentiobiose）",
+                use: "鎮咳平喘（微量 HCN 抑制呼吸中樞）、揮發苦杏仁油作香料",
+                notes: "【三階段酶解考點】Amygdalin 經 Amygdalin hydrolase 切掉 1 分子葡萄糖成 Prunasin → 再經 Prunasin hydrolase 切掉第 2 分子葡萄糖成 Mandelonitrile → 最後經 Mandelonitrile lyase 分解為 Benzaldehyde（苦杏仁香氣）+ HCN（劇毒氫氰酸）。",
                 structKey: "amygdalin"
             },
             {
                 id: "wild_cherry",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "野櫻皮 (Wild cherry bark) [單葡萄糖氰苷]",
+                name: "野櫻皮 (Wild Cherry Bark) [單糖氰苷]",
                 origin: "Prunus serotina",
                 family: "薔薇科 Rosaceae",
-                part: "秋季採收之乾燥樹皮（秋季氰苷含量最高）",
-                constituents: "Prunasin（(R)-mandelonitrile 單葡萄糖苷，與接骨木之 sambunigrin [(S)-型] 互為非鏡像異構物 diastereomers）",
-                use: "鎮咳糖漿基劑、矯味劑、收斂劑",
-                notes: "【重點】Prunasin 經 prunasin hydrolase 與 mandelonitrile lyase 水解產生 1 分子 glucose + benzaldehyde + HCN。",
+                part: "秋季採收之乾燥樹皮（去除木栓層）",
+                constituents: "Prunasin（野櫻苷，為 (R)-Mandelonitrile 接 1 分子 D-glucose 之單糖氰苷）",
+                use: "鎮咳糖漿矯味劑與止咳劑",
+                notes: "【比較】野櫻皮主含單糖氰苷 Prunasin；苦杏仁則主含雙糖氰苷 Amygdalin。",
                 structKey: "amygdalin"
             },
             {
                 id: "black_mustard",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "黑芥子 (Black mustard) [異硫氰酸苷]",
+                name: "黑芥子 (Black Mustard) [揮發性異硫氰酸苷]",
                 origin: "Brassica nigra",
                 family: "十字花科 Brassicaceae",
                 part: "乾燥成熟種子",
-                constituents: "Sinigrin（黑芥子苷，Potassium myronate）與水解酵素 Myrosinase",
-                use: "局部刺激發赤劑 (Rubefacient)、催吐劑、調味品",
-                notes: "【重點】Sinigrin 加水經 myrosinase 水解產生揮發性辛辣油狀物 Allyl isothiocyanate（芥子油）+ D-glucose + KHSO4。",
+                constituents: "Sinigrin（黑芥子苷，屬 Glucosinolate 硫苷類）+ 酵素 Myrosinase",
+                use: "局部刺激劑 (Local irritant)、催吐劑、調味香料",
+                notes: "【酶解產物必考】遇水後 Sinigrin 經 Myrosinase 水解產生「Allyl isothiocyanate（具強烈揮發性與催淚辛辣味）」+ D-glucose + KHSO4。",
                 structKey: "sinigrin"
             },
             {
                 id: "white_mustard",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "白芥子 (White mustard) [異硫氰酸苷]",
-                origin: "Sinapis alba",
+                name: "白芥子 (White Mustard) [非揮發性異硫氰酸苷]",
+                origin: "Sinapis alba (Brassica alba)",
                 family: "十字花科 Brassicaceae",
                 part: "乾燥成熟種子",
-                constituents: "Sinalbin（白芥子苷）與酵素 Myrosinase",
-                use: "局部發赤劑、溫肺豁痰利氣（中藥白芥子）",
-                notes: "【陷阱】Sinalbin 經 myrosinase 水解產生「非揮發性」之 p-hydroxybenzyl isothiocyanate + D-glucose + sinapine hydrogen sulfate（並非揮發油）。",
+                constituents: "Sinalbin（白芥子苷）+ 酵素 Myrosinase",
+                use: "局部發赤劑、溫肺豁痰利氣",
+                notes: "【比較考點】Sinalbin 經 Myrosinase 水解產生「無揮發性的 p-Hydroxybenzyl isothiocyanate（具辛辣味但無催淚揮發油）」+ D-glucose + Sinapine hydrogen sulfate。",
                 structKey: "sinalbin"
             },
             {
-                id: "arbutin_uva_ursi",
+                id: "uva_ursi",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "熊果葉 (Uva ursi / Bearberry) [酚類配醣體]",
+                name: "熊果葉 (Uva Ursi / Bearberry) [酚類配醣體]",
                 origin: "Arctostaphylos uva-ursi",
                 family: "杜鵑花科 Ericaceae",
                 part: "乾燥葉",
-                constituents: "Arbutin（熊果苷，酚類配醣體）、Methylarbutin、鞣質",
-                use: "泌尿道收斂劑與抗菌劑（於鹼性尿液中水解出 Hydroquinone 發揮殺菌力）",
-                notes: "【重點】生合成時醣基轉移由 UDP-glucose 透過 glycosyl transferase 接至 hydroquinone；高劑量長期服用須防 hydroquinone 肝腎毒性。",
+                constituents: "Arbutin（熊果苷，含量 5–15%）、Methylarbutin、鞣質",
+                use: "泌尿道收斂劑與輕度抗菌劑（利尿）",
+                notes: "【考點】Arbutin 屬酚類配醣體 (Phenol glycoside)，水解生成 Hydroquinone + Glucose，須在「鹼性尿液」中水解游離出 Hydroquinone 才具泌尿道殺菌效力。",
                 structKey: "arbutin"
             },
             {
-                id: "salicin_willow",
+                id: "willow_bark",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "柳樹皮 (Willow bark) [醇類配醣體]",
-                origin: "Salix purpurea、S. fragilis",
+                name: "柳樹皮 (Willow Bark) [醇類配醣體]",
+                origin: "Salix purpurea / Salix fragilis",
                 family: "楊柳科 Salicaceae",
-                part: "樹皮",
-                constituents: "Salicin（柳苷，醇類配醣體，水解得 Saligenin / salicyl alcohol + D-glucose）",
-                use: "抗風濕、解熱鎮痛（體內氧化為 Salicylic acid，為 Aspirin 開發原型）",
-                notes: "【重點】純化製備 Salicin 時，先加乙酸鉛 (lead acetate) 沉澱單寧雜質，過剩的鉛離子再通入硫化氫 (H2S) 沉澱除去。",
+                part: "乾燥樹皮",
+                constituents: "Salicin（柳苷，醇類配醣體 Alcohol glycoside）",
+                use: "解熱、鎮痛、抗風濕（為阿司匹靈 Aspirin 研發之天然原型）",
+                notes: "【考點】Salicin 經酸或 emulsin 水解生成 Saligenin (salicyl alcohol) + Glucose，Saligenin 在體內進一步氧化為水楊酸 (Salicylic acid) 發揮藥效。",
                 structKey: "salicin"
             },
             {
-                id: "vanillin_vanilla",
+                id: "vanilla",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "香莢蘭 (Vanilla bean) [醛類配醣體]",
-                origin: "Vanilla planifolia（墨西哥香莢蘭）、V. tahitensis",
+                name: "香莢蘭 (Vanilla) [醛類配醣體]",
+                origin: "Vanilla planifolia / Vanilla tahitensis",
                 family: "蘭科 Orchidaceae",
-                part: "未成熟但已發育完全之果實，經發酵乾燥 (Curing) 而得",
-                constituents: "新鮮綠色豆莢含無香氣之 Glucovanillin（醛苷），發酵時經 β-glucosidase 水解產生具濃郁香氣之 Vanillin",
-                use: "藥品與食品天然矯味劑 (Flavoring agent)",
-                notes: "【重點】商業用 Vanillin 大多由造紙工業副產物木質素 (Lignin)、丁香酚 (Eugenol) 或癒創木酚 (Guaiacol) 半合成製得。",
+                part: "未成熟但已長足之發酵果實（豆莢）",
+                constituents: "Glucovanillin（發酵過程經 β-glucosidase 水解產生醛類苷元 Vanillin 香草醛）",
+                use: "藥劑矯味劑與食品香料",
+                notes: "【考點】新鮮綠色香莢蘭豆莢無香氣，必須經過慢速發酵熟成 (Curing) 才產生 Vanillin 結晶；現代工業多由造紙副產物木質素 (Lignin) 或癒創木酚半合成。",
                 structKey: "vanillin"
             },
             {
-                id: "garlic_alliin",
+                id: "garlic",
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
-                name: "大蒜 (Garlic) [含硫胺基酸與 Allicin]",
+                name: "大蒜 (Garlic) [含硫胺基酸 Alliin → Allicin]",
                 origin: "Allium sativum",
-                family: "石蒜科 Amaryllidaceae（原百合科）",
-                part: "新鮮或乾燥鱗莖 (Bulb)",
-                constituents: "Alliin（S-allyl-L-cysteine sulfoxide，無臭含硫胺基酸，非配醣體）→ 切碎後經 Alliinase 轉化為 Allicin（具蒜臭），再縮合成 Ajoene",
-                use: "抗菌、抗血小板凝集、降血脂與心血管保健",
-                notes: "【陷阱】大蒜主成分 Alliin 屬於「胺基酸衍生物」（並非硫配醣體 glucosinolate），必須經細胞破碎釋出 alliinase 才會生成具活性的 Allicin。",
+                family: "石蒜科 Amaryllidaceae（舊百合科）",
+                part: "新鮮或乾燥鱗莖",
+                constituents: "Alliin（無臭含硫胺基酸，非配醣體）+ 酵素 Alliinase → 切碎後轉化為 Allicin（大蒜素）與 Ajoene",
+                use: "降血脂、抑制血小板凝集、抗菌",
+                notes: "【超級陷阱】Alliin 是「含硫胺基酸衍生物」，並不是配醣體 (Glycoside)！完整大蒜無臭味，唯有細胞破裂使 Alliinase 接觸 Alliin 才會產生具強烈蒜臭的 Allicin。",
                 structKey: "allicin"
             },
 
-            // ---------- 5. 脂質 / 固定油 / 蠟 ----------
+            // ---------- 5. 脂質/固定油/蠟 ----------
             {
-                id: "flaxseed_oil",
+                id: "linseed_oil",
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
-                name: "亞麻仁油 (Flaxseed oil / Linseed oil)",
+                name: "亞麻仁油 (Linseed Oil / Flaxseed Oil) [乾性油]",
                 origin: "Linum usitatissimum",
                 family: "亞麻科 Linaceae",
                 part: "乾燥成熟種子壓榨之固定油",
-                constituents: "α-Linolenic acid (18:3, ω-3，含量約 50–60% 最高)、Linoleic acid (18:2, ω-6)、Oleic acid (18:1)",
-                use: "補充 ω-3 必需脂肪酸；工業上因碘價高作乾燥油 (Drying oil) 調製油漆與軟皂",
-                notes: "【重點】脂肪酸經 Acetate-malonate pathway 生合成；乾燥油碘價 > 120，暴露空氣中易氧化聚合形成堅韌薄膜。",
+                constituents: "高比例多元不飽和脂肪酸：α-Linolenic acid (Ω-3，約 50%)、Linoleic acid (Ω-6)",
+                use: "補充 Ω-3 必需脂肪酸、油漆與軟膏基質（乾性油）",
+                notes: "【油脂分類】碘價 (Iodine value) > 170，屬於「乾性油 (Drying oil)」，暴露空氣中易氧化聚合形成堅韌薄膜。",
                 structKey: null
             },
             {
                 id: "cod_liver_oil",
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
-                name: "魚肝油 (Cod liver oil)",
-                origin: "Gadus morhua（大西洋鱈魚）及其他鱈科魚類",
+                name: "魚肝油 (Cod Liver Oil) [動物性不飽和油]",
+                origin: "Gadus morhua（大西洋鱈魚）",
                 family: "鱈科 Gadidae",
-                part: "新鮮肝臟精製之固定油",
-                constituents: "ω-3 多元不飽和脂肪酸：EPA (20:5, 含 5 個雙鍵) 與 DHA (22:6, 含 6 個雙鍵)；富含脂溶性維生素 A 與 D",
-                use: "補充維生素 A/D（預防佝僂病與夜盲症）、抗血小板凝集、降低三酸甘油酯",
-                notes: "【重點】記住碳數與雙鍵數：EPA 為 20 碳 5 雙鍵，DHA 為 22 碳 6 雙鍵。",
+                part: "新鮮肝臟榨取之部分去硬脂固定油",
+                constituents: "Vitamin A、Vitamin D3，以及 EPA、DHA 等 Ω-3 高度不飽和脂肪酸",
+                use: "預防與治療維生素 A、D 缺乏症（夜盲症、佝僂病）",
+                notes: "【製備考點】須經低溫冷卻濾除固態飽和三酸甘油酯（即去硬脂 destearinated），以免低溫時混濁凝固。",
                 structKey: null
             },
             {
-                id: "sesame_oil",
+                id: "olive_oil",
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
-                name: "芝麻油 (Sesame oil)",
-                origin: "Sesamum indicum",
-                family: "胡麻科 Pedaliaceae",
-                part: "成熟種子壓榨之固定油",
-                constituents: "Oleic acid、Linoleic acid 三酸甘油酯；另含木脂素類 Sesamolin（水解產生強抗氧化酚類 Sesamol）與 Sesamin",
-                use: "肌肉注射 (IM) 油性溶劑（與花生油常用）、緩和劑、除蟲菊精協同劑 (Synergist)",
-                notes: "【重點】因含有天然抗氧化成分 Sesamolin / Sesamol，芝麻油極安定不易酸敗，適合做注射劑載體。",
+                name: "橄欖油 (Olive Oil) [非乾性油]",
+                origin: "Olea europaea",
+                family: "木犀科 Oleaceae",
+                part: "成熟果實冷壓榨取之固定油",
+                constituents: "Oleic acid（油酸，單元不飽和脂肪酸 C18:1，佔 70–80%）",
+                use: "緩和劑、軟膏與擦劑基質、營養劑",
+                notes: "【油脂分類】碘價約 79–88，屬於「非乾性油 (Non-drying oil)」，低溫下不易氧化成膜。",
                 structKey: null
             },
             {
                 id: "castor_oil",
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
-                name: "蓖麻油 (Castor oil)",
+                name: "蓖麻油 (Castor Oil) [唯一溶於酒精之固定油]",
                 origin: "Ricinus communis",
                 family: "大戟科 Euphorbiaceae",
-                part: "去殼種子冷壓之固定油（不可熱壓或溶劑萃取，防毒蛋白溶出）",
-                constituents: "Triricinoleoylglycerol（約 80%，於小腸經脂肪酶水解出 Ricinoleic acid 刺激腸蠕動瀉下）",
-                use: "刺激性瀉劑（作用於小腸，作用迅速）、軟膏與化妝品增塑劑",
-                notes: "【重點】種子含劇毒凝集素蛋白 Ricin（抑制核糖體蛋白合成），不溶於油而留於油粕中（可加熱破壞）。",
-                structKey: null
-            },
-            {
-                id: "palm_oil",
-                cat: "lipid_oil",
-                catLabel: "5. 脂質/固定油/蠟",
-                name: "棕櫚油 (Palm oil) vs 棕櫚仁油 (Palm kernel oil)",
-                origin: "Elaeis guineensis（油棕）",
-                family: "棕櫚科 Arecaceae",
-                part: "棕櫚油取自果實「中果皮 (Mesocarp)」；棕櫚仁油取自「種子核仁」",
-                constituents: "棕櫚油富含 Palmitic acid (16:0) 與 Oleic acid (18:1) 並含 β-胡蘿蔔素呈橘紅色；棕櫚仁油富含 Lauric acid (12:0)",
-                use: "食品工業、肥皂與界面活性劑原料、可可脂替代基質",
-                notes: "【必考區分】棕櫚油來自「中果皮 (mesocarp)」，棕櫚仁油才來自種子！",
+                part: "去種皮種子冷壓榨取之固定油",
+                constituents: "Triricinolein（水解產生羥基脂肪酸 Ricinoleic acid，具 C-12 羥基）",
+                use: "刺激性瀉劑（於小腸受脂肪酶水解成 ricinoleic acid 刺激腸壁）",
+                notes: "【必考理化性質 & 毒性】1. 因含極性羥基，是唯一「可溶於 95% 乙醇」且黏度極高的固定油。2. 種子殘渣含劇毒蛋白毒白蛋白 Ricin（不溶於油，冷壓時留在餅渣中）。",
                 structKey: null
             },
             {
                 id: "cocoa_butter",
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
-                name: "可可脂 (Theobroma oil / Cocoa butter)",
+                name: "可可脂 (Theobroma Oil / Cocoa Butter)",
                 origin: "Theobroma cacao",
-                family: "梧桐科 Sterculiaceae（錦葵科）",
-                part: "烘焙種子壓榨之固體脂肪",
-                constituents: "對稱型三酸甘油酯（如 2-oleopalmitostearin、2-oleodistearin），使熔點範圍極窄",
-                use: "栓劑基質 (Suppository base)、巧克力與軟膏基質",
-                notes: "【必考陷阱】可可脂在體溫「30–35°C」熔化（陷阱常故意寫成 20–25°C）；過度加熱會轉變成低熔點不穩定 γ 型結晶。",
+                family: "錦葵科 Malvaceae（舊梧桐科）",
+                part: "烘烤去殼種子壓榨之固態脂肪",
+                constituents: "對稱型三酸甘油酯（Oleopalmitostearin、Oleodistearin）",
+                use: "栓劑基質 (Suppository base)",
+                notes: "【必考熔點陷阱】熔點為 30–35 °C（在室溫下為固體，塞入人體直腸體溫 37°C 時迅速熔化），考題常誤寫為 20–25 °C！",
                 structKey: null
             },
             {
-                id: "olive_wax_sv",
+                id: "beeswax",
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
-                name: "橄欖油酸價分級、蠟類來源 & 皂化價計算",
-                origin: "Olea europaea（橄欖）；Copernicia prunifera（棕櫚蠟）；Apis mellifera（蜂蠟）",
-                family: "木犀科 / 棕櫚科 / 蜜蜂科",
-                part: "果實 / 葉片滲出蠟 / 蜂巢蠟",
-                constituents: "棕櫚蠟 (Carnauba wax) 為植物來源；蟲膠蠟 (Lac wax)、白蠟/黃蠟（黃蠟經陽光曝曬漂白成白蠟）為昆蟲來源",
-                use: "軟膏基質、錠劑包衣拋光劑",
-                notes: "【酸價排序】Sulfur olive oil（CS2 萃取，最高）>> Tournant oil >> Technical oil >> Virgin olive oil。【皂化價】SV = 完全皂化 1 g 油脂所需 KOH 毫克數（例：SV 200，5 g 需 1000 mg = 1 g KOH）。",
+                name: "蜂蠟 (Yellow Wax / White Wax) [蠟質酯類]",
+                origin: "Apis mellifera（西方蜜蜂）",
+                family: "蜜蜂科 Apidae",
+                part: "蜂巢純化製得之固態蠟",
+                constituents: "Myricyl palmitate（軟脂酸蜂花酯，佔約 80%）、游離蠟酸 (Cerotic acid)",
+                use: "軟膏與乳膏硬化劑、防水劑",
+                notes: "【化學定義】脂質為「脂肪酸 + 甘油（三元醇）」之酯；蠟 (Wax) 則為「高級脂肪酸 + 高碳數一元醇」之酯，皂化困難且不易酸敗。",
                 structKey: null
             },
 
@@ -1361,104 +1599,104 @@
                 id: "alkaloid_general",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "生物鹼通用沉澱試劑與液態揮發性生物鹼",
+                name: "生物鹼通用沉澱試劑、液態揮發性與「四級氮 (四級銨)」總整理",
                 origin: "通用理化性質與檢驗法",
                 family: "生物鹼通論",
                 part: "理化特性",
-                constituents: "Dragendorff's（碘化鉍鉀，橘紅色沉澱，非深藍色）、Mayer's（白/淡黃色）、Wagner's（紅棕色）、Reinecke's salt",
-                use: "生物鹼定性鑒別",
-                notes: "【重點】Fehling's 試劑檢驗還原糖（非生物鹼）。常溫呈液態具揮發性（無氧或低氧）：Nicotine、Coniine、Sparteine。四級銨鹽（Tubocurarine、Berberine）水溶性極佳。",
+                constituents: "1. 通用試劑：Dragendorff's（碘化鉍鉀，橘紅色沉澱，非深藍色）、Mayer's（白/淡黃色）、Wagner's（紅棕色）、Reinecke's salt。\n2. 四級氮（四級銨鹽 N⁺）生物鹼：Tubocurarine（箭毒鹼，1 個四級銨 + 1 個三級胺）、Berberine（小檗鹼）、Palmatine（巴馬汀）、Coptisine（黃連鹼）、Sanguinarine（血根鹼）、Chelerythrine（白屈菜紅鹼）、Muscarine（毒蕈鹼，來自毒蠅傘 Amanita muscaria）。",
+                use: "生物鹼定性鑒別與理化溶解度判斷",
+                notes: "【四級氮必考特性】四級銨生物鹼永久帶正電（無游離鹼形態），水溶性極佳、難溶於氯仿/乙醚等非極性有機溶劑、口服吸收差、不易穿透血腦障壁 (BBB)。【液態揮發性生物鹼】Nicotine、Coniine、Sparteine、Arecoline。",
                 structKey: null
             },
             {
                 id: "tobacco_nicotine",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "菸草 (Tobacco / Nicotine) [Pyridine-Pyrrolidine]",
+                name: "菸草 (Tobacco / Nicotine) [Pyridine-Pyrrolidine 類]",
                 origin: "Nicotiana tabacum",
                 family: "茄科 Solanaceae",
                 part: "乾燥葉",
-                constituents: "(-)-Nicotine（常溫無色液態具揮發性生物鹼，暴露空氣氧化變棕色）",
-                use: "戒菸輔助劑（貼片、咀嚼錠）、殺蟲劑",
-                notes: "【必考生合成】Pyrrolidine 環來自 Ornithine（經 putrescine → N-methylpyrrolinium ion）；Pyridine 環來自 Aspartic acid + G3P（經 quinolinic acid → nicotinic acid；與 Quinic acid、Phenylalanine 無關）。",
+                constituents: "(-)-Nicotine（常溫無色揮發性油狀液體，見光氧化變棕色）",
+                use: "戒菸輔助貼片／口嚼錠（興奮並隨後阻斷自主神經節 N 受體）",
+                notes: "【生合成雙環來源必考】Nicotine 的 Pyridine 環來自 Aspartic acid + Glyceraldehyde 3-phosphate（經 nicotinic acid）；Pyrrolidine 環來自 Ornithine。",
                 structKey: "nicotine"
             },
             {
-                id: "areca_nut",
+                id: "areca",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "檳榔子 (Areca nut / Betel nut) [Pyridine 類]",
+                name: "檳榔 (Areca / Betel Nut) [Pyridine 類]",
                 origin: "Areca catechu",
                 family: "棕櫚科 Arecaceae",
                 part: "乾燥成熟種子",
-                constituents: "Arecoline（四氫菸鹼酸甲酯，液態揮發性）、Arecaidine、Guvacine、鞣質",
-                use: "擬副交感神經興奮劑（縮瞳、增加腸蠕動）、獸醫用驅條蟲劑（中藥消積殺蟲）",
-                notes: "【重點】Arecoline 為 nicotinic acid 還原甲基化衍生物，具中樞與周邊 M/N 膽鹼促效活性。",
+                constituents: "Arecoline（液態揮發性四氫菸鹼酸甲酯）、Arecaidine、Guvacine",
+                use: "擬副交感神經劑（縮瞳、增加唾液與腸蠕動）、獸醫用驅條蟲劑",
+                notes: "【考點】Arecoline 為液態生物鹼，含酯鍵易水解成無揮發性之 Arecaidine。",
                 structKey: "arecoline"
             },
             {
                 id: "lobelia",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "山梗菜 (Lobelia / Indian tobacco) [Piperidine 類]",
+                name: "山梗菜 / 半邊蓮屬 (Lobelia) [Piperidine 類]",
                 origin: "Lobelia inflata",
-                family: "桔梗科 Campanulaceae（半邊蓮亞科）",
-                part: "乾燥葉及頂端",
-                constituents: "(-)-Lobeline（Piperidine 骨架，生合成前驅物為 Lysine）",
-                use: "呼吸興奮劑、祛痰、催吐、戒菸輔助劑（與 nicotine 受體有交叉作用）",
-                notes: "【重點】屬於 Piperidine 類生物鹼（前驅物 Lysine），作用與尼古丁相似但效價較弱。",
+                family: "桔梗科 Campanulaceae",
+                part: "乾燥地上部",
+                constituents: "(-)-Lobeline（前驅物為 Lysine）",
+                use: "呼吸興奮劑、催吐劑、早期戒菸輔助劑",
+                notes: "【考點】藥理作用類似 Nicotine 但強度較弱，前驅物為 Lysine（形成六員 piperidine 環）。",
                 structKey: "lobeline"
             },
             {
-                id: "belladonna_datura",
+                id: "belladonna_atropine",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "顛茄 (Belladonna)、曼陀羅 (Stramonium) & 莨菪 [Tropane]",
-                origin: "Atropa belladonna（顛茄）、Datura stramonium（曼陀羅）、Hyoscyamus niger（莨菪）",
+                name: "顛茄 (Belladonna) / 莨菪 (Hyoscyamus) [Tropane 單酯]",
+                origin: "Atropa belladonna / Hyoscyamus niger / Datura stramonium",
                 family: "茄科 Solanaceae",
-                part: "葉、根、成熟種子（曼陀羅成熟種子主含 hyoscyamine）",
-                constituents: "(-)-Hyoscyamine（抽提時易外消旋化成 (±)-Atropine）、(-)-Scopolamine（比 hyoscyamine 在 C-6,7 多一個環氧基 epoxide）",
-                use: "抗膽鹼、散瞳、解痙、抑制分泌；Atropine 作有機磷中毒解毒劑；Scopolamine 貼片防暈動病",
-                notes: "【前驅物 Ornithine + Phenylalanine】陷阱：Hygroline 屬 pyrrolidine 類、Tropic acid 為有機酸，非 tropane 生物鹼。",
+                part: "葉與根",
+                constituents: "(-)-Hyoscyamine（萃取時易外消旋化為 dl-Atropine）、Scopolamine (Hyoscine)",
+                use: "副交感神經阻斷劑 (Anticholinergic)：散瞳、解痙、抑制腺體分泌、Scopolamine 防暈動病",
+                notes: "【結構與生合成】具經典 Tropane 椅式橋環，前驅物為 Ornithine + Phenylalanine（形成 Tropic acid）。Scopolamine 於 C-6,7 位置多一個環氧基 (epoxide)，中樞鎮靜作用較強。",
                 structKey: "atropine"
             },
             {
                 id: "coca",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "古柯葉 (Coca) [Tropane 雙酯生物鹼]",
-                origin: "Erythroxylum coca、E. truxillense",
+                name: "古柯葉 (Coca) [Tropane 椅式雙酯生物鹼]",
+                origin: "Erythroxylum coca",
                 family: "古柯科 Erythroxylaceae",
                 part: "乾燥葉",
-                constituents: "(-)-Cocaine（為 Ecgonine 之苯甲酸酯與甲酯雙酯結構）、Cinnamoylcocaine",
-                use: "局部麻醉劑（阻斷鈉離子通道並抑制 NE 再回收具血管收縮作用）、中樞興奮濫用藥物",
-                notes: "【必考水解】Cocaine 完全水解產物為 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。",
+                constituents: "(-)-Cocaine（為 Ecgonine 之雙酯衍生物：C-2 甲酯 + C-3 苯甲酸酯）",
+                use: "表面局部麻醉劑兼血管收縮作用（抑制 NE 再回收）",
+                notes: "【立體與水解考點】具 Tropane 椅式橋環構形，C-2 與 C-3 取代基皆與 N-CH₃ 橋呈 β 順式；完全水解得 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。",
                 structKey: "cocaine"
             },
             {
                 id: "cinchona",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "金雞納樹皮 (Cinchona) [Quinoline 類]",
-                origin: "Cinchona succirubra / C. ledgeriana",
+                name: "金雞納皮 (Cinchona) [Quinoline 類]",
+                origin: "Cinchona succirubra / Cinchona ledgeriana",
                 family: "茜草科 Rubiaceae",
                 part: "乾燥樹皮",
-                constituents: "Quinine（左旋，抗瘧疾，過量致視聽障礙金雞納中毒 cinchonism）、Quinidine（右旋，抗心律不整）、Cinchonine",
-                use: "抗瘧疾、抗心律不整 (Class IA)",
-                notes: "【前驅物 Tryptophan + Secologanin】經 corynanthe 路徑重排形成 quinuclidine ring。專一檢驗：Thalleioquin test（加溴水與氨水呈翠綠色）。",
+                constituents: "Quinine（左旋，抗瘧疾）、Quinidine（右旋立體異構物，Class IA 抗心律不整）、Cinchonine、Cinchonidine",
+                use: "惡性瘧疾治療、抗心律不整",
+                notes: "【生合成 & 專一檢驗】雖為 Quinoline 骨架，但前驅物為 Tryptophan + Secologanin（單萜吲哚重排而來）！Thalleioquin test（加溴水與氨水）呈翠綠色。",
                 structKey: "quinine"
             },
             {
-                id: "opium",
+                id: "opium_morphine",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "鴉片 (Opium) [Isoquinoline 類]",
+                name: "鴉片 (Opium) [Phenanthrene & Benzylisoquinoline 類]",
                 origin: "Papaver somniferum",
                 family: "罌粟科 Papaveraceae",
-                part: "未成熟果實割傷滲出之乳汁",
-                constituents: "Morphine（具 C-3 酚基與 C-6 醇基）、Codeine（C-3 甲氧基，止咳）、Heroin（雙乙醯嗎啡）、Papaverine（平滑肌鬆弛）、Hydromorphone（強效鎮痛，非中樞興奮劑）",
-                use: "強效中樞鎮痛、止咳、止瀉",
-                notes: "【SAR】Morphine 具 C-13 四級碳接苯環、與三級氮相隔 2 個碳（並非所有合成鎮痛藥皆須有羥基，如 meperidine/fentanyl 無羥基）。",
+                part: "未成熟蒴果割傷流出之風乾乳汁",
+                constituents: "1. Phenanthrene 類（具成癮鎮痛）：Morphine (10%)、Codeine、Thebaine。\n2. Benzylisoquinoline 類（平滑肌鬆弛、無成癮）：Papaverine、Noscapine（鎮咳）。",
+                use: "強效中樞止痛 (Morphine)、鎮咳 (Codeine / Noscapine)、血管擴張 (Papaverine)",
+                notes: "【SAR 考點】Morphine 具 C-3 酚羥基與 C-6 醇羥基；C-3 甲基化變成 Codeine；C-3 與 C-6 雙乙醯化變成脂溶性極高之 Heroin。",
                 structKey: "morphine"
             },
             {
@@ -1466,323 +1704,335 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "吐根 (Ipecac) [Isoquinoline 類]",
-                origin: "Cephaelis ipecacuanha、C. acuminata",
+                origin: "Cephaelis ipecacuanha",
                 family: "茜草科 Rubiaceae",
-                part: "乾燥根莖與根",
-                constituents: "Emetine（具兩個四氫異喹啉環）、Cephaeline（酚性生物鹼，催吐力比 emetine 強，甲基化即為 emetine）",
-                use: "催吐劑（吐根糖漿用於誤食毒物催吐）、小劑量作祛痰劑、治療阿米巴痢疾",
-                notes: "【重點】吐根生物鹼具有催吐與祛痰作用，「不具有鎮痛作用」；生合成前驅物為 Tyrosine + Secologanin。",
+                part: "乾燥根及根莖",
+                constituents: "Emetine（吐根鹼）、Cephaeline（吐根酚鹼，催吐力較強）",
+                use: "小劑量作祛痰劑、大劑量作中樞與局部催吐劑，Emetine 可治阿米巴痢疾",
+                notes: "【陷阱】吐根雖屬 Isoquinoline 生物鹼，但「完全沒有止痛作用」，與鴉片不同。",
                 structKey: "emetine"
             },
             {
                 id: "hydrastis",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "北美黃連 (Hydrastis / Goldenseal) [Isoquinoline 類]",
+                name: "北美黃連 (Hydrastis / Goldenseal) [含四級銨 Berberine]",
                 origin: "Hydrastis canadensis",
                 family: "毛茛科 Ranunculaceae",
-                part: "乾燥根莖與根",
-                constituents: "Hydrastine（具 γ-lactone 內酯環）、Berberine（四級銨鹽，黃色）、Canadine（不含 cephaeline）",
-                use: "黏膜收斂劑、止血、抗菌",
-                notes: "【重點】Hydrastine 結構含有五員 γ-lactone 環；北美黃連與中藥黃連皆含小檗鹼 Berberine。",
-                structKey: "hydrastine"
+                part: "乾燥根莖及根",
+                constituents: "Hydrastine（三級胺鄰苯二甲內酯異喹啉）、Berberine（小檗鹼，原小檗鹼型四級銨，呈鮮黃色）、Canadine",
+                use: "黏膜收斂止血、抗菌止瀉",
+                notes: "【四級氮重點】Berberine 具四級銨 (N⁺) 結構，呈鮮黃色，水溶性較一般生物鹼佳，亦為中藥黃連、黃柏之主要抗菌成分。",
+                structKey: "berberine"
             },
             {
                 id: "sanguinaria",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "血根 (Sanguinaria / Bloodroot) [Benzophenanthridine 類]",
+                name: "血根 (Sanguinaria / Bloodroot) [四級銨 Benzophenanthridine 類]",
                 origin: "Sanguinaria canadensis",
                 family: "罌粟科 Papaveraceae",
                 part: "乾燥根莖（折斷時流出橘紅色乳汁）",
-                constituents: "Sanguinarine（苯並菲啶類異喹啉，在稀酸中形成淡紅色鹽類）、Chelerythrine",
+                constituents: "Sanguinarine（苯並菲啶類四級銨異喹啉，在稀酸中形成淡紅色鹽類）、Chelerythrine（同為四級銨生物鹼）",
                 use: "抗牙菌斑、抗牙齦炎（添加於牙膏與漱口水）、祛痰劑",
-                notes: "【重點】Sanguinarine 游離鹼為無色結晶，但與酸結合形成鮮明的淡紅色鹽類。",
-                structKey: "berberine"
+                notes: "【四級氮重點】Sanguinarine 具四級銨 (N⁺) 結構，在稀酸中形成鮮明的淡紅色鹽類（偽鹼形態為無色結晶）。",
+                structKey: "sanguinarine"
             },
             {
                 id: "curare",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "箭毒 (Curare) [雙苄基異喹啉四級銨]",
-                origin: "Chondrodendron tomentosum（防己科）、Strychnos toxifera（馬錢科）",
-                family: "防己科 Menispermaceae / 馬錢科 Loganiaceae",
-                part: "樹皮與莖部粗萃取物（依容器分為管箭毒、葫蘆箭毒、壺箭毒）",
-                constituents: "(+)-Tubocurarine（d-Tubocurarine，雙苄基異喹啉，同時含四級銨與三級胺結構）",
-                use: "競爭性阻斷骨骼肌神經肌肉接合處 N_M 受體（手術肌肉鬆弛劑，口服無效須靜脈注射）",
-                notes: "【重點】影響神經肌肉接合處鈣離子分布並阻斷 ACh 結合；以兔子垂頭試驗 (Head-drop test) 測定生物效價。",
+                name: "箭毒 (Curare) [四級銨雙苄基異喹啉]",
+                origin: "Chondrodendron tomentosum / Strychnos toxifera",
+                family: "防己科 Menispermaceae / 馬錢科",
+                part: "樹皮與莖濃縮抽出物（竹筒裝 Tube curare）",
+                constituents: "(+)-Tubocurarine（雙苄基異喹啉，分子同時含 1 個四級銨 N⁺ 與 1 個三級胺）",
+                use: "非去極化型神經肌肉阻斷劑（阻斷骨骼肌 NM 受體，手術肌鬆弛）",
+                notes: "【四級氮 & 生物檢定】因具永久帶正電之四級銨基團，口服吸收極差（無毒），須靜脈注射始有效；使用「兔子垂頭試驗 (Rabbit head-drop test)」測定生物效價。",
                 structKey: "tubocurarine"
             },
             {
                 id: "rauwolfia",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "蘿芙木 (Rauvolfia serpentina) [Indole 類]",
-                origin: "Rauvolfia serpentina（印度蛇木）",
+                name: "蘿芙木 / 印度蛇木 (Rauwolfia) [單萜吲哚類]",
+                origin: "Rauwolfia serpentina",
                 family: "夾竹桃科 Apocynaceae",
                 part: "乾燥根",
-                constituents: "Reserpine（具 corynane 吲哚骨架與 3,4,5-trimethoxybenzoate 酯側鏈）、Rescinnamine、Ajmaline（抗心律不整）",
-                use: "降血壓劑、鎮靜劑（抑制 VMAT 耗竭交感神經末梢正腎上腺素 NE 儲存）",
-                notes: "【重點】Reserpine 具三甲氧基苯甲酸酯側鏈，過量易引起嚴重抑鬱與胃酸分泌增加。",
+                constituents: "Reserpine（利血平）、Rescinnamine、Ajmaline（抗心律不整）",
+                use: "降血壓劑與精神安定劑（耗竭交感神經末梢正腎上腺素與多巴胺）",
+                notes: "【考點】前驅物為 Tryptophan + Secologanin；副作用包括重度抑鬱症、鼻塞與胃酸分泌增加。",
                 structKey: "reserpine"
             },
             {
                 id: "catharanthus",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "長春花 (Catharanthus / Vinca) [雙聚 Indole 類]",
-                origin: "Catharanthus roseus (Vinca rosea)",
+                name: "長春花 (Catharanthus / Vinca) [雙聚吲哚生物鹼]",
+                origin: "Catharanthus roseus",
                 family: "夾竹桃科 Apocynaceae",
                 part: "乾燥全草",
-                constituents: "Vinblastine（VLB）、Vincristine（VCR，兩者皆由 Catharanthine [ibogane 骨架] 與 Vindoline [aspidospermane 骨架] 組成）",
-                use: "抗癌藥物（結合 β-tubulin 抑制微管聚合，使細胞分裂停滯於有絲分裂中期 M phase）",
-                notes: "【重點】Vinblastine 含 N-甲基（治何杰金氏淋巴瘤，骨髓抑制較強）；Vincristine 含 N-甲醯基（治急性白血病，周邊神經毒性較強）。",
+                constituents: "Vinblastine、Vincristine（由 Catharanthine 與 Vindoline 兩個單萜吲哚單元偶聯而成）",
+                use: "抗癌藥（結合 β-tubulin 抑制微管聚合，將細胞週期阻滯於 M 期）",
+                notes: "【考點】兩者結構僅差一個基團（Vinblastine 含 -CH3，毒性較偏骨髓抑制；Vincristine 含 -CHO 甲醯基，毒性較偏周邊神經病變）。",
                 structKey: "vinblastine"
             },
             {
                 id: "nux_vomica",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "馬錢子 / 番木鱉 (Nux vomica) [Indole 類]",
+                name: "番木鱉 / 馬錢子 (Nux Vomica) [單萜吲哚類]",
                 origin: "Strychnos nux-vomica",
                 family: "馬錢科 Loganiaceae",
-                part: "乾燥成熟種子（中藥須砂燙炮製減毒）",
+                part: "乾燥成熟種子",
                 constituents: "Strychnine（番木鱉鹼，約 1.2%）、Brucine（馬錢子鹼，二甲氧基衍生物，苦味極強）",
-                use: "中樞興奮毒（選擇性阻斷脊髓抑制性甘胺酸 Glycine 受體引起強直性痙攣）、苦味健胃劑",
-                notes: "【陷阱】Strychnos nux-vomica 是中樞痙攣毒，並「不是」箭毒 (Curare) 的來源植物（箭毒來自 S. toxifera 或防己科）。",
+                use: "中樞興奮毒（殺鼠劑）、中醫砂燙炮製後外用通絡止痛",
+                notes: "【機轉考點】Strychnine 競爭性阻斷脊髓抑制性神經傳導物質「Glycine 受體」，引發劇烈強直性痙攣（角弓反張）。",
                 structKey: "strychnine"
             },
             {
                 id: "physostigma",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "毒扁豆 (Physostigma / Calabar bean) [Indole 類]",
+                name: "毒扁豆 (Physostigma / Calabar Bean) [吲哚類]",
                 origin: "Physostigma venenosum",
                 family: "豆科 Fabaceae",
                 part: "乾燥成熟種子",
-                constituents: "Physostigmine (Eserine，具氨基甲酸酯 carbamate 結構)",
-                use: "可逆性乙醯膽鹼酯酶抑制劑 (AChEI)，用於縮瞳、治療青光眼與抗膽鹼藥物中毒解毒劑",
-                notes: "【重點】Physostigmine 水溶液暴露空氣與光線易水解並氧化生成紅色的 Rubreserine 而失效。",
+                constituents: "Physostigmine (Eserine，分子含氨基甲酸酯 carbamate 基團)",
+                use: "可逆性乙醯膽鹼酯酶 (AChE) 抑制劑，縮瞳治療青光眼及抗膽鹼中毒解毒劑",
+                notes: "【穩定性考點】Physostigmine 水溶液極易水解並氧化形成紅色的 Rubreserine 而失效，常加入亞硫酸氫鈉作抗氧化劑。",
                 structKey: "physostigmine"
             },
             {
                 id: "ergot",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "麥角 (Ergot) [Ergoline / Indole 類]",
-                origin: "麥角菌 Claviceps purpurea 寄生於黑麥 Secale cereale 穗上形成之乾燥菌核 (Sclerotium)",
+                name: "麥角 (Ergot) [麥角靈吲哚類]",
+                origin: "Claviceps purpurea（麥角菌寄生於黑麥子房之菌核）",
                 family: "麥角菌科 Clavicipitaceae",
                 part: "乾燥菌核 (Sclerotium)",
-                constituents: "水溶性胺類：Ergonovine（子宮收縮治產後出血）；水不溶性胜肽類：Ergotamine（含 5 個 N，血管收縮治偏頭痛）、Ergotoxine；半合成 Bromocriptine（D2 促效劑抑泌乳素）",
-                use: "產後子宮收縮止血、急性偏頭痛、帕金森氏症與高泌乳素血症",
-                notes: "【重點】生物鹼命名法字尾 -ine 為左旋具藥理活性（如 Ergotamine）；字尾 -inine 為右旋異構物無活性（如 Ergotaminine）。",
+                constituents: "1. 水溶性單純醯胺類：Ergonovine (Ergometrine，強效子宮收縮止血)。\n2. 水不溶性三胜肽類：Ergotamine（分子含 5 個氮原子，腦血管收縮治急性偏頭痛）。",
+                use: "產後子宮收縮止血、急性偏頭痛治療（半合成衍生物 Bromocriptine 治帕金森氏症與高泌乳素血症）",
+                notes: "【立體異構物陷阱】左旋「-ine」字尾（如 Ergotamine）具生理活性；右旋「-inine」字尾（如 Ergotaminine）則無藥理活性！",
                 structKey: "ergotamine"
             },
             {
                 id: "pilocarpus",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "毛果芸香 (Pilocarpus / Jaborandi) [Imidazole 類]",
-                origin: "Pilocarpus jaborandi、P. microphyllus",
+                name: "毛果芸香葉 (Pilocarpus / Jaborandi) [Imidazole 類]",
+                origin: "Pilocarpus jaborandi / P. microphyllus",
                 family: "芸香科 Rutaceae",
                 part: "乾燥小葉",
-                constituents: "(+)-Pilocarpine（含 Imidazole 環與 γ-lactone 內酯環，前驅物為 Histidine）",
-                use: "直接作用擬副交感神經 M 受體促效劑：縮瞳治療窄角型青光眼、治療放射線治療後口乾症",
-                notes: "【重點】在鹼性環境下 γ-lactone 內酯環易水解開環成無活性的 Pilocarpic acid，或差向異構化為無活性的 Isopilocarpine。",
+                constituents: "(+)-Pilocarpine（前驅物為 Histidine，含 Imidazole 環與 γ-lactone 內酯環）",
+                use: "直接興奮副交感神經 M 受體：縮瞳治窄角型青光眼、增加唾液分泌治口乾症",
+                notes: "【穩定性考點】分子中的 γ-lactone 內酯環在鹼性環境下易水解開環成無活性之 pilocarpic acid，或在酸性下差向異構化為無活性之 isopilocarpine。",
                 structKey: "pilocarpine"
             },
             {
-                id: "veratrum",
+                id: "caffeine_purine",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "綠藜蘆 (Veratrum viride) & 白藜蘆 [固醇類生物鹼]",
-                origin: "Veratrum viride（綠藜蘆）、V. album（白藜蘆）",
-                family: "百合科 Liliaceae",
-                part: "乾燥根莖與根",
-                constituents: "Protoveratrine A & B（C-nor-D-homosteroid 固醇類生物鹼酯類，水解得 protoverine + acetic acid + methylbutyric acid，不含 butyric acid）",
-                use: "反射性抑制血管運動中樞，用於降血壓與子癇前症",
-                notes: "【必考區分】綠藜蘆與白藜蘆含「固醇類生物鹼」具降血壓作用（無強心作用）；黑藜蘆 (Helleborus niger) 才含強心苷 bufadienolide！",
-                structKey: null
+                name: "咖啡、茶葉與可可 [Purine 黃嘌呤類生物鹼胺]",
+                origin: "Coffea arabica / Camellia sinensis / Theobroma cacao",
+                family: "茜草科 / 山茶科 / 錦葵科",
+                part: "種子 / 葉片",
+                constituents: "Caffeine（1,3,7-三甲基黃嘌呤，可昇華）、Theophylline（1,3-二甲基黃嘌呤，茶葉含，支氣管擴張）、Theobromine（3,7-二甲基黃嘌呤，可可含，利尿）",
+                use: "中樞興奮、抑制磷酸二酯酶 (PDE) 並拮抗 Adenosine 受體、支氣管擴張",
+                notes: "【嘌呤氮來源必考】黃嘌呤環上四個氮原子分別來自「Aspartic acid (N-1)、Glutamine (N-3, N-9)、Glycine (N-7)」，絕對不含 Serine！可用 Murexide test 呈紫紅色鑑別。",
+                structKey: "caffeine"
             },
             {
-                id: "ephedra_colchicum_amines",
+                id: "colchicum",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "麻黃、秋水仙、巧茶、烏羽玉 [生物鹼胺類 Protoalkaloids]",
-                origin: "麻黃 Ephedra sinica（麻黃科）；秋水仙 Colchicum autumnale（百合科）；巧茶 Catha edulis；烏羽玉 Lophophora williamsii（仙人掌科）",
-                family: "麻黃科 / 百合科 / 衛矛科 / 仙人掌科",
-                part: "草質莖 / 球莖與種子 / 葉 / 地上部",
-                constituents: "Ephedrine（氮在側鏈，擬交感支氣管擴張）；Colchicine（Tropolone 環 + 乙醯胺基，無鹼性，抑微管聚合治痛風）；Cathinone（中樞興奮）；Mescaline（致幻劑）",
-                use: "支氣管氣喘、鼻塞、急性痛風發作",
-                notes: "【重點】生物鹼胺類 (Alkaloidal amines) 氮原子不在雜環內；秋水仙素因氮為醯胺鍵而不具鹼性，無法與酸成鹽。",
+                name: "秋水仙 (Colchicum) [Tropolone 類生物鹼胺]",
+                origin: "Colchicum autumnale",
+                family: "秋水仙科 Colchicaceae（舊百合科）",
+                part: "乾燥成熟種子及球莖",
+                constituents: "Colchicine（氮原子位於環外乙醯胺基，呈中性無鹼性，不與一般酸成鹽）",
+                use: "專治急性痛風發作（抑制白血球微管聚合與趨化作用），植物育種誘導多倍體",
+                notes: "【理化特性陷阱】Colchicine 因氮原子形成醯胺鍵 (amide)，水溶液呈中性、不溶於石油醚、可溶於水與氯仿，且無法與稀酸形成鹽類。",
                 structKey: "colchicine"
             },
             {
-                id: "purine_xanthines",
+                id: "ephedra",
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
-                name: "黃嘌呤類 (Purine)：咖啡因、茶鹼、可可鹼",
-                origin: "咖啡 Coffea arabica（茜草科）、茶 Camellia sinensis（山茶科）、可樂果 Cola nitida（梧桐科）、瑪黛茶、瓜拿納",
-                family: "茜草科 / 山茶科 / 梧桐科 / 冬青科 / 無患子科",
-                part: "種子 / 葉",
-                constituents: "Caffeine（1,3,7-三甲基黃嘌呤，脂溶性最高、穿透 BBB 能力最強）；Theophylline（1,3-二甲基，支氣管擴張最強）；Theobromine（3,7-二甲基，可可主成分，利尿）",
-                use: "中樞興奮、支氣管氣喘、利尿、早產兒呼吸暫停",
-                notes: "【重點】Purine 環四個氮原子來源：Aspartic acid、Glutamine、Glycine（非 Serine）。零陵香豆 (Tonka bean) 含 coumarin，不含咖啡因。",
-                structKey: "caffeine"
+                name: "麻黃 (Ephedra / Ma Huang) [Phenylalkylamine 生物鹼胺]",
+                origin: "Ephedra sinica（草麻黃）、E. intermedia、E. equisetina",
+                family: "麻黃科 Ephedraceae",
+                part: "乾燥草質莖（中醫發汗解表用莖，止汗用麻黃根）",
+                constituents: "(-)-Ephedrine（麻黃鹼）、(+)-Pseudoephedrine（偽麻黃鹼）",
+                use: "直接與間接交感神經興奮劑：擴張支氣管平喘、鼻黏膜血管收縮解鼻塞、發汗解表",
+                notes: "【中藥典第四版】《臺灣中藥典》規定麻黃含 Ephedrine 與 Pseudoephedrine 總量「不得少於 0.8%」。麻黃根含 Ephedradines 具降壓止汗作用，與麻黃莖相反。",
+                structKey: "ephedrine"
             },
 
-            // ---------- 7. 中藥各論 / 炮製 / 藥典 ----------
+            // ---------- 7. 中藥各論/炮製/藥典 ----------
             {
-                id: "tcm_classics_processing",
+                id: "salvia_danshen",
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
-                name: "中藥經典、七情配伍、炮製法與道地藥材",
-                origin: "《本草拾遺》（唐·陳藏器，首創十劑）、《炮炙論》（南北朝·雷斆）、《太平惠民和劑局方》（宋）、《飲膳正要》（元·忽思慧）",
-                family: "中藥總論與炮製學",
-                part: "炮製輔料與產地",
-                constituents: "半夏（天南星科，生用含尿黑酸 homogentisic acid 與草酸鈣針晶致麻舌，須水漂、生薑、明礬炮製）；葛根主含異黃酮 puerarin、daidzein（非 lignans）",
-                use: "減毒增效、改變藥性",
-                notes: "【重點】相須：黃柏配知母；相惡：萊菔子惡人參。炒炭止血：荊芥炭、梔子（生用走氣分瀉火，炒黑入血分止血）。炙甘草用蜂蜜（非生薑）。四大懷藥（河南）：地黃、牛膝、山藥、菊花；山東東阿：阿膠；廣東新會：廣陳皮。",
-                structKey: null
-            },
-            {
-                id: "tcm_families_parts",
-                cat: "tcm_herbs",
-                catLabel: "7. 中藥各論/炮製/藥典",
-                name: "中藥易混淆科別、特殊藥用部位與關木通禁用",
-                origin: "百合科（知母、麥門冬、天門冬、黃精、川貝母 F. cirrhosa / 浙貝母 F. thunbergii）；唇形科（黃芩、丹參、益母草，非芸香科）",
-                family: "多科別易混淆整理",
-                part: "特殊藥用部位",
-                constituents: "關木通（馬兜鈴科）含腎毒性馬兜鈴酸 (aristolochic acid) 已禁用；木通科/川木通用藤莖",
-                use: "基原與真偽品鑒別",
-                notes: "【高頻陷阱】鎖陽屬鎖陽科；三七/人參屬五加科（非百合科）。細辛屬馬兜鈴科（非菊科）。茯苓、豬苓屬多孔菌科（非麥角菌科），豬苓用菌核（非果實）。蘇木用心材；連翹用果實；辛夷用花蕾；夏枯草用果穗；覆盆子與訶子用果實（非種子）。",
-                structKey: null
-            },
-            {
-                id: "tcm_diaphoretic_heat",
-                cat: "tcm_herbs",
-                catLabel: "7. 中藥各論/炮製/藥典",
-                name: "解表藥與清熱藥指標成分 (黃芩、黃連、龍膽、牡丹皮、知母等)",
-                origin: "柴胡（繖形科）；黃芩；黃連 & 黃柏；龍膽；苦參；紫草；射干；金銀花；連翹；牡丹皮；知母",
-                family: "繖形科 / 唇形科 / 毛茛科 / 龍膽科",
-                part: "根、根莖、花蕾、果實、根皮",
-                constituents: "柴胡：saikosaponins A/D；黃芩：baicalein/baicalin；黃連/黃柏：berberine；龍膽：gentiopicroside（苦參才含 matrine）；紫草：shikonin（萘醌）；射干：tectoridin；金銀花：chlorogenic acid；牡丹皮：paeonol、paeoniflorin（單萜苷）；知母：mangiferin（C-苷）、timosaponin A-III",
-                use: "和解少陽、清熱燥濕、清熱瀉火解毒",
-                notes: "【重點】升麻含 ferulic acid；荊芥含 d-menthone；紫蘇含 perillaldehyde；連翹含木脂素苷 forsythin 與 arctiin；蒲公英無止嘔作用。",
-                structKey: "baicalin"
-            },
-            {
-                id: "tcm_damp_qi_phlegm",
-                cat: "tcm_herbs",
-                catLabel: "7. 中藥各論/炮製/藥典",
-                name: "化濕、溫裏、理氣、消食與止咳化痰藥",
-                origin: "蒼朮、厚朴（木蘭科）、陳皮（Citrus reticulata）、附子、麥芽、桔梗、胖大海、旋覆花、枇杷葉、桑白皮",
-                family: "菊科 / 木蘭科 / 芸香科 / 毛茛科 / 桑科",
-                part: "根莖、樹皮、果皮、子根、發芽果實、葉",
-                constituents: "蒼朮：β-eudesmol、atractylodin；厚朴：新木脂素 magnolol、honokiol；陳皮：hesperidin、d-limonene；附子：雙萜生物鹼 aconitine；桔梗：platycodin D、inulin；旋覆花：inulicin；枇杷葉：eriojaposide A；桑白皮：morusin",
-                use: "芳香化濕、行氣燥濕、回陽救逆、雙向調節乳汁、化痰止咳",
-                notes: "【陷阱】蒼朮屬化濕藥，白朮屬補氣藥；香附屬理氣藥（非溫裏藥）；麥芽小劑量催乳、大劑量回乳；胖大海含 bassorin。",
-                structKey: null
-            },
-            {
-                id: "tcm_blood_stasis",
-                cat: "tcm_herbs",
-                catLabel: "7. 中藥各論/炮製/藥典",
-                name: "活血祛瘀與止血藥 (丹參、川芎、當歸、延胡索、益母草、牛膝等)",
-                origin: "丹參（唇形科）、川芎、當歸、延胡索（罌粟科）、益母草（唇形科）、牛膝、紅花、血竭、水蛭、三七、艾葉",
-                family: "唇形科 / 繖形科 / 罌粟科 / 五加科",
-                part: "根、根莖、全草、花、樹脂、動物體",
-                constituents: "丹參：水溶性 magnesium lithospermate B、脂溶性 tanshinone IIA；川芎：ligustrazine、ligustilide；延胡索：l-tetrahydropalmatine；益母草：stachydrine、leonurine；牛膝：oleanolic acid、ecdysterone；紅花：carthamin（C-苷）；血竭：dracorubin；水蛭：hirudin（多肽占 49% 以上）；三七：dencichine",
-                use: "活血化瘀、擴張血管降壓、鎮痛、化瘀止血",
-                notes: "【陷阱】牛膝具血管擴張降血壓作用（非血管收縮）；當歸補血湯由黃耆：當歸 = 5:1 組成；延胡索屬罌粟科（非百合科）。",
+                name: "丹參 (Salviae Miltiorrhizae Radix) [脂溶性＋水溶性雙指標]",
+                origin: "Salvia miltiorrhiza",
+                family: "唇形科 Lamiaceae",
+                part: "乾燥根及根莖",
+                constituents: "1. 脂溶性鄰醌雙萜：Tanshinone IIA（丹參酮 IIA，呈紅色）。\n2. 水溶性酚酸類：Salvianolic acid B（丹酚酸 B）。",
+                use: "活血祛瘀、通經止痛、清心除煩（改善冠心病微循環）",
+                notes: "【中藥典第四版】《臺灣中藥典》規定：Tanshinone IIA 不得少於 0.20%；Salvianolic acid B 不得少於 3.0%。注意「十八反」中藜蘆反丹參！",
                 structKey: "tanshinone"
             },
             {
-                id: "tcm_tonics_pharmacopoeia",
+                id: "scutellaria",
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
-                name: "補虛、安神、平肝藥 & 《臺灣中藥典》第四版指標成分規範",
-                origin: "人參、黃耆、黃精、地黃、杜仲、淫羊藿、補骨脂、續斷、枸杞子、石斛、龜板、酸棗仁、遠志、鉤藤",
-                family: "五加科 / 豆科 / 百合科 / 玄參科 / 茜草科",
-                part: "根、塊根、樹皮、葉、果實、帶鉤莖枝",
-                constituents: "人參：dammarane 型 ginsenoside Rg1/Re/Rb1；黃耆：cycloartane 型 astragaloside IV；地黃：catalpol、水蘇糖 stachyose；杜仲：pinoresinol diglucoside；淫羊藿：icariin；續斷：cantleyine；枸杞：zeaxanthin、kukoamine A；石斛：dendrobine；酸棗仁：spinosin（C-苷）；遠志：onjisaponin E；鉤藤：rhynchophylline（無抗發炎作用）",
-                use: "補氣滋陰、補腎壯陽、安神益智、平肝息風",
-                notes: "【中藥典第四版必背】麻黃：ephedrine+pseudoephedrine ≥ 0.8%；甘草：glycyrrhizic acid ≥ 2.0%、liquiritin ≥ 0.5%；人參：Rg1+Re ≥ 0.30%、Rb1 ≥ 0.20%；丹參：tanshinone IIA ≥ 0.20%、salvianolic acid B ≥ 3.0%；銀杏葉：黃酮苷 ≥ 24%、內酯 ≥ 6%、銀杏酸 ginkgolic acid < 5 ppm。龜板微量元素鋅 (Zn) 最豐富。",
+                name: "黃芩 (Scutellariae Radix) [黃酮類清熱燥濕藥]",
+                origin: "Scutellaria baicalensis",
+                family: "唇形科 Lamiaceae",
+                part: "除去周皮之乾燥根",
+                constituents: "Baicalin（黃芩苷）、Baicalein（黃芩素）、Wogonin（漢黃芩素）",
+                use: "清熱燥濕、瀉火解毒、止血安胎",
+                notes: "【炮製變綠陷阱】黃芩含有內源性酵素 Baicalinase，若遇冷水浸潤或保存不當，會將黃色的 Baicalin 水解成 Baicalein，進而氧化轉為「綠色」導致藥效降低，故黃芩須用「沸水煮或蒸」以殺酶保苷！",
+                structKey: "baicalein"
+            },
+            {
+                id: "coptis_phellodendron",
+                cat: "tcm_herbs",
+                catLabel: "7. 中藥各論/炮製/藥典",
+                name: "黃連 (Coptidis Rhizoma) & 黃柏 [四級銨小檗鹼代表]",
+                origin: "Coptis chinensis（毛茛科）/ Phellodendron chinense（芸香科）",
+                family: "毛茛科 / 芸香科",
+                part: "乾燥根莖 / 除去粗皮之乾燥樹皮",
+                constituents: "Berberine（小檗鹼）、Palmatine（巴馬汀）、Coptisine（黃連鹼），皆為原小檗鹼型四級銨生物鹼",
+                use: "清熱燥濕、瀉火解毒（細菌性腸炎與痢疾）",
+                notes: "【科別比較】黃連屬毛茛科用「根莖」；黃柏屬芸香科用「樹皮」；兩者皆因富含四級銨生物鹼 Berberine 而呈鮮黃色與極苦味。",
+                structKey: "berberine"
+            },
+            {
+                id: "poria_polyporus",
+                cat: "tcm_herbs",
+                catLabel: "7. 中藥各論/炮製/藥典",
+                name: "茯苓 (Poria) & 豬苓 (Polyporus) [多孔菌科菌核]",
+                origin: "Wolfiporia cocos（茯苓）/ Polyporus umbellatus（豬苓）",
+                family: "多孔菌科 Polyporaceae",
+                part: "乾燥菌核 (Sclerotium)",
+                constituents: "茯苓多醣 Pachyman（β-1,3-葡聚醣）、三萜類 Pachymic acid（茯苓酸）",
+                use: "利水滲濕、健脾寧心（茯苓皮偏行水消腫，茯神寧心安神）",
+                notes: "【常考陷阱】茯苓與豬苓皆屬「多孔菌科」的「菌核」（不是麥角菌科，也不是果實或塊根）。",
+                structKey: null
+            },
+            {
+                id: "tcm_processing",
+                cat: "tcm_herbs",
+                catLabel: "7. 中藥各論/炮製/藥典",
+                name: "中藥經典炮製減毒增效與藥性轉換總整理",
+                origin: "《雷公炮炙論》·《炮炙大法》· 現代炮製規範",
+                family: "中藥炮製學核心",
+                part: "水製 · 火製 · 水火共製",
+                constituents: "1. 半夏（天南星科）：生品含刺激性草酸鈣針晶與尿黑酸 (homogentisic acid)，須用「水漂＋生薑＋明礬」炮製（法半夏/薑半夏）以減毒止嘔。\n2. 附子（毛茛科）：生品含劇毒雙酯型烏頭鹼 (Aconitine)，經鹽漬與水煮水解為單酯型 Benzoylaconine，毒性大幅降低。\n3. 梔子 / 荊芥：炒黑成炭後增強止血作用（梔子「生用走氣分瀉火，炒黑入血分止血」）。\n4. 炙甘草：用「蜂蜜」蜜炙（非生薑），增強補脾益氣、緩急止痛。",
+                use: "降低毒性或刺激性、改變歸經與增強療效",
+                notes: "【藥用部位陷阱】連翹、覆盆子、訶子為「乾燥果實」；辛夷、丁香、金銀花為「乾燥花蕾」；蘇木、沉香為「心材/木材」；益母草屬「唇形科」全草（非芸香科）；延胡索屬「罌粟科」塊莖（非百合科）。",
                 structKey: null
             },
 
-            // ---------- 8. 萜類 / 苯丙烷 / 樹脂 ----------
+            // ---------- 8. 萜類/苯丙烷/樹脂 ----------
             {
-                id: "monoterpenes",
+                id: "artemisia_qinghao",
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
-                name: "薄荷、麝香酚、樟腦、桉葉油、環烯醚萜 [單萜與揮發油製備]",
-                origin: "Peppermint / Spearmint；Thymus vulgaris；Cinnamomum camphora；Eucalyptus；龍膽/梔子/地黃",
-                family: "唇形科 / 樟科 / 桃金孃科",
-                part: "全草、葉、木部蒸餾揮發油",
-                constituents: "Peppermint：(-)-(4S)-Limonene C-3 羥基化得 menthol（綠薄荷 C-6 羥基化得 carvone）；Thymol（單環單萜酚，薄荷 Mentha arvensis 不含 thymol）；Camphor（雙環單萜酮，非醇類，天然右旋 d-form）；Cineole；環烯醚萜 gentiopicroside、geniposide、catalpol",
-                use: "芳香健胃、局部止癢、祛痰、利膽",
-                notes: "【揮發油製備與分析】具高折射率、溶於乙醇、不易酸敗、以 GC 分析（非 HPLC）。柑橘果皮（檸檬油）用壓榨法 (Expression)；薰衣草/肉豆蔻/香茅用水蒸氣蒸餾；玫瑰/茉莉用脂吸法 (Enfleurage) 或溶劑萃取。",
-                structKey: "menthol"
-            },
-            {
-                id: "sesqui_di_tetra_terpenes",
-                cat: "terpene_chemo",
-                catLabel: "8. 萜類/苯丙烷/樹脂",
-                name: "青蒿素、洋甘菊、紫杉醇、銀杏內酯、弗司可林、胡蘿蔔素",
-                origin: "Artemisia annua；Matricaria recutita；Taxus baccata；Ginkgo biloba；Coleus forskohlii",
-                family: "菊科 / 紅豆杉科 / 銀杏科 / 唇形科",
-                part: "全草 / 頭狀花序 / 針葉 / 葉 / 根",
-                constituents: "倍半萜：Artemisinin（過氧橋 + 內酯，衍生物 Artemether 脂溶性高）、Matricin → Chamazulene（藍色抗炎）、β-Cadinene（不含內酯）；雙萜：Taxol（6/8/6 三環，由 10-Deacetylbaccatin III 半合成）、Ginkgolides（雙萜內酯，anti-PAF）、Forskolin（雙萜無內酯，活化 adenylate cyclase 升 cAMP）；四萜：β-Carotene（由 Lycopene 兩端環化形成）、Vitamin A（Retinol，一級醇；Isotretinoin 具羧基）",
-                use: "抗瘧、抗發炎、抗癌、改善循環、降眼壓與血壓、治嚴重痤瘡",
-                notes: "【陷阱】銀杏內酯 (Ginkgolide) 與弗司可林 (Forskolin) 皆屬「雙萜類」（非倍半萜）；10-Deacetylbaccatin III 無抗癌活性。",
+                name: "青蒿 (Artemisia Annua) [倍半萜內酯過氧化物]",
+                origin: "Artemisia annua（黃花蒿）",
+                family: "菊科 Asteraceae",
+                part: "乾燥地上部（低溫乙醚萃取，高溫會破壞過氧橋）",
+                constituents: "Artemisinin（青蒿素，分子含 1,2,4-三氧六環過氧橋與內酯環）；半合成衍生物 Artesunate、Artemether",
+                use: "高效速效抗瘧疾藥（治療抗氯奎寧之惡性瘧）",
+                notes: "【結構必考】屬倍半萜內酯 (Sesquiterpene lactone, C15)，其分子內的「過氧橋 (Endoperoxide bridge)」遇血紅素鐵離子裂解產生自由基殺滅瘧原蟲，為活性必需基團。",
                 structKey: "artemisinin"
             },
             {
-                id: "phenylpropanoids_coumarins_lignans",
+                id: "ginkgo",
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
-                name: "丁香、桂皮、冬青、辣椒素、卡瓦、香豆素、鬼臼毒素、水飛薊",
-                origin: "Shikimic acid pathway（PEP + D-erythrose 4-phosphate → shikimic → chorismic → prephenic → Phe/Tyr → cinnamic acid）",
-                family: "桃金孃科 / 樟科 / 茄科 / 繖形科 / 小檗科 / 菊科",
-                part: "花蕾、樹皮、果實、根莖",
-                constituents: "Eugenol（丁香牙科止痛）；Cinnamic aldehyde；Methyl salicylate；Capsaicin（耗竭 Substance P 止神經痛，不治乾癬）；Kavalactones（卡瓦抗焦慮，具肝毒性）；Dicumarol（拮抗 Vit K）；Psoralen / Methoxsalen（PUVA 治白斑與乾癬，不治白內障）；Khellin（Ammi visnaga 果實，Furochromone 擴張冠脈與解腎絞痛）；Podophyllotoxin（trans-lactone，半合成 Etoposide 抑 Topoisomerase II 停滯於 G2 期）；Silybin（flavonolignan 保肝）",
-                use: "局部止痛、抗凝血、光化學療法、抗癌、保肝",
-                notes: "【重點】黃酮類 Hesperidin（陳皮苷）與 Rutin（芸香苷，維生素 P）降低微血管通透性；Rutin 水解得 quercetin + glucose + rhamnose（Hyperoside 得 galactose）。",
+                name: "銀杏葉 (Ginkgo Folium) [雙萜內酯＋黃酮醇苷]",
+                origin: "Ginkgo biloba",
+                family: "銀杏科 Ginkgoaceae",
+                part: "乾燥葉",
+                constituents: "1. 雙萜內酯 (Diterpene lactones, C20)：Ginkgolides A, B, C（拮抗血小板活化因子 PAF）及倍半萜 Bilobalide。\n2. 黃酮醇苷：Quercetin、Kaempferol 糖苷。\n3. 毒性成分：Ginkgolic acids（銀杏酸，具過敏與細胞毒性）。",
+                use: "改善末梢血液循環障礙、腦部循環與認知功能",
+                notes: "【中藥典第四版 & 骨架陷阱】1. Ginkgolides 為「雙萜 (Diterpenes)」（非倍半萜）。2. 《臺灣中藥典》規定銀杏葉萃取物含黃酮苷 ≥ 24%、萜類內酯 ≥ 6%，且毒性成分「銀杏酸 (Ginkgolic acid) 須低於 5 ppm」！",
+                structKey: null
+            },
+            {
+                id: "taxus_taxol",
+                cat: "terpene_chemo",
+                catLabel: "8. 萜類/苯丙烷/樹脂",
+                name: "太平洋紫杉 (Pacific Yew) [紫杉烷雙萜生物鹼]",
+                origin: "Taxus brevifolia（樹皮）/ Taxus baccata（針葉）",
+                family: "紅豆杉科 Taxaceae",
+                part: "樹皮（商業多由歐洲紫杉針葉所含 10-Deacetylbaccatin III 半合成）",
+                constituents: "Paclitaxel (Taxol，三環雙萜紫杉烷骨架，具 C-13 酯側鏈與四員氧雜環丁烷 oxetane 環)",
+                use: "抗癌藥（促進微管蛋白聚合並穩定微管，抑制解聚，阻滯細胞分裂）",
+                notes: "【機轉對照必考】Paclitaxel (Taxol) 是「促進微管聚合並防止解聚」；而長春花鹼 (Vinblastine) 與秋水仙素 (Colchicine) 則是「抑制微管聚合」！",
+                structKey: null
+            },
+            {
+                id: "podophyllum",
+                cat: "terpene_chemo",
+                catLabel: "8. 萜類/苯丙烷/樹脂",
+                name: "鬼臼 (Podophyllum / Mayapple) [木脂素 Lignan]",
+                origin: "Podophyllum peltatum / P. hexandrum",
+                family: "小檗科 Berberidaceae",
+                part: "乾燥根莖及根（樹脂 Podophyllin）",
+                constituents: "Podophyllotoxin（鬼臼毒素，由兩分子 C6-C3 苯丙烷單元偶聯而成的木脂素 Lignan）",
+                use: "外用治療尖圭濕疣（菜花）；半合成衍生物 Etoposide 與 Teniposide 抑制 Topoisomerase II 治療小細胞肺癌與睪丸癌",
+                notes: "【骨架必考】Podophyllotoxin 屬於「木脂素 (Lignan)」，由 Shikimic acid 途徑之兩分子苯丙烷 (C6-C3) 單元連接而成。",
                 structKey: "podophyllotoxin"
             },
             {
-                id: "tannins_resins_balsams",
+                id: "rosin_volatile_oils",
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
-                name: "鞣質 (Tannins)、松香 (Rosin)、沒藥 (Myrrh) 與香膠 (Balsams)",
-                origin: "五倍子/沒食子（殼斗科）；Pinus（松香）；Commiphora molmol（橄欖科沒藥）；Myroxylon pereirae（秘魯香膠）；Storax（金縷梅科）；Mastic（漆樹科乳香）",
-                family: "殼斗科 / 松科 / 橄欖科 / 豆科 / 金縷梅科 / 漆樹科",
-                part: "蟲癭、樹幹分泌物、樹脂",
-                constituents: "鞣質可沉澱明膠、生物鹼、重金屬（不沉澱葡萄糖）；縮合型鞣質單體為 flavan-3-ol（catechin），與酸加熱聚合成不溶性紅色 phlobaphenes。Rosin（含 abietic acid 酸酐，作硬化劑）；Myrrh（oleo-gum-resin，含 commiphoric acids，字源阿拉伯語 bitter）；Sumatra benzoin（含 coniferyl cinnamate）",
-                use: "收斂止瀉、硬化劑、疥瘡與痔瘡外用、牙科塗料 (Mastic)",
-                notes: "【陷阱】Rosin 屬 resin（非 balsam）；Myrrh 屬 oleo-gum-resin（非純 oleoresin）；Storax 屬 balsam（含肉桂酸/苯甲酸）。",
+                name: "松香 (Rosin) 與揮發油製備法總整理",
+                origin: "Pinus palustris（松香）· 柑橘皮 · 玫瑰/茉莉花瓣",
+                family: "松科 Pinaceae / 芸香科 / 薔薇科",
+                part: "油樹脂蒸餾殘留物 / 果皮 / 花瓣",
+                constituents: "1. 松香 (Rosin / Colophony)：蒸餾松節油後留下之固體樹脂，主含三環雙萜酸 Abietic acid（松香酸，約 90%）。\n2. 揮發油提取法：一般植物（薄荷、丁香、肉桂）用「水蒸氣蒸餾法」；柑橘類果皮（檸檬油、橙皮油）因易受熱氧化劣變用「壓榨法 (Expression)」；玫瑰、茉莉花瓣用「脂吸法 (Enfleurage)」。",
+                use: "膏藥與硬膏黏性基質、芳香矯味劑",
+                notes: "【分析方法陷阱】揮發油組成分析首選「氣相層析法 (GC / GC-MS)」，而非 HPLC；倍半萜中 β-Cadinene 不含內酯環，而 Artemisinin、Santonin、Parthenolide 皆含內酯環。",
                 structKey: "abietic"
             },
 
             // ---------- 9. 生物技術藥物 ----------
             {
-                id: "biotech_insulin_restriction",
+                id: "mab_nomenclature",
                 cat: "biotech",
                 catLabel: "9. 生物技術藥物",
-                name: "重組人胰島素、單株抗體命名、限制酶與 PCR 條件",
-                origin: "基因重組工程 / 融合瘤技術 (Hybridoma) / 細菌防禦系統",
-                family: "生物技術與生物製劑",
-                part: "重組蛋白質、抗體與核酸酶",
-                constituents: "1. 首個重組蛋白質藥物：Human Insulin (Humulin)（首個單株抗體為 Muromonab-CD3）。\n2. 限制酶 (Restriction enzymes)：細菌產生之核酸內切酶，辨識並切斷雙股 DNA 4–8 個迴文序列（非 3 個），防禦噬菌體。",
-                use: "糖尿病、自體免疫疾病、癌症標靶治療與分子診斷",
-                notes: "【重點】mAb 字尾：-momab（鼠源 100%）、-ximab（嵌合型 ~65% 人源）、-zumab（人源化 ~90-95% 人源）、-mumab/-umab（全人源 100%）。PCR 三步驟：變性 Denaturation (94–96°C) → 黏合 Annealing (50–65°C) → 延伸 Extension (72°C, Taq polymerase)。",
+                name: "單株抗體 (mAb) 國際非專利藥名 (INN) 字尾規則",
+                origin: "融合瘤技術與基因工程重組抗體",
+                family: "生物技術製劑",
+                part: "IgG 免疫球蛋白結構",
+                constituents: "1. -omab：鼠源性 (Murine)，免疫原性最高（如 Ibritumomab）。\n2. -ximab：嵌合型 (Chimeric，約 65% 人源，保留鼠源可變區，如 Rituximab、Infliximab、Cetuximab）。\n3. -zumab：人源化 (Humanized，>90% 人源，僅保留鼠源 CDR 互補決定區，如 Trastuzumab、Bevacizumab、Pembrolizumab）。\n4. -umab：全人源 (Human，100% 人源序列，如 Adalimumab、Nivolumab、Dupilumab）。",
+                use: "標靶抗癌、自體免疫疾病與免疫檢查點抑制劑",
+                notes: "【字中靶點提示】字根中含 -tu- 代表腫瘤 (Tumor，如 Rituximab)；-li- 代表免疫調節 (Immunomodulator，如 Adalimumab)；-ci- 代表心血管系統 (Cardiovascular，如 Abciximab)。",
+                structKey: null
+            },
+            {
+                id: "recombinant_biologics",
+                cat: "biotech",
+                catLabel: "9. 生物技術藥物",
+                name: "重組蛋白與細胞激素類生物製劑代表",
+                origin: "E. coli / CHO 中國倉鼠卵巢細胞表達系統",
+                family: "生物技術製劑",
+                part: "重組多肽與醣蛋白",
+                constituents: "1. Epoetin alfa (EPO)：促紅血球生成素（CHO 細胞表現，具醣基化修飾），治腎性貧血。\n2. Filgrastim (G-CSF)：顆粒球群落刺激因子（E. coli 表現，無醣基化），治化療後嗜中性白血球低下。\n3. Alteplase (t-PA)：組織胞漿素原活化劑，溶解急性缺血性中風與心肌梗塞血栓。\n4. Etanercept：可溶性 TNF-α 受體融合蛋白（字尾 -cept），治類風濕性關節炎。",
+                use: "血液系統疾病、血栓溶解與自體免疫調節",
+                notes: "【表達系統考點】大腸桿菌 (E. coli) 缺乏真核細胞的高基氏體修飾系統，無法進行複雜「N-端醣基化 (Glycosylation)」，故需醣基化才能維持半衰期的醣蛋白（如 EPO、單株抗體）須由哺乳動物細胞（如 CHO 細胞）生產。",
                 structKey: null
             }
         ];
 
-        // ==================== 應用程式狀態管理 ====================
-        const STORAGE_KEY = 'brown_pharm_mastered_v12';
+        // ==================== 全域狀態變數 ====================
         let currentCategory = 'all';
         let searchQuery = '';
         let onlyStructFilter = false;
@@ -1791,18 +2041,73 @@
         let currentSmilesString = '';
         let toastTimer = null;
 
-        // ==================== 本地儲存精熟進度 ====================
+        // 儲存鍵值（支援自動承接舊版精熟紀錄）
+        const STORAGE_KEY = 'brown_pharm_mastered_v12';
+        const LEGACY_KEYS = ['brown_pharm_mastered_v11', 'brown_pharm_mastered_v10', 'brown_pharm_mastered_v9'];
+
+        // 經典黑白教科書（ChemDraw / Wikipedia）風格繪圖參數（加大鍵長與排斥迭代，防止原子重疊）
+        function getChemDrawOptions(width, height, isModal, noTerminalCarbons) {
+            return {
+                width: width,
+                height: height,
+                bondThickness: isModal ? 1.8 : 1.5,
+                bondLength: isModal ? 24 : 17,
+                shortBondLength: 0.85,
+                bondSpacing: isModal ? 4.2 : 3.2,
+                atomVisualization: 'default',
+                isomeric: true,
+                debug: false,
+                terminalCarbons: !noTerminalCarbons,
+                explicitHydrogens: false,
+                overlapSensitivity: 0.42,
+                overlapResolutionIterations: 5,
+                compactDrawing: false,
+                fontFamily: 'Arial, Helvetica, sans-serif',
+                fontSizeLarge: isModal ? 11 : 8.5,
+                fontSizeSmall: isModal ? 7.5 : 6,
+                padding: isModal ? 20 : 12,
+                themes: {
+                    light: {
+                        C: '#000000',
+                        O: '#000000',
+                        N: '#000000',
+                        F: '#000000',
+                        CL: '#000000',
+                        BR: '#000000',
+                        I: '#000000',
+                        P: '#000000',
+                        S: '#000000',
+                        B: '#000000',
+                        SI: '#000000',
+                        H: '#000000',
+                        BACKGROUND: '#FFFFFF'
+                    }
+                }
+            };
+        }
+
+        // ==================== 精熟進度本機存取 ====================
         function loadMastery() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('brown_pharm_mastered_v11');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        masteredHerbIds = new Set(parsed);
+                let saved = localStorage.getItem(STORAGE_KEY);
+                if (!saved) {
+                    for (const oldKey of LEGACY_KEYS) {
+                        const legacy = localStorage.getItem(oldKey);
+                        if (legacy) {
+                            saved = legacy;
+                            localStorage.setItem(STORAGE_KEY, legacy);
+                            break;
+                        }
+                    }
+                }
+                if (saved) {
+                    const arr = JSON.parse(saved);
+                    if (Array.isArray(arr)) {
+                        masteredHerbIds = new Set(arr);
                     }
                 }
             } catch (e) {
-                masteredHerbIds = new Set();
+                console.warn('讀取精熟進度失敗:', e);
             }
             updateMasteryCounter();
         }
@@ -1811,38 +2116,39 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredHerbIds)));
             } catch (e) {
-                console.warn('無法寫入 localStorage:', e);
+                console.warn('儲存精熟進度失敗:', e);
             }
-            updateMasteryCounter();
         }
 
         function updateMasteryCounter() {
-            const counter = document.getElementById('mastery-counter');
-            if (!counter) return;
-            const validCount = HERB_DATA.filter(item => masteredHerbIds.has(item.id)).length;
-            counter.textContent = `${validCount} / ${HERB_DATA.length}`;
+            const counterEl = document.getElementById('mastery-counter');
+            if (!counterEl) return;
+            const total = Array.isArray(HERB_CARDS) ? HERB_CARDS.length : 0;
+            counterEl.textContent = `${masteredHerbIds.size} / ${total}`;
         }
 
-        function toggleMastered(id) {
+        function toggleMastered(id, event) {
+            if (event) event.stopPropagation();
             if (masteredHerbIds.has(id)) {
                 masteredHerbIds.delete(id);
-                showToast('📝 已取消精熟標記');
+                showToast('已取消精熟標記');
             } else {
                 masteredHerbIds.add(id);
-                showToast('✅ 已標記為精熟！');
+                showToast('✓ 已標記為精熟！');
             }
             saveMastery();
+            updateMasteryCounter();
             renderCards();
         }
 
-        // ==================== 分頁切換 ====================
-        function switchTab(tab) {
+        // ==================== 分頁切換與篩選搜尋 ====================
+        function switchTab(tabName) {
             const viewCards = document.getElementById('view-cards');
             const viewCompare = document.getElementById('view-compare');
             const tabCards = document.getElementById('tab-cards');
             const tabCompare = document.getElementById('tab-compare');
 
-            if (tab === 'compare') {
+            if (tabName === 'compare') {
                 viewCards.classList.add('hidden');
                 viewCompare.classList.remove('hidden');
                 tabCards.classList.remove('tab-active');
@@ -1855,61 +2161,56 @@
             }
         }
 
-        // ==================== 篩選與搜尋邏輯 ====================
-        function filterCategory(cat, btn) {
-            currentCategory = cat;
-            updateCategoryPills(btn);
-            renderCards();
-        }
-
-        function updateCategoryPills(activeBtn) {
-            const pills = document.querySelectorAll('.cat-pill');
-            pills.forEach((p, idx) => {
-                p.classList.remove('bg-[#5C3A21]', 'text-white', 'hover:bg-[#4A2E1A]');
-                if (idx === 1) {
-                    p.classList.add('bg-emerald-100', 'text-emerald-950', 'hover:bg-emerald-200');
+        function updateCategoryPills(activeCat) {
+            const pills = document.querySelectorAll('#category-filters .cat-pill');
+            pills.forEach(pill => {
+                const onclickAttr = pill.getAttribute('onclick') || '';
+                const isMatch = onclickAttr.includes(`'${activeCat}'`);
+                if (isMatch) {
+                    pill.className = 'cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-[#5C3A21] text-white hover:bg-[#4A2E1A] transition';
+                } else if (onclickAttr.includes("'biosynthesis'")) {
+                    pill.className = 'cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-950 hover:bg-emerald-200 transition';
                 } else {
-                    p.classList.add('bg-amber-100', 'text-amber-900', 'hover:bg-amber-200');
+                    pill.className = 'cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition';
                 }
             });
-            const targetBtn = activeBtn || pills[0];
-            if (targetBtn) {
-                targetBtn.classList.remove(
-                    'bg-amber-100', 'text-amber-900', 'hover:bg-amber-200',
-                    'bg-emerald-100', 'text-emerald-950', 'hover:bg-emerald-200'
-                );
-                targetBtn.classList.add('bg-[#5C3A21]', 'text-white', 'hover:bg-[#4A2E1A]');
-            }
+        }
+
+        function filterCategory(cat, btnEl) {
+            currentCategory = cat;
+            updateCategoryPills(cat);
+            renderCards();
         }
 
         function handleSearch() {
             const input = document.getElementById('search-input');
-            searchQuery = input ? input.value.trim().toLowerCase() : '';
+            searchQuery = input ? input.value.trim() : '';
             renderCards();
         }
 
-        function quickSearch(term) {
+        function quickSearch(keyword) {
+            switchTab('cards');
+            currentCategory = 'all';
+            updateCategoryPills('all');
+            searchQuery = keyword;
             const input = document.getElementById('search-input');
             if (input) {
-                input.value = term;
+                input.value = keyword;
             }
-            searchQuery = term.toLowerCase();
-            currentCategory = 'all';
-            updateCategoryPills(document.querySelectorAll('.cat-pill')[0]);
             renderCards();
+            const container = document.getElementById('cards-container');
+            if (container) {
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
         }
 
         function toggleStructFilter() {
             onlyStructFilter = !onlyStructFilter;
             const btn = document.getElementById('btn-struct-filter');
             if (btn) {
-                if (onlyStructFilter) {
-                    btn.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-900');
-                    btn.classList.add('bg-indigo-600', 'border-indigo-700', 'text-white');
-                } else {
-                    btn.classList.remove('bg-indigo-600', 'border-indigo-700', 'text-white');
-                    btn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
-                }
+                btn.className = onlyStructFilter
+                    ? 'px-3 py-2.5 rounded-xl bg-[#5C3A21] border border-[#5C3A21] text-white text-xs sm:text-sm font-bold transition'
+                    : 'px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition';
             }
             renderCards();
         }
@@ -1918,13 +2219,9 @@
             onlyUnmasteredFilter = !onlyUnmasteredFilter;
             const btn = document.getElementById('btn-unmastered-filter');
             if (btn) {
-                if (onlyUnmasteredFilter) {
-                    btn.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-900');
-                    btn.classList.add('bg-emerald-600', 'border-emerald-700', 'text-white');
-                } else {
-                    btn.classList.remove('bg-emerald-600', 'border-emerald-700', 'text-white');
-                    btn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
-                }
+                btn.className = onlyUnmasteredFilter
+                    ? 'px-3 py-2.5 rounded-xl bg-[#5C3A21] border border-[#5C3A21] text-white text-xs sm:text-sm font-bold transition'
+                    : 'px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition';
             }
             renderCards();
         }
@@ -1938,140 +2235,120 @@
             const input = document.getElementById('search-input');
             if (input) input.value = '';
 
-            const structBtn = document.getElementById('btn-struct-filter');
-            if (structBtn) {
-                structBtn.classList.remove('bg-indigo-600', 'border-indigo-700', 'text-white');
-                structBtn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+            const btnStruct = document.getElementById('btn-struct-filter');
+            if (btnStruct) {
+                btnStruct.className = 'px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition';
+            }
+            const btnUnmastered = document.getElementById('btn-unmastered-filter');
+            if (btnUnmastered) {
+                btnUnmastered.className = 'px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition';
             }
 
-            const unmasteredBtn = document.getElementById('btn-unmastered-filter');
-            if (unmasteredBtn) {
-                unmasteredBtn.classList.remove('bg-emerald-600', 'border-emerald-700', 'text-white');
-                unmasteredBtn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
-            }
-
-            updateCategoryPills(document.querySelectorAll('.cat-pill')[0]);
+            updateCategoryPills('all');
             renderCards();
-            showToast('🔄 已重設所有篩選條件');
+            showToast('已重設所有篩選條件');
         }
 
-        // ==================== 無化學結構卡片之 SVG 視覺圖示 ====================
+        // ==================== 卡片視覺圖示與化學結構繪製 ====================
         function getCategoryVisualCard(cat) {
-            const presets = {
-                biosynthesis: {
-                    bg: "bg-emerald-50/80 border-emerald-200",
-                    tag: "代謝途徑示意圖",
-                    desc: "Acetyl-CoA / Malonyl-CoA 聚酮縮合與脂肪酸延伸路徑",
-                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="6" y="18" width="24" height="28" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
-                        <text x="18" y="36" text-anchor="middle" fill="#065F46" font-size="10" font-weight="800">C2</text>
-                        <path d="M32 32H44" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
-                        <rect x="46" y="18" width="24" height="28" rx="6" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>
-                        <text x="58" y="36" text-anchor="middle" fill="#065F46" font-size="10" font-weight="800">C3</text>
-                        <path d="M72 32H84" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
-                        <circle cx="88" cy="32" r="5" fill="#059669"/>
-                    </svg>`
-                },
-                polysaccharide: {
-                    bg: "bg-amber-50/80 border-amber-200",
-                    tag: "多醣鏈與樹膠膠體",
-                    desc: "糖苷鍵聚合之親水性高分子網狀結構（懸浮 / 增稠 / 膨脹瀉下）",
-                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <polygon points="20,20 30,26 30,38 20,44 10,38 10,26" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                        <line x1="30" y1="32" x2="38" y2="32" stroke="#D97706" stroke-width="2"/>
-                        <polygon points="48,20 58,26 58,38 48,44 38,38 38,26" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-                        <line x1="58" y1="32" x2="66" y2="32" stroke="#D97706" stroke-width="2"/>
-                        <polygon points="76,20 86,26 86,38 76,44 66,38 66,26" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                    </svg>`
-                },
-                lipid_oil: {
-                    bg: "bg-yellow-50/80 border-yellow-200",
-                    tag: "三酸甘油酯與固定油",
-                    desc: "甘油骨架結合長鏈飽和/不飽和脂肪酸（碘價、酸價、皂化價核心）",
-                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="10" y="12" width="14" height="40" rx="5" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
-                        <path d="M24 20 L38 15 L52 22 L66 15 L84 20" stroke="#A16207" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M24 32 L38 27 L52 34 L66 27 L84 32" stroke="#CA8A04" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M24 44 L38 39 L52 46 L66 39 L84 44" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>`
-                },
-                alkaloid: {
-                    bg: "bg-purple-50/80 border-purple-200",
-                    tag: "含氮生物鹼通論",
-                    desc: "具生理活性之鹼性含氮天然物（沉澱試劑鑑別與固醇生物鹼區分）",
-                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <polygon points="34,14 50,23 50,41 34,50 18,41 18,23" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
-                        <polygon points="62,20 76,28 76,42 62,50 50,41 50,23" fill="#E9D5FF" stroke="#7E22CE" stroke-width="2"/>
-                        <circle cx="50" cy="23" r="6" fill="#7E22CE"/>
-                        <text x="50" y="26.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="900">N</text>
-                    </svg>`
-                },
-                tcm_herbs: {
-                    bg: "bg-orange-50/80 border-orange-200",
-                    tag: "中藥炮製與藥典規範",
-                    desc: "基原鑑定、特殊藥用部位、炮製減毒增效與《臺灣中藥典》指標限量",
-                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24 36 C24 49 35 54 48 54 C61 54 72 49 72 36 Z" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.2"/>
-                        <line x1="20" y1="36" x2="76" y2="36" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M56 34 L70 14" stroke="#9A3412" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M36 28 C36 20 44 16 48 22 C52 16 60 20 60 28" stroke="#15803D" stroke-width="2" fill="#DCFCE7"/>
-                    </svg>`
-                },
-                biotech: {
-                    bg: "bg-sky-50/80 border-sky-200",
-                    tag: "重組蛋白 · mAb · PCR",
-                    desc: "基因重組工程、單株抗體人源化命名規則與限制酶迴文切位",
-                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14 20 C28 10, 42 54, 56 44 C68 36, 76 18, 84 22" stroke="#0284C7" stroke-width="2.5" fill="none"/>
-                        <path d="M14 44 C28 54, 42 10, 56 20 C68 28, 76 46, 84 42" stroke="#0369A1" stroke-width="2.5" fill="none"/>
-                        <line x1="26" y1="22" x2="26" y2="42" stroke="#38BDF8" stroke-width="2"/>
-                        <line x1="48" y1="24" x2="48" y2="40" stroke="#38BDF8" stroke-width="2"/>
-                        <line x1="70" y1="22" x2="70" y2="42" stroke="#38BDF8" stroke-width="2"/>
-                    </svg>`
-                }
+            const visuals = {
+                biosynthesis: { icon: '🧬', title: '天然物生合成代謝路徑', sub: 'Acetate · MVA/MEP · Shikimic · 混合途徑', bg: 'bg-emerald-50 border-emerald-200 text-emerald-900' },
+                polysaccharide: { icon: '🌾', title: '多醣體與親水膠體高分子', sub: 'α/β 糖苷鍵 · 植物膠 · 海藻多醣 · 細菌發酵膠', bg: 'bg-amber-50 border-amber-200 text-amber-900' },
+                cardiac: { icon: '🫀', title: '固醇強心配醣體骨架', sub: 'C-14 β-OH · cis-trans-cis · Na+/K+-ATPase 抑制', bg: 'bg-rose-50 border-rose-200 text-rose-900' },
+                anthraquinone: { icon: '🍂', title: '蒽醌與雙蒽酮衍生物', sub: 'O-苷 vs C-苷鍵結 · Borntrager 顯色檢驗', bg: 'bg-orange-50 border-orange-200 text-orange-900' },
+                glycoside_other: { icon: '🧪', title: '皂苷 / 氰苷 / 硫苷 / 醇酚苷', sub: '界面活性溶血 · 特異性酵素水解產物', bg: 'bg-yellow-50 border-yellow-200 text-yellow-900' },
+                lipid_oil: { icon: '🫒', title: '三酸甘油酯、脂肪酸與蠟質', sub: '碘價不飽和度 · 皂化價 · 熔點與栓劑基質', bg: 'bg-lime-50 border-lime-200 text-lime-900' },
+                alkaloid: { icon: '⚗️', title: '含氮雜環生物鹼與理化性質', sub: '胺基酸前驅物 · 沉澱試劑 · 四級銨水溶性', bg: 'bg-purple-50 border-purple-200 text-purple-900' },
+                tcm_herbs: { icon: '📜', title: '中藥材鑑定、炮製與藥典規範', sub: '藥用部位 · 減毒增效炮製 · 臺灣中藥典第四版限量', bg: 'bg-teal-50 border-teal-200 text-teal-900' },
+                terpene_chemo: { icon: '🌿', title: '揮發油萜類、苯丙烷與樹脂', sub: '水蒸氣蒸餾 / 壓榨 / 脂吸 · C5 異戊二烯法則', bg: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
+                biotech: { icon: '💉', title: '生物技術製劑與單株抗體', sub: '重組蛋白 · 單株抗體命名規則 · 免疫調節', bg: 'bg-sky-50 border-sky-200 text-sky-900' }
             };
-            return presets[cat] || {
-                bg: "bg-amber-50/80 border-amber-200",
-                tag: "生藥核心重點圖卡",
-                desc: "基原、活性成分、藥理用途與易混淆陷阱總整理",
-                svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="48" cy="32" r="20" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                    <path d="M48 18 C58 24 58 40 48 46 C38 40 38 24 48 18 Z" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
-                </svg>`
-            };
+            const v = visuals[cat] || visuals.tcm_herbs;
+            return `
+                <div class="rounded-xl border ${v.bg} px-3.5 py-2.5 flex items-center gap-3">
+                    <div class="text-2xl shrink-0">${v.icon}</div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black truncate">${v.title}</div>
+                        <div class="text-[11px] opacity-80 truncate">${v.sub}</div>
+                    </div>
+                </div>
+            `;
         }
 
-        // ==================== 渲染卡片列表 ====================
+        function formatMultilineText(text) {
+            if (!text) return '';
+            return String(text)
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean)
+                .map(line => `<p class="mb-1 last:mb-0">${line}</p>`)
+                .join('');
+        }
+
+        function drawCardThumbnail(cardId, structKey) {
+            const structData = STRUCTURE_DB[structKey];
+            if (!structData || structData.customSvg || !structData.smiles) return;
+            const canvas = document.getElementById(`thumb-${cardId}`);
+            if (!canvas) return;
+
+            try {
+                if (typeof SmilesDrawer === 'undefined') return;
+                const ctx = canvas.getContext('2d');
+                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const options = getChemDrawOptions(canvas.width, canvas.height, false, structData.noTerminalCarbons);
+                const drawer = new SmilesDrawer.Drawer(options);
+                SmilesDrawer.parse(
+                    structData.smiles,
+                    function (tree) {
+                        drawer.draw(tree, `thumb-${cardId}`, 'light', false);
+                    },
+                    function (err) {
+                        console.warn(`縮圖繪製失敗 (${structKey}):`, err);
+                    }
+                );
+            } catch (e) {
+                console.warn(`縮圖繪製例外 (${structKey}):`, e);
+            }
+        }
+
         function renderCards() {
             const container = document.getElementById('cards-container');
             const countEl = document.getElementById('result-count');
             const diagramBox = document.getElementById('biosynthesis-diagram-box');
             if (!container) return;
 
-            // 決定是否顯示生合成關聯圖
+            // 控制生合成總圖顯示時機
             if (diagramBox) {
-                const showDiagram = (currentCategory === 'all' || currentCategory === 'biosynthesis')
-                    && !searchQuery && !onlyStructFilter && !onlyUnmasteredFilter;
-                diagramBox.classList.toggle('hidden', !showDiagram);
+                if ((currentCategory === 'all' || currentCategory === 'biosynthesis') && !searchQuery && !onlyStructFilter) {
+                    diagramBox.classList.remove('hidden');
+                } else {
+                    diagramBox.classList.add('hidden');
+                }
             }
 
-            const filtered = HERB_DATA.filter(item => {
-                if (currentCategory !== 'all' && item.cat !== currentCategory) return false;
-                if (onlyStructFilter && !item.structKey) return false;
-                if (onlyUnmasteredFilter && masteredHerbIds.has(item.id)) return false;
+            const q = searchQuery.toLowerCase();
+            const filtered = HERB_CARDS.filter(card => {
+                if (currentCategory !== 'all' && card.cat !== currentCategory) return false;
+                if (onlyStructFilter && !card.structKey) return false;
+                if (onlyUnmasteredFilter && masteredHerbIds.has(card.id)) return false;
 
-                if (searchQuery) {
+                if (q) {
+                    const structInfo = card.structKey && STRUCTURE_DB[card.structKey]
+                        ? `${STRUCTURE_DB[card.structKey].title} ${STRUCTURE_DB[card.structKey].sar}`
+                        : '';
                     const haystack = [
-                        item.name,
-                        item.catLabel,
-                        item.origin,
-                        item.family,
-                        item.part,
-                        item.constituents,
-                        item.use,
-                        item.notes
+                        card.name,
+                        card.origin,
+                        card.family,
+                        card.part,
+                        card.constituents,
+                        card.use,
+                        card.notes,
+                        card.catLabel,
+                        structInfo
                     ].join(' ').toLowerCase();
-                    if (!haystack.includes(searchQuery)) return false;
+                    if (!haystack.includes(q)) return false;
                 }
                 return true;
             });
@@ -2082,157 +2359,149 @@
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-amber-200 bear-shadow space-y-2">
-                        <div class="text-4xl">🔍</div>
-                        <p class="text-base font-black text-amber-950">找不到符合條件的生藥重點</p>
-                        <p class="text-sm text-amber-700">試試看更換關鍵字，或點擊「重設」回到全部章節。</p>
-                    </div>`;
+                    <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-amber-200 bear-shadow space-y-3">
+                        <div class="text-4xl">🐻🔍</div>
+                        <div class="text-base font-black text-amber-950">找不到符合條件的生藥重點</div>
+                        <p class="text-sm text-amber-800">試試看清除關鍵字，或點擊下方按鈕重新顯示全部章節。</p>
+                        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-[#5C3A21] text-white text-sm font-bold hover:bg-amber-900 transition">🔄 重設篩選條件</button>
+                    </div>
+                `;
                 return;
             }
 
-            const inlineCanvases = [];
+            const thumbsToDraw = [];
 
-            container.innerHTML = filtered.map(item => {
-                const isMastered = masteredHerbIds.has(item.id);
-                const structData = item.structKey ? STRUCTURE_DB[item.structKey] : null;
-                const formattedConstituents = item.constituents.replace(/\n/g, '<br>');
+            container.innerHTML = filtered.map(card => {
+                const isMastered = masteredHerbIds.has(card.id);
+                const structData = card.structKey ? STRUCTURE_DB[card.structKey] : null;
 
-                const structBtn = structData
-                    ? `<button onclick="openStructModal('${item.structKey}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold transition" title="放大檢視 2D 化學結構">🧪 結構</button>`
-                    : '';
-
-                let visualBlock = '';
+                let visualHtml = '';
                 if (structData) {
-                    const canvasId = `card-canvas-${item.id}`;
-                    inlineCanvases.push({ canvasId, smiles: structData.smiles });
-                    visualBlock = `
-                    <div onclick="openStructModal('${item.structKey}')" class="cursor-pointer group rounded-xl bg-gradient-to-r from-indigo-50/70 via-white to-amber-50/60 border border-indigo-200/80 hover:border-indigo-400 p-3 flex flex-col sm:flex-row items-center gap-3 transition" title="點擊放大檢視結構與 SAR">
-                        <div class="bg-white rounded-lg border border-indigo-100 p-1.5 flex items-center justify-center shrink-0 shadow-sm">
-                            <canvas id="${canvasId}" width="210" height="115" class="max-w-full h-auto"></canvas>
-                        </div>
-                        <div class="min-w-0 flex-1 text-center sm:text-left space-y-1">
-                            <div class="flex items-center justify-center sm:justify-start gap-1.5">
-                                <span class="text-[11px] font-black bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded-full">🧪 2D 化學骨架圖</span>
-                                <span class="text-[11px] text-indigo-600 font-bold group-hover:underline">點擊放大 ↗</span>
+                    if (structData.customSvg) {
+                        visualHtml = `
+                            <div onclick="openStructModal('${card.structKey}', event)" title="點擊放大檢視結構與 SAR" class="cursor-pointer group bg-white rounded-xl border border-stone-200 hover:border-amber-400 p-2.5 flex flex-col items-center justify-center transition">
+                                ${structData.customSvg}
+                                <span class="text-[11px] font-bold text-amber-800 group-hover:text-amber-950 mt-1">🔍 點擊放大檢視結構與 SAR</span>
                             </div>
-                            <p class="text-xs sm:text-sm font-bold text-indigo-950 leading-snug">${structData.title}</p>
-                            <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${structData.sar}</p>
-                        </div>
-                    </div>`;
+                        `;
+                    } else {
+                        thumbsToDraw.push({ id: card.id, structKey: card.structKey });
+                        visualHtml = `
+                            <div onclick="openStructModal('${card.structKey}', event)" title="點擊放大檢視結構與 SAR" class="cursor-pointer group bg-white rounded-xl border border-stone-200 hover:border-amber-400 p-2 flex flex-col items-center justify-center transition">
+                                <canvas id="thumb-${card.id}" width="320" height="165" class="max-w-full h-auto"></canvas>
+                                <span class="text-[11px] font-bold text-amber-800 group-hover:text-amber-950 mt-0.5">🔍 點擊放大檢視結構與 SAR</span>
+                            </div>
+                        `;
+                    }
                 } else {
-                    const vis = getCategoryVisualCard(item.cat);
-                    visualBlock = `
-                    <div class="rounded-xl ${vis.bg} border p-3 flex flex-col sm:flex-row items-center gap-3">
-                        <div class="bg-white/90 rounded-lg border border-black/5 p-1 flex items-center justify-center shrink-0">
-                            ${vis.svg}
-                        </div>
-                        <div class="min-w-0 flex-1 text-center sm:text-left space-y-1">
-                            <span class="text-[11px] font-black bg-white/90 text-amber-950 px-2 py-0.5 rounded-full border border-black/10 inline-block">🖼️ ${vis.tag}</span>
-                            <p class="text-xs sm:text-sm font-bold text-amber-950 leading-snug">${vis.desc}</p>
-                        </div>
-                    </div>`;
+                    visualHtml = getCategoryVisualCard(card.cat);
                 }
 
                 return `
-                <article class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border ${isMastered ? 'border-emerald-400 bg-emerald-50/20' : 'border-amber-200'} flex flex-col justify-between space-y-4 hover:border-amber-400 transition">
-                    <div class="space-y-3.5">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full inline-block">${item.catLabel}</span>
-                                <h3 class="text-lg sm:text-xl font-black text-amber-950 mt-2 leading-snug">${item.name}</h3>
+                    <article class="bg-white rounded-2xl p-5 bear-shadow border-2 ${isMastered ? 'border-emerald-400 bg-emerald-50/20' : 'border-amber-200'} flex flex-col justify-between gap-3.5 transition">
+                        <div class="space-y-3">
+                            <!-- 頂部標籤與操作按鈕 -->
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="space-y-1 min-w-0">
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${card.cat === 'biosynthesis' ? 'bg-emerald-100 text-emerald-950' : 'bg-amber-100 text-amber-900'}">${card.catLabel}</span>
+                                    <h3 class="text-base sm:text-lg font-black text-amber-950 leading-snug">${card.name}</h3>
+                                    <p class="text-xs text-amber-800 font-medium italic">${card.origin} <span class="not-italic text-stone-500">｜ ${card.family} · ${card.part}</span></p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    ${structData ? `<button onclick="openStructModal('${card.structKey}', event)" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition" title="檢視化學結構">🧪 結構</button>` : ''}
+                                    <button onclick="toggleMastered('${card.id}', event)" class="w-8 h-8 rounded-xl font-black text-sm flex items-center justify-center border transition ${isMastered ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-stone-100 border-stone-200 text-stone-400 hover:text-emerald-700 hover:border-emerald-300'}" title="${isMastered ? '取消精熟' : '標記為已精熟'}">✓</button>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                ${structBtn}
-                                <button onclick="toggleMastered('${item.id}')" class="w-9 h-9 rounded-lg flex items-center justify-center border text-base transition ${isMastered ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-50 border-amber-200 text-amber-400 hover:text-emerald-600'}" title="${isMastered ? '取消精熟' : '標記為已精熟'}">
-                                    ✓
-                                </button>
+
+                            <!-- 化學結構縮圖或分類示意圖 -->
+                            ${visualHtml}
+
+                            <!-- 成分與用途 -->
+                            <div class="space-y-2 text-sm text-stone-800 leading-relaxed">
+                                <div class="bg-amber-50/60 rounded-xl p-3 border border-amber-100">
+                                    <div class="text-xs font-black text-amber-900 mb-1">🧬 主要成分與關鍵特徵</div>
+                                    <div>${formatMultilineText(card.constituents)}</div>
+                                </div>
+                                <div class="px-1">
+                                    <span class="font-black text-amber-950">💊 藥理與臨床用途：</span>
+                                    <span>${card.use}</span>
+                                </div>
                             </div>
                         </div>
 
-                        ${visualBlock}
-
-                        <div class="text-sm space-y-2.5 text-amber-950/95 leading-7">
-                            <p><span class="font-bold text-amber-800">🌿 基原：</span>${item.origin}</p>
-                            <p><span class="font-bold text-amber-800">🏷️ 科別：</span>${item.family} ｜ <span class="font-bold text-amber-800">部位：</span>${item.part}</p>
-                            <p><span class="font-bold text-amber-800">⚗️ 成分：</span>${formattedConstituents}</p>
-                            <p><span class="font-bold text-amber-800">💊 用途：</span>${item.use}</p>
+                        <!-- 高頻考點與陷阱筆記 -->
+                        <div class="bg-red-50/80 border border-red-200 rounded-xl p-3 text-sm text-red-950 leading-relaxed">
+                            <div class="text-xs font-black text-red-800 mb-1">⚠️ 高頻考點與易混淆陷阱</div>
+                            <div>${formatMultilineText(card.notes)}</div>
                         </div>
-                    </div>
-
-                    <div class="bg-amber-50/95 border border-amber-200/90 rounded-xl p-3.5 text-sm text-amber-950 leading-7">
-                        <span class="font-black text-red-700">📌 重點與陷阱：</span>${item.notes}
-                    </div>
-                </article>`;
+                    </article>
+                `;
             }).join('');
 
-            // 批次繪製卡片內的迷你 2D 化學結構圖
-            if (typeof SmilesDrawer !== 'undefined' && inlineCanvases.length > 0) {
-                try {
-                    const miniDrawer = new SmilesDrawer.Drawer({ width: 210, height: 115, padding: 10 });
-                    inlineCanvases.forEach(({ canvasId, smiles }) => {
-                        SmilesDrawer.parse(smiles, function(tree) {
-                            try {
-                                miniDrawer.draw(tree, canvasId, 'light', false);
-                            } catch (drawErr) {
-                                console.warn('繪製縮圖失敗:', canvasId, drawErr);
-                            }
-                        }, function(parseErr) {
-                            console.warn('解析 SMILES 失敗:', canvasId, parseErr);
-                        });
-                    });
-                } catch (err) {
-                    console.warn('SmilesDrawer 初始化失敗:', err);
-                }
-            }
+            // 繪製本頁卡片的 2D 結構縮圖
+            requestAnimationFrame(() => {
+                thumbsToDraw.forEach(item => drawCardThumbnail(item.id, item.structKey));
+            });
         }
 
-        // ==================== 化學結構放大視窗 ====================
-        function openStructModal(key) {
-            const data = STRUCTURE_DB[key];
-            if (!data) {
-                showToast('⚠️ 找不到對應的化學結構資料');
-                return;
-            }
-
-            currentSmilesString = data.smiles;
-            document.getElementById('modal-struct-title').textContent = data.title;
-            document.getElementById('modal-struct-sar').textContent = data.sar;
-            document.getElementById('modal-smiles-code').textContent = data.smiles;
+        // ==================== 化學結構放大彈窗 (Modal) ====================
+        function openStructModal(structKey, event) {
+            if (event) event.stopPropagation();
+            const structData = STRUCTURE_DB[structKey];
+            if (!structData) return;
 
             const modal = document.getElementById('struct-modal');
+            const titleEl = document.getElementById('modal-struct-title');
+            const sarEl = document.getElementById('modal-struct-sar');
+            const codeEl = document.getElementById('modal-smiles-code');
             const canvas = document.getElementById('smiles-canvas');
-            const fallback = document.getElementById('smiles-fallback');
+            const customSvgBox = document.getElementById('custom-struct-svg');
+            const fallbackBox = document.getElementById('smiles-fallback');
+
+            titleEl.textContent = structData.title;
+            sarEl.textContent = structData.sar;
+            currentSmilesString = structData.smiles || '';
+            codeEl.textContent = currentSmilesString ? `SMILES: ${currentSmilesString}` : '教科書標準立體構形圖';
+
+            fallbackBox.classList.add('hidden');
+
+            if (structData.customSvg) {
+                canvas.classList.add('hidden');
+                customSvgBox.classList.remove('hidden');
+                customSvgBox.innerHTML = structData.customSvg;
+            } else {
+                customSvgBox.classList.add('hidden');
+                customSvgBox.innerHTML = '';
+                canvas.classList.remove('hidden');
+
+                const ctx = canvas.getContext('2d');
+                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                try {
+                    if (typeof SmilesDrawer === 'undefined') {
+                        throw new Error('SmilesDrawer 未載入');
+                    }
+                    const options = getChemDrawOptions(canvas.width, canvas.height, true, structData.noTerminalCarbons);
+                    const drawer = new SmilesDrawer.Drawer(options);
+                    SmilesDrawer.parse(
+                        structData.smiles,
+                        function (tree) {
+                            drawer.draw(tree, 'smiles-canvas', 'light', false);
+                        },
+                        function (err) {
+                            console.warn('SMILES 解析錯誤:', err);
+                            canvas.classList.add('hidden');
+                            fallbackBox.classList.remove('hidden');
+                        }
+                    );
+                } catch (e) {
+                    console.warn('繪圖失敗:', e);
+                    canvas.classList.add('hidden');
+                    fallbackBox.classList.remove('hidden');
+                }
+            }
 
             modal.classList.remove('hidden');
-
-            // 清除舊畫布內容
-            const ctx = canvas.getContext('2d');
-            if (ctx) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-
-            if (typeof SmilesDrawer !== 'undefined') {
-                canvas.classList.remove('hidden');
-                fallback.classList.add('hidden');
-                try {
-                    const modalDrawer = new SmilesDrawer.Drawer({ width: 420, height: 260, padding: 16 });
-                    SmilesDrawer.parse(data.smiles, function(tree) {
-                        modalDrawer.draw(tree, 'smiles-canvas', 'light', false);
-                    }, function() {
-                        canvas.classList.add('hidden');
-                        fallback.textContent = '無法解析此 SMILES 結構字串。';
-                        fallback.classList.remove('hidden');
-                    });
-                } catch (err) {
-                    canvas.classList.add('hidden');
-                    fallback.textContent = '繪製 2D 化學結構時發生錯誤。';
-                    fallback.classList.remove('hidden');
-                }
-            } else {
-                canvas.classList.add('hidden');
-                fallback.textContent = '無法載入 2D 結構繪圖引擎，請確認網路連線。';
-                fallback.classList.remove('hidden');
-            }
         }
 
         function closeStructModal() {
@@ -2241,28 +2510,30 @@
         }
 
         function copySmiles() {
-            if (!currentSmilesString) return;
+            if (!currentSmilesString) {
+                showToast('此項目無 SMILES 字串可複製');
+                return;
+            }
             const textarea = document.createElement('textarea');
             textarea.value = currentSmilesString;
             textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            textarea.style.pointerEvents = 'none';
+            textarea.style.left = '-9999px';
+            textarea.style.top = '0';
             document.body.appendChild(textarea);
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('📋 已複製 SMILES 字串！');
+                showToast('📋 已複製 SMILES 結構碼！');
             } catch (e) {
-                showToast('⚠️ 複製失敗，請手動選取');
+                showToast('複製失敗，請手動選取複製');
             }
             document.body.removeChild(textarea);
         }
 
-        // ==================== Toast 提示工具 ====================
-        function showToast(msg) {
+        function showToast(message) {
             const toast = document.getElementById('toast');
             if (!toast) return;
-            toast.textContent = msg;
+            toast.textContent = message;
             toast.classList.remove('hidden');
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
@@ -2270,18 +2541,18 @@
             }, 2200);
         }
 
-        // ==================== 初始化 ====================
-        window.onload = function() {
-            loadMastery();
-            renderCards();
-        };
-
-        // 支援按 Esc 鍵快速關閉結構視窗
-        document.addEventListener('keydown', function(e) {
+        // 按 Esc 鍵關閉結構彈窗
+        document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeStructModal();
             }
         });
+
+        // 初始化應用程式
+        window.onload = function () {
+            loadMastery();
+            renderCards();
+        };
     </script>
 </body>
 </html>
