@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>熊大生藥複習助手 v12 PWA | 生藥中藥核心重點百科</title>
+    <title>生藥複習助手 v12 PWA | 生藥中藥核心重點百科</title>
     <!-- 載入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 載入 SmilesDrawer 繪製化學結構 -->
@@ -17,6 +17,8 @@
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
             background-color: #FFFBF0;
             color: #451A03;
+            line-height: 1.75;
+            letter-spacing: 0.015em;
         }
         .bear-shadow {
             box-shadow: 0 4px 14px -2px rgba(92, 58, 33, 0.10), 0 2px 6px -2px rgba(92, 58, 33, 0.06);
@@ -59,7 +61,7 @@
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-lg sm:text-xl font-black tracking-tight text-amber-50 truncate">熊大生藥複習助手</h1>
+                            <h1 class="text-lg sm:text-xl font-black tracking-tight text-amber-50 truncate">生藥複習助手</h1>
                             <span class="text-[10px] font-black bg-amber-300 text-amber-950 px-2 py-0.5 rounded-full shrink-0">v12 純淨重點版</span>
                         </div>
                         <p class="text-xs text-amber-200 hidden sm:block truncate">核心生藥學理 · SMILES 結構繪製 · 中藥典指標限量 · 精熟度追蹤</p>
@@ -80,40 +82,41 @@
                     📚 生藥中藥重點百科
                 </button>
                 <button onclick="switchTab('compare')" id="tab-compare" class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-amber-500/40 text-amber-50 hover:bg-amber-300 hover:text-amber-950 transition">
-                    ⚡ 易混淆大比較 (10表)
+                    ⚡ 易混淆大比較 (11表)
                 </button>
             </nav>
         </div>
     </header>
 
-    <!-- 主要內容區 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
         <!-- ==================== 分頁 1：生藥中藥重點百科 ==================== -->
-        <section id="view-cards" class="space-y-4">
-            <!-- 搜尋與篩選控制面板 -->
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 bear-shadow border border-amber-200 space-y-3">
-                <div class="flex flex-col md:flex-row gap-2.5">
+        <section id="view-cards" class="space-y-5">
+            <!-- 搜尋與篩選控制列 -->
+            <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2.5">
                     <div class="relative flex-1">
-                        <span class="absolute inset-y-0 left-3 flex items-center text-amber-600 pointer-events-none">🔍</span>
-                        <input type="text" id="search-input" oninput="handleSearch()" placeholder="搜尋藥名、學名、科名、化學成分、指標限量或炮製重點（如：蘆薈、中藥典、炮製）..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50/60 focus:bg-white focus:outline-none focus:border-amber-600 text-sm font-medium text-amber-950">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-600">🔍</span>
+                        <input id="search-input" type="text" oninput="handleSearch()" placeholder="搜尋藥名、拉丁學名、成分、生合成前驅物、中藥典限量..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
                     </div>
-                    <div class="flex items-center gap-2 flex-wrap shrink-0">
-                        <button onclick="toggleStructFilter()" id="btn-struct-filter" class="px-3 py-2 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition">
-                            🧪 只看有結構圖
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button id="btn-struct-filter" onclick="toggleStructFilter()" class="px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition">
+                            🧪 含結構圖
                         </button>
-                        <button onclick="toggleUnmasteredFilter()" id="btn-unmastered-filter" class="px-3 py-2 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition">
-                            🎯 只看未精熟
+                        <button id="btn-unmastered-filter" onclick="toggleUnmasteredFilter()" class="px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition">
+                            📝 僅看未精熟
                         </button>
-                        <button onclick="resetFilters()" class="px-3 py-2 rounded-xl text-xs font-bold border border-stone-300 bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                        <button onclick="resetFilters()" class="px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold transition">
                             🔄 重設
                         </button>
                     </div>
                 </div>
 
-                <!-- 9 大章節分類篩選 -->
+                <!-- 10 大章節分類篩選 -->
                 <div class="flex flex-wrap items-center gap-1.5" id="category-filters">
                     <button onclick="filterCategory('all', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-[#5C3A21] text-white transition">全部章節</button>
+                    <button onclick="filterCategory('biosynthesis', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-950 hover:bg-emerald-200 transition">🧬 0. 生合成途徑總論</button>
                     <button onclick="filterCategory('polysaccharide', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">1. 多醣與樹膠</button>
                     <button onclick="filterCategory('cardiac', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">2. 強心配醣體</button>
                     <button onclick="filterCategory('anthraquinone', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">3. 蒽醌類</button>
@@ -129,6 +132,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-amber-100">
                     <div class="flex flex-wrap gap-1.5 items-center">
                         <span class="text-xs font-bold text-amber-700 mr-1">快速搜尋熱詞：</span>
+                        <button onclick="quickSearch('生合成')" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-950 px-2.5 py-1 rounded-lg font-semibold transition">🧬 生合成前驅物</button>
                         <button onclick="quickSearch('中藥典')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg font-semibold transition">中藥典限量</button>
                         <button onclick="quickSearch('C-glycoside')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg font-semibold transition">C-glycoside</button>
                         <button onclick="quickSearch('炮製')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg font-semibold transition">炮製/典籍</button>
@@ -138,244 +142,390 @@
                 </div>
             </div>
 
+            <!-- 天然物生合成四大途徑視覺化總圖（在「全部章節」或「生合成途徑總論」時顯示） -->
+            <div id="biosynthesis-diagram-box" class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border-2 border-emerald-300 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-full">🗺️ 圖解總覽</span>
+                        <h2 class="text-base sm:text-lg font-black text-emerald-950">天然物生合成四大途徑與關鍵中間體關聯圖</h2>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">點擊各色區塊可快速篩選對應生合成卡片</span>
+                </div>
+                <div class="w-full overflow-x-auto pb-1">
+                    <svg viewBox="0 0 920 265" class="w-full min-w-[680px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+                            </marker>
+                            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+                            </marker>
+                            <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+                            </marker>
+                            <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+                            </marker>
+                        </defs>
+
+                        <!-- 背景分區底色 -->
+                        <rect x="8" y="8" width="215" height="248" rx="16" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+                        <rect x="235" y="8" width="215" height="248" rx="16" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+                        <rect x="462" y="8" width="215" height="248" rx="16" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
+                        <rect x="689" y="8" width="223" height="248" rx="16" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+
+                        <!-- 1. Shikimic Acid 途徑 -->
+                        <g class="cursor-pointer" onclick="quickSearch('Shikimic')">
+                            <rect x="24" y="20" width="183" height="32" rx="8" fill="#059669"/>
+                            <text x="115" y="41" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">1. Shikimic Acid 途徑</text>
+                            <rect x="24" y="64" width="183" height="42" rx="10" fill="#FFFFFF" stroke="#10B981"/>
+                            <text x="115" y="82" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">PEP + Erythrose 4-P</text>
+                            <text x="115" y="98" text-anchor="middle" fill="#047857" font-size="11">→ Shikimic / Chorismic acid</text>
+                            <line x1="115" y1="106" x2="115" y2="126" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                            <rect x="24" y="130" width="183" height="40" rx="10" fill="#FFFFFF" stroke="#10B981"/>
+                            <text x="115" y="148" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="700">Phe / Tyr / Trp</text>
+                            <text x="115" y="163" text-anchor="middle" fill="#047857" font-size="11">C6-C3 肉桂酸骨架</text>
+                            <line x1="115" y1="170" x2="115" y2="190" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+                            <rect x="24" y="194" width="183" height="48" rx="10" fill="#D1FAE5" stroke="#059669"/>
+                            <text x="115" y="214" text-anchor="middle" fill="#064E3B" font-size="11.5" font-weight="900">香豆素 · 木脂素 · 鞣質</text>
+                            <text x="115" y="232" text-anchor="middle" fill="#065F46" font-size="11">及芳香族生物鹼</text>
+                        </g>
+
+                        <!-- 2. Acetate-Malonate 途徑 -->
+                        <g class="cursor-pointer" onclick="quickSearch('Acetate-Malonate')">
+                            <rect x="251" y="20" width="183" height="32" rx="8" fill="#D97706"/>
+                            <text x="342" y="41" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">2. Acetate-Malonate</text>
+                            <rect x="251" y="64" width="183" height="42" rx="10" fill="#FFFFFF" stroke="#F59E0B"/>
+                            <text x="342" y="82" text-anchor="middle" fill="#78350F" font-size="11.5" font-weight="700">Acetyl-CoA + CO₂</text>
+                            <text x="342" y="98" text-anchor="middle" fill="#B45309" font-size="11">(Biotin) → Malonyl-CoA</text>
+                            <line x1="342" y1="106" x2="342" y2="126" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+                            <rect x="251" y="130" width="183" height="40" rx="10" fill="#FFFFFF" stroke="#F59E0B"/>
+                            <text x="342" y="148" text-anchor="middle" fill="#78350F" font-size="11.5" font-weight="700">脂肪酸鏈 / 聚酮鏈</text>
+                            <text x="342" y="163" text-anchor="middle" fill="#B45309" font-size="11">Polyketide 折疊環化</text>
+                            <line x1="342" y1="170" x2="342" y2="190" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+                            <rect x="251" y="194" width="183" height="48" rx="10" fill="#FEF3C7" stroke="#D97706"/>
+                            <text x="342" y="214" text-anchor="middle" fill="#78350F" font-size="11.5" font-weight="900">固定油 · 前列腺素</text>
+                            <text x="342" y="232" text-anchor="middle" fill="#92400E" font-size="11">植物蒽醌 (間位 -OH)</text>
+                        </g>
+
+                        <!-- 3. MVA / MEP 萜類途徑 -->
+                        <g class="cursor-pointer" onclick="quickSearch('Mevalonate')">
+                            <rect x="478" y="20" width="183" height="32" rx="8" fill="#4F46E5"/>
+                            <text x="569" y="41" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">3. MVA &amp; MEP 萜類</text>
+                            <rect x="478" y="64" width="183" height="42" rx="10" fill="#FFFFFF" stroke="#6366F1"/>
+                            <text x="569" y="82" text-anchor="middle" fill="#312E81" font-size="11" font-weight="700">MVA (細胞質) / MEP (葉綠體)</text>
+                            <text x="569" y="98" text-anchor="middle" fill="#4338CA" font-size="11">→ C5: IPP + DMAPP</text>
+                            <line x1="569" y1="106" x2="569" y2="126" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+                            <rect x="478" y="130" width="183" height="40" rx="10" fill="#FFFFFF" stroke="#6366F1"/>
+                            <text x="569" y="148" text-anchor="middle" fill="#312E81" font-size="11.5" font-weight="700">GPP(C10) → FPP(C15)</text>
+                            <text x="569" y="163" text-anchor="middle" fill="#4338CA" font-size="11">→ GGPP(C20) → Squalene(C30)</text>
+                            <line x1="569" y1="170" x2="569" y2="190" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+                            <rect x="478" y="194" width="183" height="48" rx="10" fill="#E0E7FF" stroke="#4F46E5"/>
+                            <text x="569" y="214" text-anchor="middle" fill="#312E81" font-size="11.5" font-weight="900">精油萜類 · 皂苷</text>
+                            <text x="569" y="232" text-anchor="middle" fill="#3730A3" font-size="11">強心苷 · 胡蘿蔔素(C40)</text>
+                        </g>
+
+                        <!-- 4. 混合生合成途徑 -->
+                        <g class="cursor-pointer" onclick="quickSearch('混合生合成')">
+                            <rect x="705" y="20" width="191" height="32" rx="8" fill="#E11D48"/>
+                            <text x="800" y="41" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">4. 混合生合成 (必考)</text>
+                            <rect x="705" y="64" width="191" height="54" rx="10" fill="#FFFFFF" stroke="#F43F5E"/>
+                            <text x="800" y="81" text-anchor="middle" fill="#881337" font-size="11.5" font-weight="900">類黃酮 (C6-C3-C6)</text>
+                            <text x="800" y="96" text-anchor="middle" fill="#9F1239" font-size="10.5">A環: 3×Malonyl-CoA</text>
+                            <text x="800" y="110" text-anchor="middle" fill="#9F1239" font-size="10.5">B環+C3: Shikimic (Chalcone)</text>
+                            <line x1="800" y1="118" x2="800" y2="134" stroke="#E11D48" stroke-width="2" marker-end="url(#arrow-rose)"/>
+                            <rect x="705" y="138" width="191" height="46" rx="10" fill="#FFFFFF" stroke="#F43F5E"/>
+                            <text x="800" y="156" text-anchor="middle" fill="#881337" font-size="11.5" font-weight="900">單萜吲哚 / 喹啉生物鹼</text>
+                            <text x="800" y="172" text-anchor="middle" fill="#9F1239" font-size="10.5">Trp/Tyr + Secologanin(單萜)</text>
+                            <rect x="705" y="194" width="191" height="48" rx="10" fill="#FFE4E6" stroke="#E11D48"/>
+                            <text x="800" y="214" text-anchor="middle" fill="#881337" font-size="11.5" font-weight="900">大麻素 (THC / CBD)</text>
+                            <text x="800" y="232" text-anchor="middle" fill="#9F1239" font-size="10.5">聚酮 (Olivetolic) + 單萜 (GPP)</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
             <!-- 重點卡片列表容器 -->
-            <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div id="cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- 由 JavaScript 動態渲染 -->
             </div>
         </section>
 
-        <!-- ==================== 分頁 2：易混淆大比較 (10表) ==================== -->
-        <section id="view-compare" class="hidden space-y-4">
-            <div class="bg-amber-100/70 border border-amber-300 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-950 font-medium">
-                💡 <strong>熊大考前衝刺提示：</strong>以下 10 張比較表彙整了最常出現的跨章節比較與易混淆觀念，考前快速掃描這頁最有效率！
+        <!-- ==================== 分頁 2：易混淆大比較 (11表) ==================== -->
+        <section id="view-compare" class="hidden space-y-6">
+            <div class="bg-amber-100/70 border border-amber-300 rounded-2xl p-4 text-sm sm:text-base text-amber-950 font-medium leading-relaxed">
+                💡 <strong>考前衝刺提示：</strong>以下 11 張比較表彙整了最常出現的跨章節比較與易混淆觀念（含天然物生合成四大途徑總表），考前快速掃描這頁最有效率！
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <!-- 表 1 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-amber-500 text-white text-xs px-2 py-0.5 rounded-md">表 1</span> 蒽醌類 C- vs O-glycoside 與瀉下強度
+            <div class="grid grid-cols-1 gap-6">
+                <!-- 表 0：生合成四大途徑總比較 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-emerald-300 overflow-x-auto">
+                    <h3 class="font-black text-emerald-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 0</span> 天然物生合成四大核心途徑與關鍵中間體總表
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
+                        <thead>
+                            <tr class="bg-emerald-50 text-emerald-950">
+                                <th class="p-3 border border-emerald-200">生合成途徑</th>
+                                <th class="p-3 border border-emerald-200">起始原料 / 關鍵中間體</th>
+                                <th class="p-3 border border-emerald-200">典型天然物產物</th>
+                                <th class="p-3 border border-emerald-200">高頻考試陷阱與特徵</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-emerald-100">
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-900">1. Acetate-Malonate<br>(聚酮/脂肪酸途徑)</td>
+                                <td class="p-3">Acetyl-CoA + Malonyl-CoA（需 Biotin、ATP、CO2 經 Acetyl-CoA carboxylase 催化）</td>
+                                <td class="p-3">脂肪酸（亞麻仁油酸）、前列腺素、<strong>植物性蒽醌（大黃、番瀉葉、蘆薈：間位 -OH 排列）</strong>、灰黃黴素</td>
+                                <td class="p-3">植物蒽醌走 Acetate-Malonate（具間位雙酚基）；<strong>茜草素 (Alizarin)</strong> 則走 Shikimic acid + MVA 途徑（無間位雙酚基）！</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-900">2. Mevalonate (MVA) &<br>MEP (DOXP) 萜類途徑</td>
+                                <td class="p-3"><strong>MVA 途徑</strong>（細胞質）：HMG-CoA → Mevalonic acid → IPP / DMAPP<br><strong>MEP 途徑</strong>（葉綠體）：Pyruvate + G3P → DOXP → MEP → IPP / DMAPP</td>
+                                <td class="p-3">MVA：倍半萜 (C15)、三萜/固醇/皂苷/強心苷 (C30)<br>MEP：單萜 (C10)、雙萜 (C20)、四萜胡蘿蔔素 (C40)</td>
+                                <td class="p-3">所有萜類基本碳單元皆為 <strong>C5 (IPP 與 DMAPP)</strong>；<strong>角鯊烯 (Squalene, C30)</strong> 由兩分子 FPP (C15) 頭對頭縮合，為三萜與固醇之共同前驅物。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-900">3. Shikimic Acid<br>(莽草酸途徑)</td>
+                                <td class="p-3">PEP (糖解) + D-Erythrose 4-phosphate (五碳糖磷酸途徑) → Shikimic acid → Chorismic acid → Prephenic acid</td>
+                                <td class="p-3">芳香族胺基酸 (Phe, Tyr, Trp)、肉桂酸衍生物 (C6-C3)、香豆素、木脂素 (Lignans)、水楊酸、鞣質 (Gallic acid)</td>
+                                <td class="p-3">人類與動物缺乏 Shikimic acid 途徑，故 Phe、Trp 為必需胺基酸；C6-C3 單元經脫羧或側鏈縮短可形成 C6-C1 苯甲酸類。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-900">4. 混合生合成途徑<br>(Mixed Biosynthesis)</td>
+                                <td class="p-3"><strong>類黃酮 (Flavonoids, C6-C3-C6)</strong>：A 環來自 3 分子 Malonyl-CoA；B 環與 C3 橋來自 Shikimic acid (p-Coumaroyl-CoA)</td>
+                                <td class="p-3">類黃酮 (Rutin, Baicalein)、異黃酮 (Genistein)、花青素、兒茶素、單萜吲哚生物鹼 (Trp + Secologanin)</td>
+                                <td class="p-3">類黃酮關鍵中間體為 <strong>Chalcone（查耳酮）</strong>，經 chalcone isomerase 閉環成 Flavanone；大麻素 (THC) 則結合聚酮與單萜 (GPP) 途徑。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 表 1 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-amber-500 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 1</span> 蒽醌類 C- vs O-glycoside 與瀉下強度
+                    </h3>
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-amber-100 text-amber-950">
-                                <th class="p-2 border border-amber-200">生藥</th>
-                                <th class="p-2 border border-amber-200">代表成分</th>
-                                <th class="p-2 border border-amber-200">鍵結型態</th>
-                                <th class="p-2 border border-amber-200">核心重點</th>
+                                <th class="p-3 border border-amber-200">生藥</th>
+                                <th class="p-3 border border-amber-200">代表成分</th>
+                                <th class="p-3 border border-amber-200">鍵結型態</th>
+                                <th class="p-3 border border-amber-200">核心重點</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-amber-100">
-                            <tr><td class="p-2 font-bold">番瀉葉 Senna</td><td class="p-2">Sennosides A, B</td><td class="p-2 text-blue-700 font-bold">純 O-glycoside (雙蒽酮)</td><td class="p-2">瀉下最強 (≥混合型&gt;&gt;單蒽醌&gt;&gt;C苷)</td></tr>
-                            <tr><td class="p-2 font-bold">美鼠李皮 Cascara</td><td class="p-2">Cascarosides A~D</td><td class="p-2 text-purple-700 font-bold">C-10(C) + C-8(O) 混合</td><td class="p-2">新鮮含 anthranol 致吐，須陳化 1 年</td></tr>
-                            <tr><td class="p-2 font-bold">歐鼠李皮 Frangula</td><td class="p-2">Glucofrangulin A/B</td><td class="p-2 text-blue-700 font-bold">純 O-glycoside (單蒽醌)</td><td class="p-2">水解得 emodin + rhamnose / glucose</td></tr>
-                            <tr><td class="p-2 font-bold">蘆薈 Aloe</td><td class="p-2">Aloin A/B (Barbaloin)</td><td class="p-2 text-red-700 font-bold">純 C-glycoside</td><td class="p-2">瀉下作用最弱；耐酸水解</td></tr>
-                            <tr><td class="p-2 font-bold">胭脂蟲 Cochineal</td><td class="p-2">Carminic acid</td><td class="p-2 text-red-700 font-bold">純 C-glycoside</td><td class="p-2">非瀉下用；紅色天然色素</td></tr>
+                            <tr><td class="p-3 font-bold">番瀉葉 Senna</td><td class="p-3">Sennosides A, B</td><td class="p-3 text-blue-700 font-bold">純 O-glycoside (雙蒽酮)</td><td class="p-3">瀉下最強 (≥混合型&gt;&gt;單蒽醌&gt;&gt;C苷)</td></tr>
+                            <tr><td class="p-3 font-bold">美鼠李皮 Cascara</td><td class="p-3">Cascarosides A~D</td><td class="p-3 text-purple-700 font-bold">C-10(C) + C-8(O) 混合</td><td class="p-3">新鮮含 anthranol 致吐，須陳化 1 年</td></tr>
+                            <tr><td class="p-3 font-bold">歐鼠李皮 Frangula</td><td class="p-3">Glucofrangulin A/B</td><td class="p-3 text-blue-700 font-bold">純 O-glycoside (單蒽醌)</td><td class="p-3">水解得 emodin + rhamnose / glucose</td></tr>
+                            <tr><td class="p-3 font-bold">蘆薈 Aloe</td><td class="p-3">Aloin A/B (Barbaloin)</td><td class="p-3 text-red-700 font-bold">純 C-glycoside</td><td class="p-3">瀉下作用最弱；耐酸水解</td></tr>
+                            <tr><td class="p-3 font-bold">胭脂蟲 Cochineal</td><td class="p-3">Carminic acid</td><td class="p-3 text-red-700 font-bold">純 C-glycoside</td><td class="p-3">非瀉下用；紅色天然色素</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 2 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-md">表 2</span> 強心苷 Cardenolide vs Bufadienolide 與陷阱
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-red-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 2</span> 強心苷 Cardenolide vs Bufadienolide 與陷阱
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-red-50 text-red-950">
-                                <th class="p-2 border border-red-200">類型</th>
-                                <th class="p-2 border border-red-200">碳數與內酯環</th>
-                                <th class="p-2 border border-red-200">代表生藥</th>
-                                <th class="p-2 border border-red-200">易混淆陷阱</th>
+                                <th class="p-3 border border-red-200">類型</th>
+                                <th class="p-3 border border-red-200">碳數與內酯環</th>
+                                <th class="p-3 border border-red-200">代表生藥</th>
+                                <th class="p-3 border border-red-200">易混淆陷阱</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-red-100">
-                            <tr><td class="p-2 font-bold text-red-800">Cardenolide</td><td class="p-2">23C，C-17 接五員單不飽和內酯環</td><td class="p-2">毛地黃、羊角拗、夾竹桃、鈴蘭、羅布麻、福壽草</td><td class="p-2">A/B/C/D 環 cis-trans-cis；C-14 β-OH (非 α)</td></tr>
-                            <tr><td class="p-2 font-bold text-indigo-800">Bufadienolide</td><td class="p-2">24C，C-17 接六員雙不飽和內酯環</td><td class="p-2">海蔥 (Scillaren A)、黑藜蘆 (Helleborus niger)</td><td class="p-2">白藜蘆、綠藜蘆含固醇類生物鹼(降壓)，無強心作用</td></tr>
-                            <tr><td class="p-2 font-bold text-stone-700">非強心苷陷阱</td><td class="p-2">三萜皂苷類</td><td class="p-2">積雪草 (Centella / Asiaticoside)</td><td class="p-2">常混入強心苷多選題當干擾項</td></tr>
+                            <tr><td class="p-3 font-bold text-red-800">Cardenolide</td><td class="p-3">23C，C-17 接五員單不飽和內酯環</td><td class="p-3">毛地黃、羊角拗、夾竹桃、鈴蘭、羅布麻、福壽草</td><td class="p-3">A/B/C/D 環 cis-trans-cis；C-14 β-OH (非 α)</td></tr>
+                            <tr><td class="p-3 font-bold text-indigo-800">Bufadienolide</td><td class="p-3">24C，C-17 接六員雙不飽和內酯環</td><td class="p-3">海蔥 (Scillaren A)、黑藜蘆 (Helleborus niger)</td><td class="p-3">白藜蘆、綠藜蘆含固醇類生物鹼(降壓)，無強心作用</td></tr>
+                            <tr><td class="p-3 font-bold text-stone-700">非強心苷陷阱</td><td class="p-3">三萜皂苷類</td><td class="p-3">積雪草 (Centella / Asiaticoside)</td><td class="p-3">常混入強心苷多選題當干擾項</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 3 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded-md">表 3</span> 生物鹼八大骨架與生合成前驅物總表
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-emerald-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 3</span> 生物鹼八大骨架與生合成前驅物總表
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-emerald-50 text-emerald-950">
-                                <th class="p-2 border border-emerald-200">骨架分類</th>
-                                <th class="p-2 border border-emerald-200">生合成前驅物</th>
-                                <th class="p-2 border border-emerald-200">代表成分 / 生藥</th>
+                                <th class="p-3 border border-emerald-200">骨架分類</th>
+                                <th class="p-3 border border-emerald-200">生合成前驅物</th>
+                                <th class="p-3 border border-emerald-200">代表成分 / 生藥</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-emerald-100">
-                            <tr><td class="p-2 font-bold">Pyridine-Piperidine</td><td class="p-2">Ornithine + Aspartic acid &amp; G3P (Nicotine)</td><td class="p-2">Nicotine、Arecoline、Lobeline</td></tr>
-                            <tr><td class="p-2 font-bold">Tropane</td><td class="p-2">Ornithine + Phenylalanine</td><td class="p-2">Hyoscyamine、Atropine、Scopolamine、Cocaine</td></tr>
-                            <tr><td class="p-2 font-bold">Quinoline</td><td class="p-2">Tryptophan + Secologanin</td><td class="p-2">Quinine、Quinidine (金雞納，茜草科)</td></tr>
-                            <tr><td class="p-2 font-bold">Isoquinoline</td><td class="p-2">Tyrosine / Dopamine</td><td class="p-2">Morphine、Emetine、Hydrastine、Berberine、Tubocurarine</td></tr>
-                            <tr><td class="p-2 font-bold">Indole</td><td class="p-2">Tryptophan + Secologanin</td><td class="p-2">Reserpine、Vinblastine、Strychnine、Physostigmine、Ergot</td></tr>
-                            <tr><td class="p-2 font-bold">Purine 氮來源</td><td class="p-2">Aspartic acid、Glutamine、Glycine (非 Serine)</td><td class="p-2">Caffeine (1,3,7)、Theophylline (1,3)、Theobromine (3,7)</td></tr>
+                            <tr><td class="p-3 font-bold">Pyridine-Piperidine</td><td class="p-3">Ornithine + Aspartic acid &amp; G3P (Nicotine)</td><td class="p-3">Nicotine、Arecoline、Lobeline</td></tr>
+                            <tr><td class="p-3 font-bold">Tropane</td><td class="p-3">Ornithine + Phenylalanine</td><td class="p-3">Hyoscyamine、Atropine、Scopolamine、Cocaine</td></tr>
+                            <tr><td class="p-3 font-bold">Quinoline</td><td class="p-3">Tryptophan + Secologanin</td><td class="p-3">Quinine、Quinidine (金雞納，茜草科)</td></tr>
+                            <tr><td class="p-3 font-bold">Isoquinoline</td><td class="p-3">Tyrosine / Dopamine</td><td class="p-3">Morphine、Emetine、Hydrastine、Berberine、Tubocurarine</td></tr>
+                            <tr><td class="p-3 font-bold">Indole</td><td class="p-3">Tryptophan + Secologanin</td><td class="p-3">Reserpine、Vinblastine、Strychnine、Physostigmine、Ergot</td></tr>
+                            <tr><td class="p-3 font-bold">Purine 氮來源</td><td class="p-3">Aspartic acid、Glutamine、Glycine (非 Serine)</td><td class="p-3">Caffeine (1,3,7)、Theophylline (1,3)、Theobromine (3,7)</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 4 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-md">表 4</span> 生藥必考專一化學檢驗試劑
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 4</span> 生藥必考專一化學檢驗試劑
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-blue-50 text-blue-950">
-                                <th class="p-2 border border-blue-200">試驗名稱</th>
-                                <th class="p-2 border border-blue-200">檢驗對象</th>
-                                <th class="p-2 border border-blue-200">陽性反應現象與重點</th>
+                                <th class="p-3 border border-blue-200">試驗名稱</th>
+                                <th class="p-3 border border-blue-200">檢驗對象</th>
+                                <th class="p-3 border border-blue-200">陽性反應現象與重點</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-blue-100">
-                            <tr><td class="p-2 font-bold">Keller-Kiliani</td><td class="p-2">強心苷 2-去氧糖 (Digitoxose)</td><td class="p-2">交界處呈紅棕色，上層冰醋酸漸轉藍綠色</td></tr>
-                            <tr><td class="p-2 font-bold">Borntrager's</td><td class="p-2">游離蒽醌 (Free anthraquinones)</td><td class="p-2">加 NH4OH 呈粉紅至紅色；雙蒽酮須先加 FeCl3 氧化酸解 (Modified)</td></tr>
-                            <tr><td class="p-2 font-bold">Dragendorff's</td><td class="p-2">生物鹼通用沉澱試劑</td><td class="p-2">碘化鉍鉀，呈橘紅色沉澱 (非深藍色)</td></tr>
-                            <tr><td class="p-2 font-bold">Thalleioquin</td><td class="p-2">金雞納生物鹼 (Quinine/Quinidine)</td><td class="p-2">加溴水與氨水呈翠綠色</td></tr>
-                            <tr><td class="p-2 font-bold">Head-drop test</td><td class="p-2">箭毒 d-Tubocurarine 生物效價</td><td class="p-2">兔子靜注測頸肌鬆弛垂頭效價</td></tr>
+                            <tr><td class="p-3 font-bold">Keller-Kiliani</td><td class="p-3">強心苷 2-去氧糖 (Digitoxose)</td><td class="p-3">交界處呈紅棕色，上層冰醋酸漸轉藍綠色</td></tr>
+                            <tr><td class="p-3 font-bold">Borntrager's</td><td class="p-3">游離蒽醌 (Free anthraquinones)</td><td class="p-3">加 NH4OH 呈粉紅至紅色；雙蒽酮須先加 FeCl3 氧化酸解 (Modified)</td></tr>
+                            <tr><td class="p-3 font-bold">Dragendorff's</td><td class="p-3">生物鹼通用沉澱試劑</td><td class="p-3">碘化鉍鉀，呈橘紅色沉澱 (非深藍色)</td></tr>
+                            <tr><td class="p-3 font-bold">Thalleioquin</td><td class="p-3">金雞納生物鹼 (Quinine/Quinidine)</td><td class="p-3">加溴水與氨水呈翠綠色</td></tr>
+                            <tr><td class="p-3 font-bold">Head-drop test</td><td class="p-3">箭毒 d-Tubocurarine 生物效價</td><td class="p-3">兔子靜注測頸肌鬆弛垂頭效價</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 5 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-orange-600 text-white text-xs px-2 py-0.5 rounded-md">表 5</span> 氰苷與異硫氰酸苷酶解產物比較
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-orange-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 5</span> 氰苷與異硫氰酸苷酶解產物比較
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-orange-50 text-orange-950">
-                                <th class="p-2 border border-orange-200">生藥 / 主成分</th>
-                                <th class="p-2 border border-orange-200">水解酵素</th>
-                                <th class="p-2 border border-orange-200">最終水解產物</th>
+                                <th class="p-3 border border-orange-200">生藥 / 主成分</th>
+                                <th class="p-3 border border-orange-200">水解酵素</th>
+                                <th class="p-3 border border-orange-200">最終水解產物</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-orange-100">
-                            <tr><td class="p-2 font-bold">苦杏仁 Amygdalin</td><td class="p-2">Amygdalin hydrolase → Prunasin hydrolase → Lyase</td><td class="p-2">2 Glucose + Benzaldehyde + HCN</td></tr>
-                            <tr><td class="p-2 font-bold">黑芥子 Sinigrin</td><td class="p-2">Myrosinase</td><td class="p-2">Allyl isothiocyanate + Glucose + KHSO4</td></tr>
-                            <tr><td class="p-2 font-bold">白芥子 Sinalbin</td><td class="p-2">Myrosinase</td><td class="p-2">p-Hydroxybenzyl isothiocyanate + Glucose + Sinapine HSO4</td></tr>
-                            <tr><td class="p-2 font-bold">大蒜 Alliin (非苷類)</td><td class="p-2">Alliinase</td><td class="p-2">Allicin (具臭味與抗菌抗凝血，再轉為 ajoene)</td></tr>
+                            <tr><td class="p-3 font-bold">苦杏仁 Amygdalin</td><td class="p-3">Amygdalin hydrolase → Prunasin hydrolase → Lyase</td><td class="p-3">2 Glucose + Benzaldehyde + HCN</td></tr>
+                            <tr><td class="p-3 font-bold">黑芥子 Sinigrin</td><td class="p-3">Myrosinase</td><td class="p-3">Allyl isothiocyanate + Glucose + KHSO4</td></tr>
+                            <tr><td class="p-3 font-bold">白芥子 Sinalbin</td><td class="p-3">Myrosinase</td><td class="p-3">p-Hydroxybenzyl isothiocyanate + Glucose + Sinapine HSO4</td></tr>
+                            <tr><td class="p-3 font-bold">大蒜 Alliin (非苷類)</td><td class="p-3">Alliinase</td><td class="p-3">Allicin (具臭味與抗菌抗凝血，再轉為 ajoene)</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 6 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-indigo-600 text-white text-xs px-2 py-0.5 rounded-md">表 6</span> 揮發油製備法與萜類骨架分類陷阱
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-indigo-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 6</span> 揮發油製備法與萜類骨架分類陷阱
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-indigo-50 text-indigo-950">
-                                <th class="p-2 border border-indigo-200">項目</th>
-                                <th class="p-2 border border-indigo-200">正確歸類 / 方法</th>
-                                <th class="p-2 border border-indigo-200">常見重點與陷阱</th>
+                                <th class="p-3 border border-indigo-200">項目</th>
+                                <th class="p-3 border border-indigo-200">正確歸類 / 方法</th>
+                                <th class="p-3 border border-indigo-200">常見重點與陷阱</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-indigo-100">
-                            <tr><td class="p-2 font-bold">壓榨法 (Expression)</td><td class="p-2">檸檬油等柑橘類果皮精油</td><td class="p-2">薰衣草、肉豆蔻、香茅用水蒸氣蒸餾</td></tr>
-                            <tr><td class="p-2 font-bold">脂吸法 (Enfleurage)</td><td class="p-2">玫瑰油、茉莉油 (易受熱破壞)</td><td class="p-2">精油一般用 GC 分析 (非 HPLC)</td></tr>
-                            <tr><td class="p-2 font-bold">雙萜類 (Diterpenes)</td><td class="p-2">Taxol、Ginkgolides、Forskolin</td><td class="p-2">銀杏內酯與弗司可林皆為「雙萜」(非倍半萜)</td></tr>
-                            <tr><td class="p-2 font-bold">倍半萜 (不含內酯)</td><td class="p-2">β-Cadinene</td><td class="p-2">Artemisinin、Santonin、Parthenolide 皆含內酯環</td></tr>
+                            <tr><td class="p-3 font-bold">壓榨法 (Expression)</td><td class="p-3">檸檬油等柑橘類果皮精油</td><td class="p-3">薰衣草、肉豆蔻、香茅用水蒸氣蒸餾</td></tr>
+                            <tr><td class="p-3 font-bold">脂吸法 (Enfleurage)</td><td class="p-3">玫瑰油、茉莉油 (易受熱破壞)</td><td class="p-3">精油一般用 GC 分析 (非 HPLC)</td></tr>
+                            <tr><td class="p-3 font-bold">雙萜類 (Diterpenes)</td><td class="p-3">Taxol、Ginkgolides、Forskolin</td><td class="p-3">銀杏內酯與弗司可林皆為「雙萜」(非倍半萜)</td></tr>
+                            <tr><td class="p-3 font-bold">倍半萜 (不含內酯)</td><td class="p-3">β-Cadinene</td><td class="p-3">Artemisinin、Santonin、Parthenolide 皆含內酯環</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 7 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-amber-700 text-white text-xs px-2 py-0.5 rounded-md">表 7</span> 中藥易混淆科別與特殊藥用部位陷阱
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-amber-700 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 7</span> 中藥易混淆科別與特殊藥用部位陷阱
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-amber-50 text-amber-950">
-                                <th class="p-2 border border-amber-200">中藥材</th>
-                                <th class="p-2 border border-amber-200">正確科別 / 部位</th>
-                                <th class="p-2 border border-amber-200">常見錯誤陷阱</th>
+                                <th class="p-3 border border-amber-200">中藥材</th>
+                                <th class="p-3 border border-amber-200">正確科別 / 部位</th>
+                                <th class="p-3 border border-amber-200">常見錯誤陷阱</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-amber-100">
-                            <tr><td class="p-2 font-bold">茯苓 / 豬苓</td><td class="p-2">多孔菌科 / 菌核 (Sclerotium)</td><td class="p-2 text-red-700">非麥角菌科；豬苓非果實</td></tr>
-                            <tr><td class="p-2 font-bold">益母草 / 丹參 / 黃芩</td><td class="p-2">唇形科 (Lamiaceae)</td><td class="p-2 text-red-700">益母草非芸香科</td></tr>
-                            <tr><td class="p-2 font-bold">延胡索</td><td class="p-2">罌粟科 (Papaveraceae)</td><td class="p-2 text-red-700">非百合科</td></tr>
-                            <tr><td class="p-2 font-bold">連翹 / 覆盆子 / 訶子</td><td class="p-2">乾燥果實 (Fructus)</td><td class="p-2 text-red-700">連翹非花蕾；覆盆子與訶子非種子</td></tr>
-                            <tr><td class="p-2 font-bold">蘇木 / 沉香</td><td class="p-2">心材 / 含樹脂木材 (Lignum)</td><td class="p-2 text-red-700">蘇木非根部；辛夷為乾燥花蕾</td></tr>
+                            <tr><td class="p-3 font-bold">茯苓 / 豬苓</td><td class="p-3">多孔菌科 / 菌核 (Sclerotium)</td><td class="p-3 text-red-700">非麥角菌科；豬苓非果實</td></tr>
+                            <tr><td class="p-3 font-bold">益母草 / 丹參 / 黃芩</td><td class="p-3">唇形科 (Lamiaceae)</td><td class="p-3 text-red-700">益母草非芸香科</td></tr>
+                            <tr><td class="p-3 font-bold">延胡索</td><td class="p-3">罌粟科 (Papaveraceae)</td><td class="p-3 text-red-700">非百合科</td></tr>
+                            <tr><td class="p-3 font-bold">連翹 / 覆盆子 / 訶子</td><td class="p-3">乾燥果實 (Fructus)</td><td class="p-3 text-red-700">連翹非花蕾；覆盆子與訶子非種子</td></tr>
+                            <tr><td class="p-3 font-bold">蘇木 / 沉香</td><td class="p-3">心材 / 含樹脂木材 (Lignum)</td><td class="p-3 text-red-700">蘇木非根部；辛夷為乾燥花蕾</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 8 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-purple-600 text-white text-xs px-2 py-0.5 rounded-md">表 8</span> 樹膠、油脂與生藥化學易混淆陷阱
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-purple-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 8</span> 樹膠、油脂與生藥化學易混淆陷阱
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-purple-50 text-purple-950">
-                                <th class="p-2 border border-purple-200">比較項目</th>
-                                <th class="p-2 border border-purple-200">正確內容</th>
-                                <th class="p-2 border border-purple-200">常見錯誤陷阱</th>
+                                <th class="p-3 border border-purple-200">比較項目</th>
+                                <th class="p-3 border border-purple-200">正確內容</th>
+                                <th class="p-3 border border-purple-200">常見錯誤陷阱</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-purple-100">
-                            <tr><td class="p-2 font-bold">菊糖 Inulin 來源</td><td class="p-2">菊科：牛蒡、菊苣、紫錐菊、桔梗</td><td class="p-2 text-red-700 font-bold">大頭菜 (Kohlrabi) 不含菊糖</td></tr>
-                            <tr><td class="p-2 font-bold">阿拉伯膠 Acacia</td><td class="p-2">主含 Arabinogalactan；緩和/懸浮劑</td><td class="p-2 text-red-700 font-bold">非 arabinoxylan；非膨脹性瀉劑</td></tr>
-                            <tr><td class="p-2 font-bold">黃原膠 Xanthan gum</td><td class="p-2">細菌 Xanthomonas campestris 發酵</td><td class="p-2 text-red-700 font-bold">唯一非豆科來源樹膠</td></tr>
-                            <tr><td class="p-2 font-bold">可可脂熔點</td><td class="p-2">30–35 °C 熔化，適作栓劑基質</td><td class="p-2 text-red-700 font-bold">非 20–25 °C 熔化</td></tr>
-                            <tr><td class="p-2 font-bold">皂化價計算</td><td class="p-2">1 g 油脂完全皂化所需 KOH 毫克數</td><td class="p-2 text-red-700 font-bold">SV 200 測 5 g 需 1000 mg = 1 g</td></tr>
+                            <tr><td class="p-3 font-bold">菊糖 Inulin 來源</td><td class="p-3">菊科：牛蒡、菊苣、紫錐菊、桔梗</td><td class="p-3 text-red-700 font-bold">大頭菜 (Kohlrabi) 不含菊糖</td></tr>
+                            <tr><td class="p-3 font-bold">阿拉伯膠 Acacia</td><td class="p-3">主含 Arabinogalactan；緩和/懸浮劑</td><td class="p-3 text-red-700 font-bold">非 arabinoxylan；非膨脹性瀉劑</td></tr>
+                            <tr><td class="p-3 font-bold">黃原膠 Xanthan gum</td><td class="p-3">細菌 Xanthomonas campestris 發酵</td><td class="p-3 text-red-700 font-bold">唯一非豆科來源樹膠</td></tr>
+                            <tr><td class="p-3 font-bold">可可脂熔點</td><td class="p-3">30–35 °C 熔化，適作栓劑基質</td><td class="p-3 text-red-700 font-bold">非 20–25 °C 熔化</td></tr>
+                            <tr><td class="p-3 font-bold">皂化價計算</td><td class="p-3">1 g 油脂完全皂化所需 KOH 毫克數</td><td class="p-3 text-red-700 font-bold">SV 200 測 5 g 需 1000 mg = 1 g</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 9 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded-md">表 9</span> 《臺灣中藥典》第四版必背指標成分限量
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-teal-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 9</span> 《臺灣中藥典》第四版必背指標成分限量
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-teal-50 text-teal-950">
-                                <th class="p-2 border border-teal-200">中藥材</th>
-                                <th class="p-2 border border-teal-200">指標成分</th>
-                                <th class="p-2 border border-teal-200">藥典含量規範 / 限量</th>
+                                <th class="p-3 border border-teal-200">中藥材</th>
+                                <th class="p-3 border border-teal-200">指標成分</th>
+                                <th class="p-3 border border-teal-200">藥典含量規範 / 限量</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-teal-100">
-                            <tr><td class="p-2 font-bold">麻黃 Ephedrae Herba</td><td class="p-2">Ephedrine + Pseudoephedrine</td><td class="p-2 font-bold text-teal-800">不得少於 0.8% (≥ 0.8%)</td></tr>
-                            <tr><td class="p-2 font-bold">甘草 Glycyrrhizae Radix</td><td class="p-2">Glycyrrhizic acid / Liquiritin</td><td class="p-2 font-bold text-teal-800">Glycyrrhizic acid ≥ 2.0%；Liquiritin ≥ 0.5%</td></tr>
-                            <tr><td class="p-2 font-bold">人參 Ginseng Radix</td><td class="p-2">Ginsenoside Rg1, Re, Rb1</td><td class="p-2 font-bold text-teal-800">Rg1 + Re ≥ 0.30%；Rb1 ≥ 0.20%</td></tr>
-                            <tr><td class="p-2 font-bold">丹參 Salviae Miltiorrhizae</td><td class="p-2">Tanshinone IIA / Salvianolic acid B</td><td class="p-2 font-bold text-teal-800">Tanshinone IIA ≥ 0.20%；Salvianolic acid B ≥ 3.0%</td></tr>
-                            <tr><td class="p-2 font-bold">銀杏葉 Ginkgo Folium</td><td class="p-2">Flavonols / Lactones / Ginkgolic acid</td><td class="p-2 font-bold text-red-700">黃酮苷 ≥ 24%、內酯 ≥ 6%；銀杏酸 &lt; 5 ppm</td></tr>
+                            <tr><td class="p-3 font-bold">麻黃 Ephedrae Herba</td><td class="p-3">Ephedrine + Pseudoephedrine</td><td class="p-3 font-bold text-teal-800">不得少於 0.8% (≥ 0.8%)</td></tr>
+                            <tr><td class="p-3 font-bold">甘草 Glycyrrhizae Radix</td><td class="p-3">Glycyrrhizic acid / Liquiritin</td><td class="p-3 font-bold text-teal-800">Glycyrrhizic acid ≥ 2.0%；Liquiritin ≥ 0.5%</td></tr>
+                            <tr><td class="p-3 font-bold">人參 Ginseng Radix</td><td class="p-3">Ginsenoside Rg1, Re, Rb1</td><td class="p-3 font-bold text-teal-800">Rg1 + Re ≥ 0.30%；Rb1 ≥ 0.20%</td></tr>
+                            <tr><td class="p-3 font-bold">丹參 Salviae Miltiorrhizae</td><td class="p-3">Tanshinone IIA / Salvianolic acid B</td><td class="p-3 font-bold text-teal-800">Tanshinone IIA ≥ 0.20%；Salvianolic acid B ≥ 3.0%</td></tr>
+                            <tr><td class="p-3 font-bold">銀杏葉 Ginkgo Folium</td><td class="p-3">Flavonols / Lactones / Ginkgolic acid</td><td class="p-3 font-bold text-red-700">黃酮苷 ≥ 24%、內酯 ≥ 6%；銀杏酸 &lt; 5 ppm</td></tr>
                         </tbody>
                     </table>
                 </div>
 
                 <!-- 表 10 -->
-                <div class="bg-white rounded-2xl p-4 bear-shadow border border-amber-200 overflow-x-auto">
-                    <h3 class="font-black text-amber-950 text-base mb-2.5 flex items-center gap-1.5">
-                        <span class="bg-rose-600 text-white text-xs px-2 py-0.5 rounded-md">表 10</span> 中藥經典炮製、七情配伍與十八反禁忌
+                <div class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border border-amber-200 overflow-x-auto">
+                    <h3 class="font-black text-amber-950 text-base sm:text-lg mb-3.5 flex items-center gap-2">
+                        <span class="bg-rose-600 text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md">表 10</span> 中藥經典炮製、七情配伍與十八反禁忌
                     </h3>
-                    <table class="w-full text-xs text-left border-collapse">
+                    <table class="w-full text-sm text-left border-collapse leading-relaxed">
                         <thead>
                             <tr class="bg-rose-50 text-rose-950">
-                                <th class="p-2 border border-rose-200">類別 / 藥名</th>
-                                <th class="p-2 border border-rose-200">操作或配伍內容</th>
-                                <th class="p-2 border border-rose-200">炮製與配伍目的</th>
+                                <th class="p-3 border border-rose-200">類別 / 藥名</th>
+                                <th class="p-3 border border-rose-200">操作或配伍內容</th>
+                                <th class="p-3 border border-rose-200">炮製與配伍目的</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-rose-100">
-                            <tr><td class="p-2 font-bold">半夏水漂炮製</td><td class="p-2">水漂 + 生薑 + 明礬炮製</td><td class="p-2">除刺激成分尿黑酸 homogentisic acid 與草酸鈣針晶</td></tr>
-                            <tr><td class="p-2 font-bold">梔子 / 荊芥炒炭</td><td class="p-2">炒黑成炭</td><td class="p-2">梔子「生用走氣分瀉火，炒黑入血分止血」</td></tr>
-                            <tr><td class="p-2 font-bold">炙甘草 (蜜炙)</td><td class="p-2">蜂蜜為輔料 (非生薑)</td><td class="p-2">增強補脾益氣、緩急止痛；生甘草偏清熱解毒</td></tr>
-                            <tr><td class="p-2 font-bold">七情：相須 vs 相惡</td><td class="p-2">相須：黃柏配知母；相惡：萊菔子惡人參</td><td class="p-2">相須增強清熱瀉火；萊菔子減弱人參補氣</td></tr>
-                            <tr><td class="p-2 font-bold">十八反配伍禁忌</td><td class="p-2">烏頭反半瓜貝蘞及；甘草反戟藻遂芫；藜蘆反參辛芍</td><td class="p-2">藜蘆反人參、沙參、丹參、玄參、細辛、芍藥</td></tr>
+                            <tr><td class="p-3 font-bold">半夏水漂炮製</td><td class="p-3">水漂 + 生薑 + 明礬炮製</td><td class="p-3">除刺激成分尿黑酸 homogentisic acid 與草酸鈣針晶</td></tr>
+                            <tr><td class="p-3 font-bold">梔子 / 荊芥炒炭</td><td class="p-3">炒黑成炭</td><td class="p-3">梔子「生用走氣分瀉火，炒黑入血分止血」</td></tr>
+                            <tr><td class="p-3 font-bold">炙甘草 (蜜炙)</td><td class="p-3">蜂蜜為輔料 (非生薑)</td><td class="p-3">增強補脾益氣、緩急止痛；生甘草偏清熱解毒</td></tr>
+                            <tr><td class="p-3 font-bold">七情：相須 vs 相惡</td><td class="p-3">相須：黃柏配知母；相惡：萊菔子惡人參</td><td class="p-3">相須增強清熱瀉火；萊菔子減弱人參補氣</td></tr>
+                            <tr><td class="p-3 font-bold">十八反配伍禁忌</td><td class="p-3">烏頭反半瓜貝蘞及；甘草反戟藻遂芫；藜蘆反參辛芍</td><td class="p-3">藜蘆反人參、沙參、丹參、玄參、細辛、芍藥</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -410,12 +560,27 @@
 
     <!-- 頁尾 -->
     <footer class="mt-8 py-4 border-t border-amber-200 text-center text-xs text-amber-800/80">
-        🐻 熊大生藥複習助手 v12 · 生藥學理、SMILES 化學結構與《臺灣中藥典》第四版指標規範整理
+        🌿 生藥複習助手 v12 · 生藥學理、SMILES 化學結構與《臺灣中藥典》第四版指標規範整理
     </footer>
 
     <script>
         // ==================== SMILES 化學結構資料庫 ====================
         const STRUCTURE_DB = {
+            shikimic: {
+                title: "Shikimic acid（莽草酸，芳香族天然物核心中間體）",
+                smiles: "O=C(O)C1=C[C@H](O)[C@@H](O)[C@H](O)C1",
+                sar: "【生合成核心】由 PEP 與 D-Erythrose 4-phosphate 縮合生成，為 Phenylalanine、Tyrosine、Tryptophan、C6-C3 苯丙烷類及 Oseltamivir (克流感) 合成起始物。"
+            },
+            mevalonic: {
+                title: "Mevalonic acid（甲羥戊酸，萜類與固醇前驅物）",
+                smiles: "C[C@](O)(CCO)CC(=O)O",
+                sar: "【生合成核心】由 3 分子 Acetyl-CoA 經 HMG-CoA 還原生成（限速步驟 HMG-CoA reductase），脫羧磷酸化後形成 C5 異戊二烯單元 IPP 與 DMAPP。"
+            },
+            chalcone: {
+                title: "Naringenin chalcone（查耳酮，類黃酮混合生合成中間體）",
+                smiles: "O=C(/C=C/c1ccc(O)cc1)c2c(O)cc(O)cc2O",
+                sar: "【混合途徑必考】A 環（間苯三酚環）來自 3×Malonyl-CoA（Acetate 途徑）；B 環與三碳鏈來自 p-Coumaroyl-CoA（Shikimic acid 途徑）。"
+            },
             digitoxigenin: {
                 title: "Digitoxigenin（毛地黃苷元，Cardenolide）",
                 smiles: "C[C@]12CC[C@H](O)C[C@@H]1CC[C@@H]3[C@@H]2CC[C@]4(C)[C@H](C5=CC(=O)OC5)CC[C@]34O",
@@ -620,6 +785,78 @@
 
         // ==================== 完整國考考點資料庫（所有生藥完全獨立拆分展示） ====================
         const HERB_DATA = [
+            // ---------- 0. 天然物生合成途徑 ----------
+            {
+                id: "bio_acetate_malonate",
+                cat: "biosynthesis",
+                catLabel: "0. 生合成途徑總論",
+                name: "Acetate-Malonate 途徑（脂肪酸、聚酮與植物蒽醌生合成）",
+                years: ["110-1", "111-2", "113-1", "114-2"],
+                origin: "起始單元：Acetyl-CoA；延伸單元：Malonyl-CoA（由 Acetyl-CoA + CO2 經 Biotin 依賴性酵素 Acetyl-CoA carboxylase 生成）",
+                family: "生合成總論 I（聚酮與脂質路徑）",
+                part: "細胞質脂肪酸合成酶 (FAS) 與聚酮合成酶 (PKS)",
+                constituents: "飽和/不飽和脂肪酸、前列腺素 (Prostaglandins，來自花生四烯酸 Arachidonic acid 20:4)、大環內酯抗生素 (Erythromycin)、四環黴素、灰黃黴素、植物性蒽醌",
+                use: "建構偶數碳長鏈脂肪酸與間位多酚芳香環 (Meta-hydroxylated aromatics)",
+                notes: "【必考比較】植物性蒽醌（大黃、番瀉葉、蘆薈之 Emodin）由 8 分子 Acetate 頭尾縮合，因此羥基呈「間位 (meta)」排列；茜草素 (Alizarin) 則走 Shikimic acid + MVA 途徑（無間位雙酚基）！",
+                structKey: null
+            },
+            {
+                id: "bio_mva_mep_terpenes",
+                cat: "biosynthesis",
+                catLabel: "0. 生合成途徑總論",
+                name: "Mevalonate (MVA) 與 MEP 途徑（萜類、固醇與強心苷生合成）",
+                years: ["110-2", "112-1", "113-2", "114-1", "115-1"],
+                origin: "MVA 途徑（細胞質）：3×Acetyl-CoA → HMG-CoA → Mevalonic acid；MEP 途徑（質體/葉綠體）：Pyruvate + G3P → DOXP → MEP",
+                family: "生合成總論 II（異戊二烯路徑）",
+                part: "基本建構單元：IPP (Isopentenyl pyrophosphate) 與 DMAPP (Dimethylallyl pyrophosphate)",
+                constituents: "GPP (C10 單萜) → FPP (C15 倍半萜) → GGPP (C20 雙萜) → Squalene (C30，兩分子 FPP 頭對頭縮合，三萜/固醇/強心苷共同前驅物) → Phytoene (C40 四萜胡蘿蔔素)",
+                use: "決定各類萜類、皂苷、強心苷與類胡蘿蔔素之碳數骨架",
+                notes: "【高頻考點】① 葉綠體合成單萜 (C10)、雙萜 (C20)、四萜 (C40) 主要走 MEP 途徑；細胞質合成倍半萜 (C15) 與三萜/固醇 (C30) 主要走 MVA 途徑。② 膽固醇與植物固醇環化中間體為 Squalene 2,3-oxide（動物生成 Lanosterol，植物生成 Cycloartenol）。",
+                structKey: "mevalonic"
+            },
+            {
+                id: "bio_shikimic_acid",
+                cat: "biosynthesis",
+                catLabel: "0. 生合成途徑總論",
+                name: "Shikimic Acid 莽草酸途徑（苯丙烷、香豆素、木脂素與鞣質）",
+                years: ["110-1", "111-1", "112-2", "113-2", "115-2"],
+                origin: "Phosphoenolpyruvate (PEP，來自糖解) + D-Erythrose 4-phosphate (來自五碳糖磷酸途徑 PPP)",
+                family: "生合成總論 III（芳香族天然物路徑）",
+                part: "關鍵中間體：Shikimic acid → Chorismic acid → Prephenic acid → Phenylalanine / Tyrosine / Tryptophan",
+                constituents: "Phenylalanine 經 PAL (Phenylalanine ammonia-lyase) 脫氨生成 trans-Cinnamic acid (C6-C3 苯丙烷骨架)，進而生成丁香酚、香豆素 (Coumarins)、木脂素 (Lignans)、水楊酸及水解型鞣質之 Gallic acid",
+                use: "植物與微生物合成芳香族胺基酸與多元酚類之唯一主幹路徑",
+                notes: "【高頻陷阱】① 人類與動物沒有 Shikimic acid 途徑（故無法自行合成 Phe、Trp，而 Tyrosine 可由 Phe 羥基化生成）。② Gallic acid（沒食子酸）可直接由 3-dehydroshikimic acid 脫氫生成。",
+                structKey: "shikimic"
+            },
+            {
+                id: "bio_mixed_flavonoids",
+                cat: "biosynthesis",
+                catLabel: "0. 生合成途徑總論",
+                name: "混合生合成途徑（類黃酮 C6-C3-C6、單萜吲哚生物鹼與大麻素）",
+                years: ["111-2", "112-2", "114-1", "115-1", "115-2"],
+                origin: "結合兩條以上不同生合成路徑之天然物（Shikimic acid + Acetate-Malonate 或 MVA/MEP）",
+                family: "生合成總論 IV（跨途徑縮合）",
+                part: "類黃酮、異黃酮、花青素、單萜吲哚生物鹼、大麻素",
+                constituents: "1. 類黃酮 (Flavonoids, C6-C3-C6)：A 環來自 3×Malonyl-CoA（Acetate 途徑）；B 環與三碳橋來自 p-Coumaroyl-CoA（Shikimic acid 途徑），經 Chalcone synthase 縮合為 Chalcone，再閉環成 Flavanone。\n2. 單萜吲哚/喹啉生物鹼（長春花鹼、奎寧、吐根鹼）：Tryptophan/Tyrosine (Shikimic) + Secologanin（環烯醚萜單萜，MVA/MEP 途徑）。\n3. 大麻素 (THC/CBD)：Olivetolic acid（Acetate 聚酮途徑）+ Geranyl pyrophosphate (GPP，單萜途徑)。",
+                use: "理解複雜天然物之雙重碳骨架來源",
+                notes: "【必考題型】考題常問：「下列何者之生合成同時涉及 Shikimic acid 與 Acetate-malonate 兩條途徑？」標準答案即為「類黃酮 (Flavonoids / Rutin / Quercetin / Genistein)」！",
+                structKey: "chalcone"
+            },
+            {
+                id: "bio_alkaloid_amino_acids",
+                cat: "biosynthesis",
+                catLabel: "0. 生合成途徑總論",
+                name: "生物鹼胺基酸前驅物總整理（Ornithine、Lysine、Tyr、Trp、His）",
+                years: ["110-1", "111-1", "112-1", "113-1", "114-2", "115-2"],
+                origin: "五大主要胺基酸前驅物 + Purine 核苷酸途徑",
+                family: "生合成總論 V（含氮天然物路徑）",
+                part: "各類生物鹼雜環骨架",
+                constituents: "1. L-Ornithine (C4N)：Pyrrolidine 環（菸鹼 Pyrrolidine 環）、Tropane 生物鹼（Atropine、Cocaine，搭配 Phenylalanine）。\n2. L-Lysine (C5N)：Piperidine 環（Lobeline、Coniine）、Quinolizidine（Sparteine）。\n3. L-Tyrosine / L-DOPA：Isoquinoline 類（Morphine、Codeine、Berberine、Tubocurarine、Emetine）、Colchicine（搭配 Phe）、Ephedrine/Mescaline。\n4. L-Tryptophan：Indole 類（Reserpine、Strychnine、Vinblastine、Ergot、Physostigmine）與 Quinoline 類（Quinine，由單萜吲哚重排）。\n5. L-Histidine：Imidazole 類（Pilocarpine）。",
+                use: "快速判斷任意生物鹼之生合成前驅物",
+                notes: "【易錯口訣】① Nicotine（菸鹼）是雙前驅物：Pyrrolidine 環來自 Ornithine，Pyridine 環來自 Aspartic acid + G3P（Nicotinic acid）。② Quinine（奎寧）雖為 Quinoline 骨架，但前驅物是「Tryptophan + Secologanin」（非 Anthranilic acid）。",
+                structKey: "nicotine"
+            },
+
             // ---------- 1. 多醣與樹膠 ----------
             {
                 id: "inulin_sources",
@@ -1692,15 +1929,19 @@
 
         function updateCategoryPills(activeBtn) {
             const pills = document.querySelectorAll('.cat-pill');
-            pills.forEach(p => {
+            pills.forEach((p, idx) => {
                 p.classList.remove('bg-[#5C3A21]', 'text-white');
-                p.classList.add('bg-amber-100', 'text-amber-900');
+                if (idx === 1) {
+                    p.classList.add('bg-emerald-100', 'text-emerald-950');
+                } else {
+                    p.classList.add('bg-amber-100', 'text-amber-900');
+                }
             });
             if (activeBtn) {
-                activeBtn.classList.remove('bg-amber-100', 'text-amber-900');
+                activeBtn.classList.remove('bg-amber-100', 'text-amber-900', 'bg-emerald-100', 'text-emerald-950');
                 activeBtn.classList.add('bg-[#5C3A21]', 'text-white');
             } else if (pills.length > 0) {
-                pills[0].classList.remove('bg-amber-100', 'text-amber-900');
+                pills[0].classList.remove('bg-amber-100', 'text-amber-900', 'bg-emerald-100', 'text-emerald-950');
                 pills[0].classList.add('bg-[#5C3A21]', 'text-white');
             }
         }
@@ -1752,9 +1993,107 @@
             renderCards();
         }
 
+        // ==================== 分類專屬 SVG 視覺圖徽（供無化學結構卡搭配展示） ====================
+        function getCategoryVisualCard(cat) {
+            const visuals = {
+                biosynthesis: {
+                    bg: 'bg-emerald-50 border-emerald-200',
+                    tag: '生合成路徑圖示',
+                    desc: 'Acetyl-CoA → Malonyl-CoA 聚酮縮合與生合成調控',
+                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="18" width="46" height="24" rx="6" fill="#059669"/><text x="27" y="34" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Acetyl</text>
+                        <path d="M52 30 L68 30" stroke="#059669" stroke-width="2" stroke-linecap="round"/><polygon points="68,26 75,30 68,34" fill="#059669"/>
+                        <rect x="77" y="18" width="48" height="24" rx="6" fill="#10B981"/><text x="101" y="34" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Malonyl</text>
+                        <path d="M127 30 L141 30" stroke="#059669" stroke-width="2" stroke-linecap="round"/><polygon points="141,26 148,30 141,34" fill="#059669"/>
+                        <polygon points="163,14 176,22 176,38 163,46 150,38 150,22" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+                        <text x="90" y="68" text-anchor="middle" fill="#065F46" font-size="10" font-weight="bold">Polyketide / 脂肪酸鏈延伸</text>
+                    </svg>`
+                },
+                polysaccharide: {
+                    bg: 'bg-amber-50 border-amber-200',
+                    tag: '多醣單糖鍵結示意圖',
+                    desc: '單糖單元 (Hexose / Uronic acid) 糖苷鍵聚合鏈',
+                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="34,18 52,28 52,48 34,58 16,48 16,28" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                        <text x="34" y="42" text-anchor="middle" fill="#92400E" font-size="10" font-weight="bold">Gly</text>
+                        <path d="M52 38 Q66 28 76 38" fill="none" stroke="#B45309" stroke-width="2"/>
+                        <text x="64" y="27" text-anchor="middle" fill="#B45309" font-size="9" font-weight="bold">O</text>
+                        <polygon points="94,18 112,28 112,48 94,58 76,48 76,28" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                        <text x="94" y="42" text-anchor="middle" fill="#92400E" font-size="10" font-weight="bold">Gly</text>
+                        <path d="M112 38 Q126 28 136 38" fill="none" stroke="#B45309" stroke-width="2"/>
+                        <text x="124" y="27" text-anchor="middle" fill="#B45309" font-size="9" font-weight="bold">O</text>
+                        <polygon points="154,18 172,28 172,48 154,58 136,48 136,28" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                        <text x="154" y="42" text-anchor="middle" fill="#92400E" font-size="10" font-weight="bold">Gly</text>
+                        <text x="90" y="75" text-anchor="middle" fill="#78350F" font-size="10" font-weight="bold">親水膠體 / 樹膠多醣鏈</text>
+                    </svg>`
+                },
+                lipid_oil: {
+                    bg: 'bg-yellow-50 border-yellow-300',
+                    tag: '三酸甘油酯結構示意',
+                    desc: '甘油骨架 + 三條長鏈脂肪酸 (TAG / 固定油與蠟)',
+                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="14" width="24" height="54" rx="6" fill="#F59E0B"/>
+                        <text x="26" y="45" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Gly</text>
+                        <path d="M38 22 L54 22 L64 16 L76 26 L88 16 L100 26 L112 16 L124 26 L138 18 L154 24" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M38 41 L54 41 L64 35 L76 45 L88 35 L100 45 L112 35 L124 45 L138 37 L154 43" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M38 60 L54 60 L64 54 L76 64 L88 54 L100 64 L112 54 L124 64 L138 56 L154 62" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+                        <text x="96" y="79" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold">Triglyceride (TAG) 長鏈脂肪酸</text>
+                    </svg>`
+                },
+                alkaloid: {
+                    bg: 'bg-purple-50 border-purple-200',
+                    tag: '含氮生物鹼通論圖示',
+                    desc: '鹼性含氮雜環 · 通用沉澱試劑反應特徵',
+                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="56,16 78,29 78,55 56,68 34,55 34,29" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2.2"/>
+                        <circle cx="78" cy="29" r="10" fill="#7E22CE"/><text x="78" y="33" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">N</text>
+                        <path d="M92 42 L114 42" stroke="#7E22CE" stroke-width="2"/><polygon points="114,38 121,42 114,46" fill="#7E22CE"/>
+                        <rect x="124" y="22" width="48" height="40" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+                        <text x="148" y="39" text-anchor="middle" fill="#9A3412" font-size="9.5" font-weight="bold">橘紅沉澱</text>
+                        <text x="148" y="53" text-anchor="middle" fill="#C2410C" font-size="8.5">Dragendorff</text>
+                    </svg>`
+                },
+                tcm_herbs: {
+                    bg: 'bg-orange-50 border-orange-200',
+                    tag: '本草炮製與藥典規範',
+                    desc: '基原鑒別 · 傳統炮製減毒增效 · 《臺灣中藥典》指標',
+                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 44 C24 62, 76 62, 76 44 Z" fill="#B45309"/>
+                        <rect x="20" y="39" width="60" height="6" rx="3" fill="#78350F"/>
+                        <path d="M62 39 L74 18" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M118 58 C118 34, 144 20, 158 20 C158 38, 144 58, 118 58 Z" fill="#10B981" stroke="#047857" stroke-width="1.8"/>
+                        <path d="M118 58 L148 28" stroke="#065F46" stroke-width="1.5"/>
+                        <text x="90" y="77" text-anchor="middle" fill="#7C2D12" font-size="9.5" font-weight="bold">中藥基原 · 炮製 · 指標限量</text>
+                    </svg>`
+                },
+                biotech: {
+                    bg: 'bg-sky-50 border-sky-200',
+                    tag: '基因工程與單株抗體',
+                    desc: '重組蛋白 · 限制酶迴文序列辨識 · Y型單株抗體',
+                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 26 Q35 12 50 26 T80 26" fill="none" stroke="#0284C7" stroke-width="2.5"/>
+                        <path d="M20 42 Q35 56 50 42 T80 42" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+                        <path d="M132 58 L132 38 L116 20 M132 38 L148 20" fill="none" stroke="#0369A1" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M124 34 L112 22 M140 34 L152 22" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="90" y="76" text-anchor="middle" fill="#075985" font-size="9.5" font-weight="bold">DNA 重組 · mAb 抗體結構</text>
+                    </svg>`
+                }
+            };
+            return visuals[cat] || visuals.tcm_herbs;
+        }
+
         // ==================== 渲染重點卡片 ====================
         function renderCards() {
             const container = document.getElementById('cards-container');
+            const diagramBox = document.getElementById('biosynthesis-diagram-box');
+            if (diagramBox) {
+                if ((currentCategory === 'all' || currentCategory === 'biosynthesis') && !onlyStructFilter) {
+                    diagramBox.classList.remove('hidden');
+                } else {
+                    diagramBox.classList.add('hidden');
+                }
+            }
+
             const filtered = HERB_DATA.filter(item => {
                 if (onlyStructFilter && !item.structKey) return false;
                 if (onlyUnmasteredFilter && masteredHerbIds.has(item.id)) return false;
@@ -1778,79 +2117,88 @@
                 return;
             }
 
+            const inlineCanvases = [];
+
             container.innerHTML = filtered.map(item => {
                 const isMastered = masteredHerbIds.has(item.id);
-                const structBtn = item.structKey
-                    ? `<button onclick="openStructModal('${item.structKey}')" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold transition" title="查看化學結構">🧪 結構</button>`
+                const structData = item.structKey ? STRUCTURE_DB[item.structKey] : null;
+                const structBtn = structData
+                    ? `<button onclick="openStructModal('${item.structKey}')" class="px-3 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs sm:text-sm font-bold transition" title="放大檢視化學結構">🔍 放大結構</button>`
                     : '';
+                const formattedConstituents = (item.constituents || '').replace(/\n/g, '<br>');
+
+                let visualBlock = '';
+                if (structData) {
+                    const canvasId = `card-canvas-${item.id}`;
+                    inlineCanvases.push({ canvasId, smiles: structData.smiles });
+                    visualBlock = `
+                    <div onclick="openStructModal('${item.structKey}')" class="cursor-pointer group rounded-xl bg-gradient-to-r from-indigo-50/70 via-white to-amber-50/60 border border-indigo-200/80 hover:border-indigo-400 p-3 flex flex-col sm:flex-row items-center gap-3 transition" title="點擊放大檢視結構與 SAR">
+                        <div class="bg-white rounded-lg border border-indigo-100 p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
+                            <canvas id="${canvasId}" width="210" height="115" class="max-w-full h-auto"></canvas>
+                        </div>
+                        <div class="min-w-0 flex-1 text-center sm:text-left space-y-1">
+                            <div class="flex items-center justify-center sm:justify-start gap-1.5">
+                                <span class="text-[11px] font-black bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded-full">🧪 2D 化學骨架圖</span>
+                                <span class="text-[11px] text-indigo-600 font-bold group-hover:underline">點擊放大 ↗</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-indigo-950 leading-snug">${structData.title}</p>
+                            <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${structData.sar}</p>
+                        </div>
+                    </div>`;
+                } else {
+                    const vis = getCategoryVisualCard(item.cat);
+                    visualBlock = `
+                    <div class="rounded-xl ${vis.bg} border p-3 flex flex-col sm:flex-row items-center gap-3">
+                        <div class="bg-white/90 rounded-lg border border-black/5 p-1 flex items-center justify-center shrink-0">
+                            ${vis.svg}
+                        </div>
+                        <div class="min-w-0 flex-1 text-center sm:text-left space-y-1">
+                            <span class="text-[11px] font-black bg-white/90 text-amber-950 px-2 py-0.5 rounded-full border border-black/10 inline-block">🖼️ ${vis.tag}</span>
+                            <p class="text-xs sm:text-sm font-bold text-amber-950 leading-snug">${vis.desc}</p>
+                        </div>
+                    </div>`;
+                }
 
                 return `
-                <article class="bg-white rounded-2xl p-4 bear-shadow border ${isMastered ? 'border-emerald-400 bg-emerald-50/20' : 'border-amber-200'} flex flex-col justify-between space-y-3 hover:border-amber-400 transition">
-                    <div class="space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
+                <article class="bg-white rounded-2xl p-5 sm:p-6 bear-shadow border ${isMastered ? 'border-emerald-400 bg-emerald-50/20' : 'border-amber-200'} flex flex-col justify-between space-y-4 hover:border-amber-400 transition">
+                    <div class="space-y-3.5">
+                        <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">${item.catLabel}</span>
-                                <h3 class="text-base font-black text-amber-950 mt-1 leading-snug">${item.name}</h3>
+                                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full inline-block">${item.catLabel}</span>
+                                <h3 class="text-lg sm:text-xl font-black text-amber-950 mt-2 leading-snug">${item.name}</h3>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex items-center gap-2 shrink-0">
                                 ${structBtn}
-                                <button onclick="toggleMastered('${item.id}')" class="w-8 h-8 rounded-lg flex items-center justify-center border text-sm transition ${isMastered ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-50 border-amber-200 text-amber-400 hover:text-emerald-600'}" title="${isMastered ? '取消精熟' : '標記為已精熟'}">
+                                <button onclick="toggleMastered('${item.id}')" class="w-9 h-9 rounded-lg flex items-center justify-center border text-base transition ${isMastered ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-50 border-amber-200 text-amber-400 hover:text-emerald-600'}" title="${isMastered ? '取消精熟' : '標記為已精熟'}">
                                     ✓
                                 </button>
                             </div>
                         </div>
 
-                        <div class="text-xs space-y-1.5 text-amber-950/90 leading-relaxed">
+                        ${visualBlock}
+
+                        <div class="text-sm space-y-2.5 text-amber-950/95 leading-7">
                             <p><span class="font-bold text-amber-800">🌿 基原：</span>${item.origin}</p>
                             <p><span class="font-bold text-amber-800">🏷️ 科別：</span>${item.family} ｜ <span class="font-bold text-amber-800">部位：</span>${item.part}</p>
-                            <p><span class="font-bold text-amber-800">⚗️ 成分：</span>${item.constituents}</p>
+                            <p><span class="font-bold text-amber-800">⚗️ 成分：</span>${formattedConstituents}</p>
                             <p><span class="font-bold text-amber-800">💊 用途：</span>${item.use}</p>
                         </div>
                     </div>
 
-                    <div class="bg-amber-50/90 border border-amber-200/80 rounded-xl p-2.5 text-xs text-amber-950 leading-relaxed">
+                    <div class="bg-amber-50/95 border border-amber-200/90 rounded-xl p-3.5 text-sm text-amber-950 leading-7">
                         <span class="font-black text-red-700">📌 重點與陷阱：</span>${item.notes}
                     </div>
                 </article>`;
             }).join('');
-        }
 
-        // ==================== 化學結構 Modal 控制 ====================
-        let currentSmilesString = '';
-
-        function openStructModal(key) {
-            const data = STRUCTURE_DB[key];
-            if (!data) return;
-            currentSmilesString = data.smiles;
-
-            document.getElementById('modal-struct-title').textContent = data.title;
-            document.getElementById('modal-struct-sar').textContent = data.sar;
-            document.getElementById('modal-smiles-code').textContent = data.smiles;
-            document.getElementById('struct-modal').classList.remove('hidden');
-
-            const canvas = document.getElementById('smiles-canvas');
-            const fallback = document.getElementById('smiles-fallback');
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            try {
-                if (typeof SmilesDrawer !== 'undefined') {
-                    canvas.classList.remove('hidden');
-                    fallback.classList.add('hidden');
-                    const drawer = new SmilesDrawer.Drawer({ width: 420, height: 260, padding: 20 });
-                    SmilesDrawer.parse(data.smiles, function(tree) {
-                        drawer.draw(tree, 'smiles-canvas', 'light', false);
-                    }, function(err) {
-                        canvas.classList.add('hidden');
-                        fallback.classList.remove('hidden');
-                    });
-                } else {
-                    canvas.classList.add('hidden');
-                    fallback.classList.remove('hidden');
-                }
-            } catch (e) {
-                canvas.classList.add('hidden');
-                fallback.classList.remove('hidden');
+            // 批次繪製卡片內的迷你 2D 化學結構圖
+            if (typeof SmilesDrawer !== 'undefined' && inlineCanvases.length > 0) {
+                const miniDrawer = new SmilesDrawer.Drawer({ width: 210, height: 115, padding: 10 });
+                inlineCanvases.forEach(({ canvasId, smiles }) => {
+                    SmilesDrawer.parse(smiles, function(tree) {
+                        miniDrawer.draw(tree, canvasId, 'light', false);
+                    }, function() {});
+                });
             }
         }
 
