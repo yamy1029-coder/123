@@ -100,7 +100,7 @@
                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-600">🔍</span>
                         <input id="search-input" type="text" oninput="handleSearch()" placeholder="搜尋藥名、拉丁學名、成分、生合成前驅物、中藥典限量..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-2 shrink-0 flex-wrap">
                         <button id="btn-struct-filter" onclick="toggleStructFilter()" class="px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold hover:bg-amber-100 transition">
                             🧪 含結構圖
                         </button>
@@ -115,7 +115,7 @@
 
                 <!-- 10 大章節分類篩選 -->
                 <div class="flex flex-wrap items-center gap-1.5" id="category-filters">
-                    <button onclick="filterCategory('all', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-[#5C3A21] text-white transition">全部章節</button>
+                    <button onclick="filterCategory('all', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-[#5C3A21] text-white hover:bg-[#4A2E1A] transition">全部章節</button>
                     <button onclick="filterCategory('biosynthesis', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-950 hover:bg-emerald-200 transition">🧬 0. 生合成途徑總論</button>
                     <button onclick="filterCategory('polysaccharide', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">1. 多醣與樹膠</button>
                     <button onclick="filterCategory('cardiac', this)" class="cat-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">2. 強心配醣體</button>
@@ -280,7 +280,7 @@
                                 <td class="p-3">植物蒽醌走 Acetate-Malonate（具間位雙酚基）；<strong>茜草素 (Alizarin)</strong> 則走 Shikimic acid + MVA 途徑（無間位雙酚基）！</td>
                             </tr>
                             <tr>
-                                <td class="p-3 font-bold text-emerald-900">2. Mevalonate (MVA) &<br>MEP (DOXP) 萜類途徑</td>
+                                <td class="p-3 font-bold text-emerald-900">2. Mevalonate (MVA) &amp;<br>MEP (DOXP) 萜類途徑</td>
                                 <td class="p-3"><strong>MVA 途徑</strong>（細胞質）：HMG-CoA → Mevalonic acid → IPP / DMAPP<br><strong>MEP 途徑</strong>（葉綠體）：Pyruvate + G3P → DOXP → MEP → IPP / DMAPP</td>
                                 <td class="p-3">MVA：倍半萜 (C15)、三萜/固醇/皂苷/強心苷 (C30)<br>MEP：單萜 (C10)、雙萜 (C20)、四萜胡蘿蔔素 (C40)</td>
                                 <td class="p-3">所有萜類基本碳單元皆為 <strong>C5 (IPP 與 DMAPP)</strong>；<strong>角鯊烯 (Squalene, C30)</strong> 由兩分子 FPP (C15) 頭對頭縮合，為三萜與固醇之共同前驅物。</td>
@@ -534,7 +534,7 @@
     </main>
 
     <!-- 化學結構檢視視窗 (Modal) -->
-    <div id="struct-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeStructModal(event)">
+    <div id="struct-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeStructModal()">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 bear-shadow border-2 border-amber-300 space-y-3" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-2 border-b border-amber-100 pb-2.5">
                 <div>
@@ -664,7 +664,7 @@
             cocaine: {
                 title: "(-)-Cocaine（古柯鹼，Tropane 雙酯）",
                 smiles: "COC(=O)[C@H]1[C@@H](OC(=O)C2=CC=CC=C2)C[C@@H]3CC[C@H]1N3C",
-                sar: "【115-1 考點】同時含苯甲酸酯與甲酯，完全水解得 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。"
+                sar: "【水解考點】同時含苯甲酸酯與甲酯，完全水解得 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。"
             },
             emetine: {
                 title: "Emetine（吐根鹼，Isoquinoline 類）",
@@ -679,7 +679,7 @@
             tubocurarine: {
                 title: "(+)-Tubocurarine（箭毒鹼，雙苄基異喹啉）",
                 smiles: "COC1=C2C=C3CCN(C)[C@H]4CC5=CC=C(OC6=C(O)C=CC(C[C@@H]7[N+](C)(C)CCC8=CC(OC)=C(O2)C=C78)=C6)C=C5OC4=C31",
-                sar: "【114-2 考點】具四級銨與三級胺結構，水溶性高、口服無效須注射，阻斷神經肌肉接合處（兔子垂頭試驗測效價）。"
+                sar: "【考點】具四級銨與三級胺結構，水溶性高、口服無效須注射，阻斷神經肌肉接合處（兔子垂頭試驗測效價）。"
             },
             vinblastine: {
                 title: "Vinblastine（長春花鹼，雙聚吲哚生物鹼）",
@@ -769,7 +769,7 @@
             artemisinin: {
                 title: "Artemisinin（青蒿素，倍半萜內酯）",
                 smiles: "C[C@@H]1CC[C@H]2[C@@H](C)C(=O)O[C@@H]3O[C@@]4(C)CC[C@@H]1[C@@]23OO4",
-                sar: "【115-1 考點】具獨特分子內過氧橋 (endoperoxide bridge) 與內酯環，抗藥性瘧疾特效藥；甲醚衍生物 Artemether 脂溶性提高。"
+                sar: "【考點】具獨特分子內過氧橋 (endoperoxide bridge) 與內酯環，抗藥性瘧疾特效藥；甲醚衍生物 Artemether 脂溶性提高。"
             },
             podophyllotoxin: {
                 title: "Podophyllotoxin（鬼臼毒素，Lignan）",
@@ -783,7 +783,7 @@
             }
         };
 
-        // ==================== 完整國考考點資料庫（所有生藥完全獨立拆分展示） ====================
+        // ==================== 完整生藥重點資料庫 ====================
         const HERB_DATA = [
             // ---------- 0. 天然物生合成途徑 ----------
             {
@@ -791,7 +791,6 @@
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
                 name: "Acetate-Malonate 途徑（脂肪酸、聚酮與植物蒽醌生合成）",
-                years: ["110-1", "111-2", "113-1", "114-2"],
                 origin: "起始單元：Acetyl-CoA；延伸單元：Malonyl-CoA（由 Acetyl-CoA + CO2 經 Biotin 依賴性酵素 Acetyl-CoA carboxylase 生成）",
                 family: "生合成總論 I（聚酮與脂質路徑）",
                 part: "細胞質脂肪酸合成酶 (FAS) 與聚酮合成酶 (PKS)",
@@ -805,7 +804,6 @@
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
                 name: "Mevalonate (MVA) 與 MEP 途徑（萜類、固醇與強心苷生合成）",
-                years: ["110-2", "112-1", "113-2", "114-1", "115-1"],
                 origin: "MVA 途徑（細胞質）：3×Acetyl-CoA → HMG-CoA → Mevalonic acid；MEP 途徑（質體/葉綠體）：Pyruvate + G3P → DOXP → MEP",
                 family: "生合成總論 II（異戊二烯路徑）",
                 part: "基本建構單元：IPP (Isopentenyl pyrophosphate) 與 DMAPP (Dimethylallyl pyrophosphate)",
@@ -819,7 +817,6 @@
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
                 name: "Shikimic Acid 莽草酸途徑（苯丙烷、香豆素、木脂素與鞣質）",
-                years: ["110-1", "111-1", "112-2", "113-2", "115-2"],
                 origin: "Phosphoenolpyruvate (PEP，來自糖解) + D-Erythrose 4-phosphate (來自五碳糖磷酸途徑 PPP)",
                 family: "生合成總論 III（芳香族天然物路徑）",
                 part: "關鍵中間體：Shikimic acid → Chorismic acid → Prephenic acid → Phenylalanine / Tyrosine / Tryptophan",
@@ -833,7 +830,6 @@
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
                 name: "混合生合成途徑（類黃酮 C6-C3-C6、單萜吲哚生物鹼與大麻素）",
-                years: ["111-2", "112-2", "114-1", "115-1", "115-2"],
                 origin: "結合兩條以上不同生合成路徑之天然物（Shikimic acid + Acetate-Malonate 或 MVA/MEP）",
                 family: "生合成總論 IV（跨途徑縮合）",
                 part: "類黃酮、異黃酮、花青素、單萜吲哚生物鹼、大麻素",
@@ -847,7 +843,6 @@
                 cat: "biosynthesis",
                 catLabel: "0. 生合成途徑總論",
                 name: "生物鹼胺基酸前驅物總整理（Ornithine、Lysine、Tyr、Trp、His）",
-                years: ["110-1", "111-1", "112-1", "113-1", "114-2", "115-2"],
                 origin: "五大主要胺基酸前驅物 + Purine 核苷酸途徑",
                 family: "生合成總論 V（含氮天然物路徑）",
                 part: "各類生物鹼雜環骨架",
@@ -863,7 +858,6 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "菊糖 (Inulin) 與菊科多醣來源",
-                years: ["110-1", "112-1", "112-2", "113-1", "113-2"],
                 origin: "牛蒡 (Lappa)、菊苣 (Chicory)、紫錐菊 (Echinacea)、桔梗 (Platycodon)",
                 family: "菊科 Asteraceae（桔梗為桔梗科 Campanulaceae）",
                 part: "根部 / 地下部",
@@ -877,13 +871,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "右旋糖酐 (Dextran)",
-                years: ["112-1"],
                 origin: "由細菌 Leuconostoc mesenteroides 發酵蔗糖合成",
                 family: "微生物發酵產物",
                 part: "胞外多醣",
                 constituents: "α-1,6 鍵結之 glucan（主鏈 α-1,6，支鏈 α-1,3/1,4）",
                 use: "代用血漿 (Plasma expander)，用於休克或失血時擴充血容積",
-                notes: "【112-1 考點】Dextran 為 α-1,6 glucan（非 β-glucan，亦非植物直接抽提）；另有半合成支鏈澱粉衍生物 Hetastarch 亦作代用血漿。",
+                notes: "【重點】Dextran 為 α-1,6 glucan（非 β-glucan，亦非植物直接抽提）；另有半合成支鏈澱粉衍生物 Hetastarch 亦作代用血漿。",
                 structKey: null
             },
             {
@@ -891,13 +884,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "阿拉伯膠 (Acacia / Gum arabic)",
-                years: ["111-1", "111-2", "114-2", "115-1"],
                 origin: "Acacia senegal",
                 family: "豆科 Fabaceae",
                 part: "樹幹與枝條之乾燥膠狀滲出物",
                 constituents: "Arabinogalactan（鈣、鎂、鉀鹽），含過氧化酶 (oxidase，加熱可破壞)",
                 use: "乳化劑、懸浮劑、緩和劑 (Demulcent)",
-                notes: "【115-1 考點】主成分為 arabinogalactan（非 arabinoxylan）；非膨脹性瀉劑（刺梧桐膠、車前子才是膨脹性瀉劑）。",
+                notes: "【陷阱】主成分為 arabinogalactan（非 arabinoxylan）；非膨脹性瀉劑（刺梧桐膠、車前子才是膨脹性瀉劑）。",
                 structKey: null
             },
             {
@@ -905,13 +897,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "西黃耆膠 (Tragacanth)",
-                years: ["補強重點"],
                 origin: "Astragalus gummifer",
                 family: "豆科 Fabaceae",
                 part: "樹幹切傷後滲出之乾燥膠狀物",
                 constituents: "水溶性 Tragacanthin (約 30%) 與水膨脹性 Bassorin (約 60–70%)",
                 use: "耐酸性最佳之天然懸浮劑、乳化劑",
-                notes: "【補強重點】天然樹膠中耐酸性最佳；胖大海 (Sterculiae Lychnophorae Semen) 亦含西黃耆膠黏素 bassorin。",
+                notes: "【重點】天然樹膠中耐酸性最佳；胖大海 (Sterculiae Lychnophorae Semen) 亦含西黃耆膠黏素 bassorin。",
                 structKey: null
             },
             {
@@ -919,13 +910,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "刺梧桐膠 (Karaya gum / Sterculia gum)",
-                years: ["113-1", "115-2"],
                 origin: "Sterculia urens",
                 family: "梧桐科 Sterculiaceae",
                 part: "樹幹乾燥滲出物",
                 constituents: "乙醯化支鏈雜多醣（具強烈醋酸味）",
                 use: "膨脹性瀉劑、牙用黏合劑、乳化劑",
-                notes: "【113-1、115-2 考點】不作為製錠黏合劑 (tablet binder)！其吸水膨脹性極佳，為常用膨脹性瀉劑。",
+                notes: "【陷阱】不作為製錠黏合劑 (tablet binder)！其吸水膨脹性極佳，為常用膨脹性瀉劑。",
                 structKey: null
             },
             {
@@ -933,13 +923,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "瓜爾膠 (Guar gum)",
-                years: ["111-2", "114-2"],
                 origin: "Cyamopsis tetragonolobus",
                 family: "豆科 Fabaceae",
                 part: "種子胚乳 (Endosperm) 磨碎而得",
                 constituents: "Galactomannan（半乳甘露聚醣，半乳糖：甘露糖 ≈ 1:2）",
                 use: "增稠劑、安定劑、膨脹性瀉劑、降血糖輔助",
-                notes: "【111-2、114-2 考點】取自種子「胚乳 (endosperm)」，陷阱選項常寫「外胚乳 (perisperm)」！",
+                notes: "【陷阱】取自種子「胚乳 (endosperm)」，陷阱選項常寫「外胚乳 (perisperm)」！",
                 structKey: null
             },
             {
@@ -947,13 +936,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "刺槐豆膠 (Locust bean gum / Carob gum)",
-                years: ["111-2", "114-2"],
                 origin: "Ceratonia siliqua",
                 family: "豆科 Fabaceae",
                 part: "種子胚乳 (Endosperm)",
                 constituents: "Galactomannan（半乳甘露聚醣，半乳糖：甘露糖 ≈ 1:4）",
                 use: "增稠劑、食品與藥品安定劑",
-                notes: "【111-2、114-2 考點】與瓜爾膠皆取自豆科種子「胚乳 (endosperm)」，非外胚乳。",
+                notes: "【重點】與瓜爾膠皆取自豆科種子「胚乳 (endosperm)」，非外胚乳。",
                 structKey: null
             },
             {
@@ -961,13 +949,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "黃原膠 (Xanthan gum)",
-                years: ["114-2"],
                 origin: "細菌 Xanthomonas campestris 發酵碳水化合物而得",
                 family: "黃單胞菌科（細菌發酵產物）",
                 part: "微生物胞外多醣",
                 constituents: "高分子量陰離子雜多醣（含 D-glucose、D-mannose、D-glucuronic acid）",
                 use: "藥品與食品懸浮劑、增稠劑（具假塑性 pseudoplastic 流動特性）",
-                notes: "【114-2 考點】常用樹膠中「唯一非豆科植物來源」者！",
+                notes: "【重點】常用樹膠中「唯一非豆科植物來源」者！",
                 structKey: null
             },
             {
@@ -975,13 +962,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "藻酸 (Algin / Sodium alginate)",
-                years: ["110-2", "111-2"],
                 origin: "褐海藻 Macrocystis pyrifera（巨藻）",
                 family: "褐藻綱 Phaeophyceae",
                 part: "藻體鹼液抽提物",
                 constituents: "Alginic acid（由 D-mannuronic acid 與 L-guluronic acid 組成之線性共聚物）",
                 use: "懸浮劑、錠劑崩散劑、制酸劑胃部漂浮層 (Alginate raft)",
-                notes: "【110-2、111-2 考點】Algin 來自「褐藻」（鹿角菜與瓊脂才是紅藻）；遇鈣離子可交聯形成凝膠。",
+                notes: "【重點】Algin 來自「褐藻」（鹿角菜與瓊脂才是紅藻）；遇鈣離子可交聯形成凝膠。",
                 structKey: null
             },
             {
@@ -989,13 +975,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "鹿角菜膠 (Carrageenan / Irish moss)",
-                years: ["111-2", "112-2"],
                 origin: "紅海藻 Chondrus crispus、Gigartina mamillosa",
                 family: "紅藻綱 Rhodophyceae",
                 part: "乾燥藻體水抽提物",
                 constituents: "硫酸化半乳聚醣（Sulfated galactan，含較高硫酸酯基，分 κ、ι、λ 三型）",
                 use: "懸浮劑、凝膠劑、乳化安定劑（λ 型不凝膠作增稠劑）",
-                notes: "【111-2、112-2 考點】與瓊脂皆來自紅藻並以半乳糖為主，但鹿角菜膠的硫酸酯基 (sulfate ester) 含量顯著高於瓊脂。",
+                notes: "【重點】與瓊脂皆來自紅藻並以半乳糖為主，但鹿角菜膠的硫酸酯基 (sulfate ester) 含量顯著高於瓊脂。",
                 structKey: null
             },
             {
@@ -1003,13 +988,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "瓊脂 / 洋菜 (Agar)",
-                years: ["111-2", "112-2"],
                 origin: "紅海藻 Gelidium cartilagineum（石花菜）、Gracilaria confervoides",
                 family: "紅藻綱 Rhodophyceae",
                 part: "乾燥親水性膠體抽提物",
                 constituents: "瓊脂糖 (Agarose，中性無硫酸基，具凝膠力) 與瓊脂膠 (Agaropectin，含少量硫酸基與糖醛酸)",
                 use: "微生物培養基、膨脹性瀉劑、凝膠基質",
-                notes: "【111-2、112-2 考點】人體腸道缺乏分解瓊脂的酵素，吸水膨脹可作物理性緩瀉劑；硫酸酯基含量低於鹿角菜膠。",
+                notes: "【重點】人體腸道缺乏分解瓊脂的酵素，吸水膨脹可作物理性緩瀉劑；硫酸酯基含量低於鹿角菜膠。",
                 structKey: null
             },
             {
@@ -1017,13 +1001,12 @@
                 cat: "polysaccharide",
                 catLabel: "1. 多醣與樹膠",
                 name: "車前子膠 (Psyllium / Plantago seed)",
-                years: ["114-1"],
                 origin: "Plantago psyllium、P. ovata（洋車前子）",
                 family: "車前科 Plantaginaceae",
                 part: "種皮黏液質 (Seed coat mucilage)",
                 constituents: "阿拉伯木聚醣 (Arabinoxylan) 黏液質多醣",
                 use: "膨脹性瀉劑（Bulk-forming laxative）、輔助降低血膽固醇",
-                notes: "【114-1 考點】富含 arabinoxylan 黏液質（與阿拉伯膠的 arabinogalactan 區分）；另 β-Amylase 水解直鏈澱粉產物為雙醣 Maltose。",
+                notes: "【重點】富含 arabinoxylan 黏液質（與阿拉伯膠的 arabinogalactan 區分）；另 β-Amylase 水解直鏈澱粉產物為雙醣 Maltose。",
                 structKey: null
             },
 
@@ -1033,7 +1016,6 @@
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
                 name: "毛地黃 (Digitalis) 與強心苷 SAR 核心",
-                years: ["110-1", "111-2", "112-1", "113-1", "114-2", "115-1", "115-2"],
                 origin: "Digitalis purpurea（紫花毛地黃）、D. lanata（狹葉毛地黃）",
                 family: "車前科 Plantaginaceae（原玄參科）",
                 part: "乾燥葉（須迅速在 60°C 以下乾燥，防 digilanidase 水解初級苷）",
@@ -1047,13 +1029,12 @@
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
                 name: "羊角拗 / 毒毛旋花子 (Strophanthus)",
-                years: ["111-1", "112-2", "114-2", "115-1"],
                 origin: "Strophanthus kombe、S. gratus",
                 family: "夾竹桃科 Apocynaceae",
                 part: "乾燥成熟種子",
                 constituents: "K-strophanthoside（含 cymarose + 2 分子 glucose）、Ouabain（G-strophanthin，來自 S. gratus，含 L-rhamnose）",
                 use: "強心劑（Ouabain 極性極高、口服吸收差，作靜脈注射速效強心藥與藥理研究標準品）",
-                notes: "【114-2、115-1 考點】Ouabain 含多組羥基水溶性極高；同屬 Cardenolide（23 碳五員內酯環）生藥尚有夾竹桃、鈴蘭、羅布麻、福壽草。",
+                notes: "【重點】Ouabain 含多組羥基水溶性極高；同屬 Cardenolide（23 碳五員內酯環）生藥尚有夾竹桃、鈴蘭、羅布麻、福壽草。",
                 structKey: "ouabain"
             },
             {
@@ -1061,7 +1042,6 @@
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
                 name: "鈴蘭 (Convallaria) & 夾竹桃 (Oleander)",
-                years: ["110-2", "113-2", "115-2"],
                 origin: "Convallaria majalis（鈴蘭）；Nerium oleander（夾竹桃）",
                 family: "百合科 Liliaceae / 夾竹桃科 Apocynaceae",
                 part: "乾燥根莖與根 / 葉片",
@@ -1075,13 +1055,12 @@
                 cat: "cardiac",
                 catLabel: "2. 強心配醣體",
                 name: "海蔥 (Squill) & 黑藜蘆 [Bufadienolide 24碳]",
-                years: ["111-1", "114-2", "115-1"],
                 origin: "Urginea maritima（白海蔥/紅海蔥）、Helleborus niger（黑藜蘆）",
                 family: "百合科 Liliaceae / 毛茛科",
                 part: "乾燥鱗莖肉質鱗片",
                 constituents: "Scillaren A、Glucoscillaren A（Bufadienolide：24 碳，C-17 接六員雙不飽和內酯環）",
                 use: "強心劑、祛痰劑（紅海蔥含 scilliroside 作殺鼠劑）",
-                notes: "【114-2、115-1】區分：黑藜蘆 (Helleborus niger) 含強心苷 bufadienolide；綠藜蘆 (Veratrum viride) 含降血壓固醇類生物鹼！",
+                notes: "【陷阱區分】黑藜蘆 (Helleborus niger) 含強心苷 bufadienolide；綠藜蘆 (Veratrum viride) 含降血壓固醇類生物鹼！",
                 structKey: "bufalin"
             },
 
@@ -1091,13 +1070,12 @@
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
                 name: "蘆薈 (Aloe) [純 C-glycoside]",
-                years: ["110-2", "111-2", "112-2", "114-1"],
                 origin: "Aloe barbadensis（庫拉索蘆薈）、A. ferox（好望角蘆薈）",
                 family: "阿福花科 Asphodelaceae（原百合科）",
                 part: "葉片之乾燥乳汁（Aloe latex）",
                 constituents: "Aloin A & B（Barbaloin，C-10 接葡萄糖之純 C-glycoside）、Aloe-emodin",
                 use: "刺激性瀉下劑（蒽醌類中瀉下作用最弱）；新鮮葉片黏液凝膠 (Aloe vera gel) 外用治療燒燙傷與放射性皮膚炎",
-                notes: "【114-1 瀉下強度排序】雙蒽酮苷 (Sennoside A) ≥ 混合型 (Cascaroside A) >> 單蒽醌苷 (Frangulin B) >> C-糖苷 (Aloin B，最弱，且耐酸水解)。",
+                notes: "【瀉下強度排序】雙蒽酮苷 (Sennoside A) ≥ 混合型 (Cascaroside A) >> 單蒽醌苷 (Frangulin B) >> C-糖苷 (Aloin B，最弱，且耐酸水解)。",
                 structKey: "aloin"
             },
             {
@@ -1105,13 +1083,12 @@
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
                 name: "胭脂蟲 (Cochineal) [純 C-glycoside 色素]",
-                years: ["110-2"],
                 origin: "Dactylopius coccus（寄生於仙人掌之雌性介殼蟲）",
                 family: "介殼蟲科 Dactylopiidae",
                 part: "乾燥雌蟲蟲體",
                 constituents: "Carminic acid（胭脂紅酸，蒽醌類純 C-glycoside，約占 10%）",
                 use: "藥品、化妝品與食品之天然紅色著色劑（與鋁鹽沉澱製成 Carmine 胭脂紅）",
-                notes: "【110-2 考點】雖屬蒽醌類 C-glycoside，但「無瀉下作用」，專作天然紅色色素！",
+                notes: "【陷阱】雖屬蒽醌類 C-glycoside，但「無瀉下作用」，專作天然紅色色素！",
                 structKey: "aloin"
             },
             {
@@ -1119,13 +1096,12 @@
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
                 name: "美鼠李皮 (Cascara sagrada) [C+O 混合型]",
-                years: ["110-2", "111-1", "113-1", "115-1"],
                 origin: "Rhamnus purshiana (Frangula purshiana)",
                 family: "鼠李科 Rhamnaceae",
                 part: "乾燥樹皮（須貯存陳化 Aging 1 年以上）",
                 constituents: "Cascarosides A, B, C, D（同時具 C-10 C-糖苷與 C-8 O-糖苷；水解 C-8 葡萄糖得 aloin A/B 或 chrysaloin）",
                 use: "溫和緩瀉劑",
-                notes: "【115-1 考點】新鮮樹皮含還原型 anthranol 具強烈嘔吐刺激性，須陳化 1 年以上使其氧化為較溫和的 anthraquinone 才可使用。",
+                notes: "【重點】新鮮樹皮含還原型 anthranol 具強烈嘔吐刺激性，須陳化 1 年以上使其氧化為較溫和的 anthraquinone 才可使用。",
                 structKey: "cascaroside"
             },
             {
@@ -1133,7 +1109,6 @@
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
                 name: "番瀉葉 (Senna) [雙蒽酮 O-glycoside]",
-                years: ["110-2", "111-1", "111-2", "113-1", "114-1", "114-2"],
                 origin: "Senna alexandrina（亞歷山大與印度番瀉葉）",
                 family: "豆科 Fabaceae",
                 part: "乾燥小葉 (Leaflets)",
@@ -1147,13 +1122,12 @@
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
                 name: "歐鼠李皮 (Frangula / Buckthorn bark)",
-                years: ["113-2", "114-1"],
                 origin: "Rhamnus frangula (Frangula alnus)",
                 family: "鼠李科 Rhamnaceae",
                 part: "乾燥樹皮（亦須陳化 1 年以上除去還原型成分）",
                 constituents: "Glucofrangulin A & B、Frangulin A & B（純 O-glycoside 單蒽醌苷，水解得 emodin + rhamnose / glucose）",
                 use: "溫和瀉下劑（瀉下強度弱於番瀉葉與美鼠李皮，強於蘆薈）",
-                notes: "【113-2 考點】Glucofrangulin A 完全酸水解產物為 emodin + L-rhamnose + D-glucose。",
+                notes: "【重點】Glucofrangulin A 完全酸水解產物為 emodin + L-rhamnose + D-glucose。",
                 structKey: "sennoside"
             },
             {
@@ -1161,13 +1135,12 @@
                 cat: "anthraquinone",
                 catLabel: "3. 蒽醌類",
                 name: "大黃 (Rhubarb / Rhei Radix et Rhizoma)",
-                years: ["111-2", "113-1"],
                 origin: "Rheum palmatum（掌葉大黃）、R. tanguticum、R. officinale",
                 family: "蓼科 Polygonaceae",
                 part: "乾燥根及根莖（除去外皮）",
                 constituents: "Rhein、Emodin、Chrysophanol、Aloe-emodin、Physcion 及其 O-glycosides 與 sennosides；另含大量鞣質 (Rhatannin)",
                 use: "雙向調節：大劑量瀉下攻積，小劑量因鞣質收斂而止瀉",
-                notes: "【111-2 考點】《臺灣中藥典》規定總蒽醌衍生物（以 rhein 計）不得少於 1.5%；久煎會使蒽醌苷水解破壞而減弱瀉下力（宜後下）。",
+                notes: "【中藥典重點】《臺灣中藥典》規定總蒽醌衍生物（以 rhein 計）不得少於 1.5%；久煎會使蒽醌苷水解破壞而減弱瀉下力（宜後下）。",
                 structKey: "sennoside"
             },
 
@@ -1177,13 +1150,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "甘草 (Licorice) & 三萜/固醇皂苷理化性質",
-                years: ["110-2", "111-1", "111-2", "112-1", "114-2", "115-1", "115-2"],
                 origin: "Glycyrrhiza glabra（西班牙甘草）、G. uralensis（烏拉爾甘草）",
                 family: "豆科 Fabaceae",
                 part: "乾燥根及根莖",
                 constituents: "五環三萜皂苷 Glycyrrhizin（甜度為蔗糖 50 倍，水解得甘草次酸 glycyrrhetic acid + 2 分子 glucuronic acid 則失去甜味）、黃酮 Liquiritin",
                 use: "矯味劑、祛痰、抗潰瘍、調和諸藥（過量致假性醛固酮增多症：水腫、高血壓、低血鉀）",
-                notes: "【114-2、115-1 考點】皂苷具界面活性、溶血性、水中形成膠體溶液；Sapogenin 乙醯化後結晶性變佳（利於分離）。固醇類皂苷代表：sarsaponin、digitonin、dioscin、timosaponin A-III。",
+                notes: "【重點】皂苷具界面活性、溶血性、水中形成膠體溶液；Sapogenin 乙醯化後結晶性變佳（利於分離）。固醇類皂苷代表：sarsaponin、digitonin、dioscin、timosaponin A-III。",
                 structKey: "glycyrrhetic"
             },
             {
@@ -1191,13 +1163,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "苦杏仁 (Bitter almond) [雙葡萄糖氰苷]",
-                years: ["110-1", "111-1", "112-2", "114-1", "115-2"],
                 origin: "Prunus amygdalus var. amara",
                 family: "薔薇科 Rosaceae",
                 part: "乾燥成熟種子",
                 constituents: "Amygdalin（苦杏仁苷，由 gentiobiose 與 (R)-mandelonitrile 組成）與水解酵素 Emulsin",
                 use: "鎮咳、祛痰（微量 HCN 輕度抑制呼吸中樞）",
-                notes: "【111-1、114-1、115-2 三階段酶解】Amygdalin →(amygdalin hydrolase)→ Prunasin + glucose →(prunasin hydrolase)→ (R)-Mandelonitrile (cyanohydrin 類) + glucose →(mandelonitrile lyase)→ Benzaldehyde + HCN。",
+                notes: "【三階段酶解】Amygdalin →(amygdalin hydrolase)→ Prunasin + glucose →(prunasin hydrolase)→ (R)-Mandelonitrile (cyanohydrin 類) + glucose →(mandelonitrile lyase)→ Benzaldehyde + HCN。",
                 structKey: "amygdalin"
             },
             {
@@ -1205,13 +1176,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "野櫻皮 (Wild cherry bark) [單葡萄糖氰苷]",
-                years: ["110-2", "111-2"],
                 origin: "Prunus serotina",
                 family: "薔薇科 Rosaceae",
                 part: "秋季採收之乾燥樹皮（秋季氰苷含量最高）",
                 constituents: "Prunasin（(R)-mandelonitrile 單葡萄糖苷，與接骨木之 sambunigrin [(S)-型] 互為非鏡像異構物 diastereomers）",
                 use: "鎮咳糖漿基劑、矯味劑、收斂劑",
-                notes: "【110-2、111-2 考點】Prunasin 經 prunasin hydrolase 與 mandelonitrile lyase 水解產生 1 分子 glucose + benzaldehyde + HCN。",
+                notes: "【重點】Prunasin 經 prunasin hydrolase 與 mandelonitrile lyase 水解產生 1 分子 glucose + benzaldehyde + HCN。",
                 structKey: "amygdalin"
             },
             {
@@ -1219,13 +1189,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "黑芥子 (Black mustard) [異硫氰酸苷]",
-                years: ["110-2", "112-2", "113-1", "114-1", "115-1"],
                 origin: "Brassica nigra",
                 family: "十字花科 Brassicaceae",
                 part: "乾燥成熟種子",
                 constituents: "Sinigrin（黑芥子苷，Potassium myronate）與水解酵素 Myrosinase",
                 use: "局部刺激發赤劑 (Rubefacient)、催吐劑、調味品",
-                notes: "【112-2、115-1 考點】Sinigrin 加水經 myrosinase 水解產生揮發性辛辣油狀物 Allyl isothiocyanate（芥子油）+ D-glucose + KHSO4。",
+                notes: "【重點】Sinigrin 加水經 myrosinase 水解產生揮發性辛辣油狀物 Allyl isothiocyanate（芥子油）+ D-glucose + KHSO4。",
                 structKey: "sinigrin"
             },
             {
@@ -1233,13 +1202,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "白芥子 (White mustard) [異硫氰酸苷]",
-                years: ["112-2", "115-2"],
                 origin: "Sinapis alba",
                 family: "十字花科 Brassicaceae",
                 part: "乾燥成熟種子",
                 constituents: "Sinalbin（白芥子苷）與酵素 Myrosinase",
                 use: "局部發赤劑、溫肺豁痰利氣（中藥白芥子）",
-                notes: "【112-2、115-2 考點】Sinalbin 經 myrosinase 水解產生「非揮發性」之 p-hydroxybenzyl isothiocyanate + D-glucose + sinapine hydrogen sulfate（並非揮發油）。",
+                notes: "【陷阱】Sinalbin 經 myrosinase 水解產生「非揮發性」之 p-hydroxybenzyl isothiocyanate + D-glucose + sinapine hydrogen sulfate（並非揮發油）。",
                 structKey: "sinalbin"
             },
             {
@@ -1247,13 +1215,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "熊果葉 (Uva ursi / Bearberry) [酚類配醣體]",
-                years: ["110-1", "112-1", "113-2"],
                 origin: "Arctostaphylos uva-ursi",
                 family: "杜鵑花科 Ericaceae",
                 part: "乾燥葉",
                 constituents: "Arbutin（熊果苷，酚類配醣體）、Methylarbutin、鞣質",
                 use: "泌尿道收斂劑與抗菌劑（於鹼性尿液中水解出 Hydroquinone 發揮殺菌力）",
-                notes: "【112-1、113-2 考點】生合成時醣基轉移由 UDP-glucose 透過 glycosyl transferase 接至 hydroquinone；高劑量長期服用須防 hydroquinone 肝腎毒性。",
+                notes: "【重點】生合成時醣基轉移由 UDP-glucose 透過 glycosyl transferase 接至 hydroquinone；高劑量長期服用須防 hydroquinone 肝腎毒性。",
                 structKey: "arbutin"
             },
             {
@@ -1261,13 +1228,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "柳樹皮 (Willow bark) [醇類配醣體]",
-                years: ["111-1", "112-1", "113-2", "114-1"],
                 origin: "Salix purpurea、S. fragilis",
                 family: "楊柳科 Salicaceae",
                 part: "樹皮",
                 constituents: "Salicin（柳苷，醇類配醣體，水解得 Saligenin / salicyl alcohol + D-glucose）",
                 use: "抗風濕、解熱鎮痛（體內氧化為 Salicylic acid，為 Aspirin 開發原型）",
-                notes: "【111-1、112-1 考點】純化製備 Salicin 時，先加乙酸鉛 (lead acetate) 沉澱單寧雜質，過剩的鉛離子再通入硫化氫 (H2S) 沉澱除去。",
+                notes: "【重點】純化製備 Salicin 時，先加乙酸鉛 (lead acetate) 沉澱單寧雜質，過剩的鉛離子再通入硫化氫 (H2S) 沉澱除去。",
                 structKey: "salicin"
             },
             {
@@ -1275,13 +1241,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "香莢蘭 (Vanilla bean) [醛類配醣體]",
-                years: ["112-2", "113-1", "114-2"],
                 origin: "Vanilla planifolia（墨西哥香莢蘭）、V. tahitensis",
                 family: "蘭科 Orchidaceae",
                 part: "未成熟但已發育完全之果實，經發酵乾燥 (Curing) 而得",
                 constituents: "新鮮綠色豆莢含無香氣之 Glucovanillin（醛苷），發酵時經 β-glucosidase 水解產生具濃郁香氣之 Vanillin",
                 use: "藥品與食品天然矯味劑 (Flavoring agent)",
-                notes: "【113-1、114-2 考點】商業用 Vanillin 大多由造紙工業副產物木質素 (Lignin)、丁香酚 (Eugenol) 或癒創木酚 (Guaiacol) 半合成製得。",
+                notes: "【重點】商業用 Vanillin 大多由造紙工業副產物木質素 (Lignin)、丁香酚 (Eugenol) 或癒創木酚 (Guaiacol) 半合成製得。",
                 structKey: "vanillin"
             },
             {
@@ -1289,13 +1254,12 @@
                 cat: "glycoside_other",
                 catLabel: "4. 皂苷/氰/硫/醇酚苷",
                 name: "大蒜 (Garlic) [含硫胺基酸與 Allicin]",
-                years: ["113-2", "114-2", "115-2"],
                 origin: "Allium sativum",
                 family: "石蒜科 Amaryllidaceae（原百合科）",
                 part: "新鮮或乾燥鱗莖 (Bulb)",
                 constituents: "Alliin（S-allyl-L-cysteine sulfoxide，無臭含硫胺基酸，非配醣體）→ 切碎後經 Alliinase 轉化為 Allicin（具蒜臭），再縮合成 Ajoene",
                 use: "抗菌、抗血小板凝集、降血脂與心血管保健",
-                notes: "【115-2 考點】大蒜主成分 Alliin 屬於「胺基酸衍生物」（並非硫配醣體 glucosinolate），必須經細胞破碎釋出 alliinase 才會生成具活性的 Allicin。",
+                notes: "【陷阱】大蒜主成分 Alliin 屬於「胺基酸衍生物」（並非硫配醣體 glucosinolate），必須經細胞破碎釋出 alliinase 才會生成具活性的 Allicin。",
                 structKey: "allicin"
             },
 
@@ -1305,13 +1269,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "亞麻仁油 (Flaxseed oil / Linseed oil)",
-                years: ["110-2", "112-2", "114-1"],
                 origin: "Linum usitatissimum",
                 family: "亞麻科 Linaceae",
                 part: "乾燥成熟種子壓榨之固定油",
                 constituents: "α-Linolenic acid (18:3, ω-3，含量約 50–60% 最高)、Linoleic acid (18:2, ω-6)、Oleic acid (18:1)",
                 use: "補充 ω-3 必需脂肪酸；工業上因碘價高作乾燥油 (Drying oil) 調製油漆與軟皂",
-                notes: "【110-2、114-1 考點】脂肪酸經 Acetate-malonate pathway 生合成；乾燥油碘價 > 120，暴露空氣中易氧化聚合形成堅韌薄膜。",
+                notes: "【重點】脂肪酸經 Acetate-malonate pathway 生合成；乾燥油碘價 > 120，暴露空氣中易氧化聚合形成堅韌薄膜。",
                 structKey: null
             },
             {
@@ -1319,13 +1282,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "魚肝油 (Cod liver oil)",
-                years: ["110-2", "114-2"],
                 origin: "Gadus morhua（大西洋鱈魚）及其他鱈科魚類",
                 family: "鱈科 Gadidae",
                 part: "新鮮肝臟精製之固定油",
                 constituents: "ω-3 多元不飽和脂肪酸：EPA (20:5, 含 5 個雙鍵) 與 DHA (22:6, 含 6 個雙鍵)；富含脂溶性維生素 A 與 D",
                 use: "補充維生素 A/D（預防佝僂病與夜盲症）、抗血小板凝集、降低三酸甘油酯",
-                notes: "【114-2 考點】記住碳數與雙鍵數：EPA 為 20 碳 5 雙鍵，DHA 為 22 碳 6 雙鍵。",
+                notes: "【重點】記住碳數與雙鍵數：EPA 為 20 碳 5 雙鍵，DHA 為 22 碳 6 雙鍵。",
                 structKey: null
             },
             {
@@ -1333,13 +1295,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "芝麻油 (Sesame oil)",
-                years: ["110-1", "111-1"],
                 origin: "Sesamum indicum",
                 family: "胡麻科 Pedaliaceae",
                 part: "成熟種子壓榨之固定油",
                 constituents: "Oleic acid、Linoleic acid 三酸甘油酯；另含木脂素類 Sesamolin（水解產生強抗氧化酚類 Sesamol）與 Sesamin",
                 use: "肌肉注射 (IM) 油性溶劑（與花生油常用）、緩和劑、除蟲菊精協同劑 (Synergist)",
-                notes: "【110-1 考點】因含有天然抗氧化成分 Sesamolin / Sesamol，芝麻油極安定不易酸敗，適合做注射劑載體。",
+                notes: "【重點】因含有天然抗氧化成分 Sesamolin / Sesamol，芝麻油極安定不易酸敗，適合做注射劑載體。",
                 structKey: null
             },
             {
@@ -1347,13 +1308,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "蓖麻油 (Castor oil)",
-                years: ["110-2", "113-2"],
                 origin: "Ricinus communis",
                 family: "大戟科 Euphorbiaceae",
                 part: "去殼種子冷壓之固定油（不可熱壓或溶劑萃取，防毒蛋白溶出）",
                 constituents: "Triricinoleoylglycerol（約 80%，於小腸經脂肪酶水解出 Ricinoleic acid 刺激腸蠕動瀉下）",
                 use: "刺激性瀉劑（作用於小腸，作用迅速）、軟膏與化妝品增塑劑",
-                notes: "【113-2 考點】種子含劇毒凝集素蛋白 Ricin（抑制核糖體蛋白合成），不溶於油而留於油粕中（可加熱破壞）。",
+                notes: "【重點】種子含劇毒凝集素蛋白 Ricin（抑制核糖體蛋白合成），不溶於油而留於油粕中（可加熱破壞）。",
                 structKey: null
             },
             {
@@ -1361,13 +1321,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "棕櫚油 (Palm oil) vs 棕櫚仁油 (Palm kernel oil)",
-                years: ["111-1"],
                 origin: "Elaeis guineensis（油棕）",
                 family: "棕櫚科 Arecaceae",
                 part: "棕櫚油取自果實「中果皮 (Mesocarp)」；棕櫚仁油取自「種子核仁」",
                 constituents: "棕櫚油富含 Palmitic acid (16:0) 與 Oleic acid (18:1) 並含 β-胡蘿蔔素呈橘紅色；棕櫚仁油富含 Lauric acid (12:0)",
                 use: "食品工業、肥皂與界面活性劑原料、可可脂替代基質",
-                notes: "【111-1 必考區分】棕櫚油來自「中果皮 (mesocarp)」，棕櫚仁油才來自種子！",
+                notes: "【必考區分】棕櫚油來自「中果皮 (mesocarp)」，棕櫚仁油才來自種子！",
                 structKey: null
             },
             {
@@ -1375,13 +1334,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "可可脂 (Theobroma oil / Cocoa butter)",
-                years: ["113-1", "115-1"],
                 origin: "Theobroma cacao",
                 family: "梧桐科 Sterculiaceae（錦葵科）",
                 part: "烘焙種子壓榨之固體脂肪",
                 constituents: "對稱型三酸甘油酯（如 2-oleopalmitostearin、2-oleodistearin），使熔點範圍極窄",
                 use: "栓劑基質 (Suppository base)、巧克力與軟膏基質",
-                notes: "【113-1 必考陷阱】可可脂在體溫「30–35°C」熔化（國考常故意寫成 20–25°C 為錯誤選項）；過度加熱會轉變成低熔點不穩定 γ 型結晶。",
+                notes: "【必考陷阱】可可脂在體溫「30–35°C」熔化（陷阱常故意寫成 20–25°C）；過度加熱會轉變成低熔點不穩定 γ 型結晶。",
                 structKey: null
             },
             {
@@ -1389,13 +1347,12 @@
                 cat: "lipid_oil",
                 catLabel: "5. 脂質/固定油/蠟",
                 name: "橄欖油酸價分級、蠟類來源 & 皂化價計算",
-                years: ["111-1", "111-2", "112-2", "115-2"],
                 origin: "Olea europaea（橄欖）；Copernicia prunifera（棕櫚蠟）；Apis mellifera（蜂蠟）",
                 family: "木犀科 / 棕櫚科 / 蜜蜂科",
                 part: "果實 / 葉片滲出蠟 / 蜂巢蠟",
                 constituents: "棕櫚蠟 (Carnauba wax) 為植物來源；蟲膠蠟 (Lac wax)、白蠟/黃蠟（黃蠟經陽光曝曬漂白成白蠟）為昆蟲來源",
                 use: "軟膏基質、錠劑包衣拋光劑",
-                notes: "【111-2 酸價排序】Sulfur olive oil（CS2 萃取，最高）>> Tournant oil >> Technical oil >> Virgin olive oil。【115-2 皂化價】SV = 完全皂化 1 g 油脂所需 KOH 毫克數（例：SV 200，5 g 需 1000 mg = 1 g KOH）。",
+                notes: "【酸價排序】Sulfur olive oil（CS2 萃取，最高）>> Tournant oil >> Technical oil >> Virgin olive oil。【皂化價】SV = 完全皂化 1 g 油脂所需 KOH 毫克數（例：SV 200，5 g 需 1000 mg = 1 g KOH）。",
                 structKey: null
             },
 
@@ -1405,13 +1362,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "生物鹼通用沉澱試劑與液態揮發性生物鹼",
-                years: ["110-2", "112-1", "114-1"],
                 origin: "通用理化性質與檢驗法",
                 family: "生物鹼通論",
                 part: "理化特性",
                 constituents: "Dragendorff's（碘化鉍鉀，橘紅色沉澱，非深藍色）、Mayer's（白/淡黃色）、Wagner's（紅棕色）、Reinecke's salt",
                 use: "生物鹼定性鑒別",
-                notes: "【112-1、114-1】Fehling's 試劑檢驗還原糖（非生物鹼）。常溫呈液態具揮發性（無氧或低氧）：Nicotine、Coniine、Sparteine。四級銨鹽（Tubocurarine、Berberine）水溶性極佳。",
+                notes: "【重點】Fehling's 試劑檢驗還原糖（非生物鹼）。常溫呈液態具揮發性（無氧或低氧）：Nicotine、Coniine、Sparteine。四級銨鹽（Tubocurarine、Berberine）水溶性極佳。",
                 structKey: null
             },
             {
@@ -1419,13 +1375,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "菸草 (Tobacco / Nicotine) [Pyridine-Pyrrolidine]",
-                years: ["110-2", "111-1", "111-2", "112-2", "113-1", "114-1", "114-2"],
                 origin: "Nicotiana tabacum",
                 family: "茄科 Solanaceae",
                 part: "乾燥葉",
                 constituents: "(-)-Nicotine（常溫無色液態具揮發性生物鹼，暴露空氣氧化變棕色）",
                 use: "戒菸輔助劑（貼片、咀嚼錠）、殺蟲劑",
-                notes: "【111-1~114-2 必考生合成】Pyrrolidine 環來自 Ornithine（經 putrescine → N-methylpyrrolinium ion）；Pyridine 環來自 Aspartic acid + G3P（經 quinolinic acid → nicotinic acid；與 Quinic acid、Phenylalanine 無關）。",
+                notes: "【必考生合成】Pyrrolidine 環來自 Ornithine（經 putrescine → N-methylpyrrolinium ion）；Pyridine 環來自 Aspartic acid + G3P（經 quinolinic acid → nicotinic acid；與 Quinic acid、Phenylalanine 無關）。",
                 structKey: "nicotine"
             },
             {
@@ -1433,13 +1388,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "檳榔子 (Areca nut / Betel nut) [Pyridine 類]",
-                years: ["111-2", "113-1"],
                 origin: "Areca catechu",
                 family: "棕櫚科 Arecaceae",
                 part: "乾燥成熟種子",
                 constituents: "Arecoline（四氫菸鹼酸甲酯，液態揮發性）、Arecaidine、Guvacine、鞣質",
                 use: "擬副交感神經興奮劑（縮瞳、增加腸蠕動）、獸醫用驅條蟲劑（中藥消積殺蟲）",
-                notes: "【111-2、113-1 考點】Arecoline 為 nicotinic acid 還原甲基化衍生物，具中樞與周邊 M/N 膽鹼促效活性。",
+                notes: "【重點】Arecoline 為 nicotinic acid 還原甲基化衍生物，具中樞與周邊 M/N 膽鹼促效活性。",
                 structKey: "arecoline"
             },
             {
@@ -1447,13 +1401,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "山梗菜 (Lobelia / Indian tobacco) [Piperidine 類]",
-                years: ["111-2", "114-2"],
                 origin: "Lobelia inflata",
                 family: "桔梗科 Campanulaceae（半邊蓮亞科）",
                 part: "乾燥葉及頂端",
                 constituents: "(-)-Lobeline（Piperidine 骨架，生合成前驅物為 Lysine）",
                 use: "呼吸興奮劑、祛痰、催吐、戒菸輔助劑（與 nicotine 受體有交叉作用）",
-                notes: "【114-2 考點】屬於 Piperidine 類生物鹼（前驅物 Lysine），作用與尼古丁相似但效價較弱。",
+                notes: "【重點】屬於 Piperidine 類生物鹼（前驅物 Lysine），作用與尼古丁相似但效價較弱。",
                 structKey: "lobeline"
             },
             {
@@ -1461,13 +1414,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "顛茄 (Belladonna)、曼陀羅 (Stramonium) & 莨菪 [Tropane]",
-                years: ["110-1", "110-2", "111-2", "112-1", "112-2", "113-1", "114-1", "115-2"],
                 origin: "Atropa belladonna（顛茄）、Datura stramonium（曼陀羅）、Hyoscyamus niger（莨菪）",
                 family: "茄科 Solanaceae",
                 part: "葉、根、成熟種子（曼陀羅成熟種子主含 hyoscyamine）",
                 constituents: "(-)-Hyoscyamine（抽提時易外消旋化成 (±)-Atropine）、(-)-Scopolamine（比 hyoscyamine 在 C-6,7 多一個環氧基 epoxide）",
                 use: "抗膽鹼、散瞳、解痙、抑制分泌；Atropine 作有機磷中毒解毒劑；Scopolamine 貼片防暈動病",
-                notes: "【前驅物 Ornithine + Phenylalanine】陷阱：Hygroline 屬 pyrrolidine 類、Tropic acid 為有機酸，非 tropane 生物鹼【115-2】。",
+                notes: "【前驅物 Ornithine + Phenylalanine】陷阱：Hygroline 屬 pyrrolidine 類、Tropic acid 為有機酸，非 tropane 生物鹼。",
                 structKey: "atropine"
             },
             {
@@ -1475,13 +1427,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "古柯葉 (Coca) [Tropane 雙酯生物鹼]",
-                years: ["112-2", "115-1"],
                 origin: "Erythroxylum coca、E. truxillense",
                 family: "古柯科 Erythroxylaceae",
                 part: "乾燥葉",
                 constituents: "(-)-Cocaine（為 Ecgonine 之苯甲酸酯與甲酯雙酯結構）、Cinnamoylcocaine",
                 use: "局部麻醉劑（阻斷鈉離子通道並抑制 NE 再回收具血管收縮作用）、中樞興奮濫用藥物",
-                notes: "【115-1 必考水解】Cocaine 完全水解產物為 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。",
+                notes: "【必考水解】Cocaine 完全水解產物為 Ecgonine + Benzoic acid + Methanol（不含 benzaldehyde）。",
                 structKey: "cocaine"
             },
             {
@@ -1489,7 +1440,6 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "金雞納樹皮 (Cinchona) [Quinoline 類]",
-                years: ["110-1", "111-2", "112-2", "113-1", "114-2"],
                 origin: "Cinchona succirubra / C. ledgeriana",
                 family: "茜草科 Rubiaceae",
                 part: "乾燥樹皮",
@@ -1503,13 +1453,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "鴉片 (Opium) [Isoquinoline 類]",
-                years: ["113-1", "113-2", "114-2", "115-1"],
                 origin: "Papaver somniferum",
                 family: "罌粟科 Papaveraceae",
                 part: "未成熟果實割傷滲出之乳汁",
                 constituents: "Morphine（具 C-3 酚基與 C-6 醇基）、Codeine（C-3 甲氧基，止咳）、Heroin（雙乙醯嗎啡）、Papaverine（平滑肌鬆弛）、Hydromorphone（強效鎮痛，非中樞興奮劑）",
                 use: "強效中樞鎮痛、止咳、止瀉",
-                notes: "【113-1、114-2 SAR】Morphine 具 C-13 四級碳接苯環、與三級氮相隔 2 個碳（並非所有合成鎮痛藥皆須有羥基，如 meperidine/fentanyl 無羥基）。",
+                notes: "【SAR】Morphine 具 C-13 四級碳接苯環、與三級氮相隔 2 個碳（並非所有合成鎮痛藥皆須有羥基，如 meperidine/fentanyl 無羥基）。",
                 structKey: "morphine"
             },
             {
@@ -1517,13 +1466,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "吐根 (Ipecac) [Isoquinoline 類]",
-                years: ["110-1", "112-1", "114-1"],
                 origin: "Cephaelis ipecacuanha、C. acuminata",
                 family: "茜草科 Rubiaceae",
                 part: "乾燥根莖與根",
                 constituents: "Emetine（具兩個四氫異喹啉環）、Cephaeline（酚性生物鹼，催吐力比 emetine 強，甲基化即為 emetine）",
                 use: "催吐劑（吐根糖漿用於誤食毒物催吐）、小劑量作祛痰劑、治療阿米巴痢疾",
-                notes: "【114-1 考點】吐根生物鹼具有催吐與祛痰作用，「不具有鎮痛作用」；生合成前驅物為 Tyrosine + Secologanin。",
+                notes: "【重點】吐根生物鹼具有催吐與祛痰作用，「不具有鎮痛作用」；生合成前驅物為 Tyrosine + Secologanin。",
                 structKey: "emetine"
             },
             {
@@ -1531,13 +1479,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "北美黃連 (Hydrastis / Goldenseal) [Isoquinoline 類]",
-                years: ["110-2", "111-1", "113-2"],
                 origin: "Hydrastis canadensis",
                 family: "毛茛科 Ranunculaceae",
                 part: "乾燥根莖與根",
                 constituents: "Hydrastine（具 γ-lactone 內酯環）、Berberine（四級銨鹽，黃色）、Canadine（不含 cephaeline）",
                 use: "黏膜收斂劑、止血、抗菌",
-                notes: "【111-1、113-2 考點】Hydrastine 結構含有五員 γ-lactone 環；北美黃連與中藥黃連皆含小檗鹼 Berberine。",
+                notes: "【重點】Hydrastine 結構含有五員 γ-lactone 環；北美黃連與中藥黃連皆含小檗鹼 Berberine。",
                 structKey: "hydrastine"
             },
             {
@@ -1545,13 +1492,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "血根 (Sanguinaria / Bloodroot) [Benzophenanthridine 類]",
-                years: ["112-2"],
                 origin: "Sanguinaria canadensis",
                 family: "罌粟科 Papaveraceae",
                 part: "乾燥根莖（折斷時流出橘紅色乳汁）",
                 constituents: "Sanguinarine（苯並菲啶類異喹啉，在稀酸中形成淡紅色鹽類）、Chelerythrine",
                 use: "抗牙菌斑、抗牙齦炎（添加於牙膏與漱口水）、祛痰劑",
-                notes: "【112-2 考點】Sanguinarine 游離鹼為無色結晶，但與酸結合形成鮮明的淡紅色鹽類。",
+                notes: "【重點】Sanguinarine 游離鹼為無色結晶，但與酸結合形成鮮明的淡紅色鹽類。",
                 structKey: "berberine"
             },
             {
@@ -1559,13 +1505,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "箭毒 (Curare) [雙苄基異喹啉四級銨]",
-                years: ["111-1", "114-2", "115-1"],
                 origin: "Chondrodendron tomentosum（防己科）、Strychnos toxifera（馬錢科）",
                 family: "防己科 Menispermaceae / 馬錢科 Loganiaceae",
                 part: "樹皮與莖部粗萃取物（依容器分為管箭毒、葫蘆箭毒、壺箭毒）",
                 constituents: "(+)-Tubocurarine（d-Tubocurarine，雙苄基異喹啉，同時含四級銨與三級胺結構）",
                 use: "競爭性阻斷骨骼肌神經肌肉接合處 N_M 受體（手術肌肉鬆弛劑，口服無效須靜脈注射）",
-                notes: "【114-2 考點】影響神經肌肉接合處鈣離子分布並阻斷 ACh 結合；以兔子垂頭試驗 (Head-drop test) 測定生物效價。",
+                notes: "【重點】影響神經肌肉接合處鈣離子分布並阻斷 ACh 結合；以兔子垂頭試驗 (Head-drop test) 測定生物效價。",
                 structKey: "tubocurarine"
             },
             {
@@ -1573,13 +1518,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "蘿芙木 (Rauvolfia serpentina) [Indole 類]",
-                years: ["110-1", "112-2", "114-1"],
                 origin: "Rauvolfia serpentina（印度蛇木）",
                 family: "夾竹桃科 Apocynaceae",
                 part: "乾燥根",
                 constituents: "Reserpine（具 corynane 吲哚骨架與 3,4,5-trimethoxybenzoate 酯側鏈）、Rescinnamine、Ajmaline（抗心律不整）",
                 use: "降血壓劑、鎮靜劑（抑制 VMAT 耗竭交感神經末梢正腎上腺素 NE 儲存）",
-                notes: "【114-1 考點】Reserpine 具三甲氧基苯甲酸酯側鏈，過量易引起嚴重抑鬱與胃酸分泌增加。",
+                notes: "【重點】Reserpine 具三甲氧基苯甲酸酯側鏈，過量易引起嚴重抑鬱與胃酸分泌增加。",
                 structKey: "reserpine"
             },
             {
@@ -1587,13 +1531,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "長春花 (Catharanthus / Vinca) [雙聚 Indole 類]",
-                years: ["111-1", "113-1", "114-2", "115-1"],
                 origin: "Catharanthus roseus (Vinca rosea)",
                 family: "夾竹桃科 Apocynaceae",
                 part: "乾燥全草",
                 constituents: "Vinblastine（VLB）、Vincristine（VCR，兩者皆由 Catharanthine [ibogane 骨架] 與 Vindoline [aspidospermane 骨架] 組成）",
                 use: "抗癌藥物（結合 β-tubulin 抑制微管聚合，使細胞分裂停滯於有絲分裂中期 M phase）",
-                notes: "【113-1、115-1 考點】Vinblastine 含 N-甲基（治何杰金氏淋巴瘤，骨髓抑制較強）；Vincristine 含 N-甲醯基（治急性白血病，周邊神經毒性較強）。",
+                notes: "【重點】Vinblastine 含 N-甲基（治何杰金氏淋巴瘤，骨髓抑制較強）；Vincristine 含 N-甲醯基（治急性白血病，周邊神經毒性較強）。",
                 structKey: "vinblastine"
             },
             {
@@ -1601,13 +1544,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "馬錢子 / 番木鱉 (Nux vomica) [Indole 類]",
-                years: ["112-1", "113-2"],
                 origin: "Strychnos nux-vomica",
                 family: "馬錢科 Loganiaceae",
                 part: "乾燥成熟種子（中藥須砂燙炮製減毒）",
                 constituents: "Strychnine（番木鱉鹼，約 1.2%）、Brucine（馬錢子鹼，二甲氧基衍生物，苦味極強）",
                 use: "中樞興奮毒（選擇性阻斷脊髓抑制性甘胺酸 Glycine 受體引起強直性痙攣）、苦味健胃劑",
-                notes: "【113-2 陷阱】Strychnos nux-vomica 是中樞痙攣毒，並「不是」箭毒 (Curare) 的來源植物（箭毒來自 S. toxifera 或防己科）。",
+                notes: "【陷阱】Strychnos nux-vomica 是中樞痙攣毒，並「不是」箭毒 (Curare) 的來源植物（箭毒來自 S. toxifera 或防己科）。",
                 structKey: "strychnine"
             },
             {
@@ -1615,13 +1557,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "毒扁豆 (Physostigma / Calabar bean) [Indole 類]",
-                years: ["112-2", "114-2"],
                 origin: "Physostigma venenosum",
                 family: "豆科 Fabaceae",
                 part: "乾燥成熟種子",
                 constituents: "Physostigmine (Eserine，具氨基甲酸酯 carbamate 結構)",
                 use: "可逆性乙醯膽鹼酯酶抑制劑 (AChEI)，用於縮瞳、治療青光眼與抗膽鹼藥物中毒解毒劑",
-                notes: "【112-2 考點】Physostigmine 水溶液暴露空氣與光線易水解並氧化生成紅色的 Rubreserine 而失效。",
+                notes: "【重點】Physostigmine 水溶液暴露空氣與光線易水解並氧化生成紅色的 Rubreserine 而失效。",
                 structKey: "physostigmine"
             },
             {
@@ -1629,13 +1570,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "麥角 (Ergot) [Ergoline / Indole 類]",
-                years: ["111-1", "113-2", "115-2"],
                 origin: "麥角菌 Claviceps purpurea 寄生於黑麥 Secale cereale 穗上形成之乾燥菌核 (Sclerotium)",
                 family: "麥角菌科 Clavicipitaceae",
                 part: "乾燥菌核 (Sclerotium)",
                 constituents: "水溶性胺類：Ergonovine（子宮收縮治產後出血）；水不溶性胜肽類：Ergotamine（含 5 個 N，血管收縮治偏頭痛）、Ergotoxine；半合成 Bromocriptine（D2 促效劑抑泌乳素）",
                 use: "產後子宮收縮止血、急性偏頭痛、帕金森氏症與高泌乳素血症",
-                notes: "【115-2 考點】生物鹼命名法字尾 -ine 為左旋具藥理活性（如 Ergotamine）；字尾 -inine 為右旋異構物無活性（如 Ergotaminine）。",
+                notes: "【重點】生物鹼命名法字尾 -ine 為左旋具藥理活性（如 Ergotamine）；字尾 -inine 為右旋異構物無活性（如 Ergotaminine）。",
                 structKey: "ergotamine"
             },
             {
@@ -1643,13 +1583,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "毛果芸香 (Pilocarpus / Jaborandi) [Imidazole 類]",
-                years: ["111-2", "114-1", "115-1"],
                 origin: "Pilocarpus jaborandi、P. microphyllus",
                 family: "芸香科 Rutaceae",
                 part: "乾燥小葉",
                 constituents: "(+)-Pilocarpine（含 Imidazole 環與 γ-lactone 內酯環，前驅物為 Histidine）",
                 use: "直接作用擬副交感神經 M 受體促效劑：縮瞳治療窄角型青光眼、治療放射線治療後口乾症",
-                notes: "【114-1 考點】在鹼性環境下 γ-lactone 內酯環易水解開環成無活性的 Pilocarpic acid，或差向異構化為無活性的 Isopilocarpine。",
+                notes: "【重點】在鹼性環境下 γ-lactone 內酯環易水解開環成無活性的 Pilocarpic acid，或差向異構化為無活性的 Isopilocarpine。",
                 structKey: "pilocarpine"
             },
             {
@@ -1657,13 +1596,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "綠藜蘆 (Veratrum viride) & 白藜蘆 [固醇類生物鹼]",
-                years: ["113-1", "115-1"],
                 origin: "Veratrum viride（綠藜蘆）、V. album（白藜蘆）",
                 family: "百合科 Liliaceae",
                 part: "乾燥根莖與根",
                 constituents: "Protoveratrine A & B（C-nor-D-homosteroid 固醇類生物鹼酯類，水解得 protoverine + acetic acid + methylbutyric acid，不含 butyric acid）",
                 use: "反射性抑制血管運動中樞，用於降血壓與子癇前症",
-                notes: "【115-1 必考區分】綠藜蘆與白藜蘆含「固醇類生物鹼」具降血壓作用（無強心作用）；黑藜蘆 (Helleborus niger) 才含強心苷 bufadienolide！",
+                notes: "【必考區分】綠藜蘆與白藜蘆含「固醇類生物鹼」具降血壓作用（無強心作用）；黑藜蘆 (Helleborus niger) 才含強心苷 bufadienolide！",
                 structKey: null
             },
             {
@@ -1671,13 +1609,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "麻黃、秋水仙、巧茶、烏羽玉 [生物鹼胺類 Protoalkaloids]",
-                years: ["110-1", "111-1", "112-1", "113-2", "114-2", "115-1"],
                 origin: "麻黃 Ephedra sinica（麻黃科）；秋水仙 Colchicum autumnale（百合科）；巧茶 Catha edulis；烏羽玉 Lophophora williamsii（仙人掌科）",
                 family: "麻黃科 / 百合科 / 衛矛科 / 仙人掌科",
                 part: "草質莖 / 球莖與種子 / 葉 / 地上部",
                 constituents: "Ephedrine（氮在側鏈，擬交感支氣管擴張）；Colchicine（Tropolone 環 + 乙醯胺基，無鹼性，抑微管聚合治痛風）；Cathinone（中樞興奮）；Mescaline（致幻劑）",
                 use: "支氣管氣喘、鼻塞、急性痛風發作",
-                notes: "【111-1、114-2 考點】生物鹼胺類 (Alkaloidal amines) 氮原子不在雜環內；秋水仙素因氮為醯胺鍵而不具鹼性，無法與酸成鹽。",
+                notes: "【重點】生物鹼胺類 (Alkaloidal amines) 氮原子不在雜環內；秋水仙素因氮為醯胺鍵而不具鹼性，無法與酸成鹽。",
                 structKey: "colchicine"
             },
             {
@@ -1685,13 +1622,12 @@
                 cat: "alkaloid",
                 catLabel: "6. 生藥生物鹼",
                 name: "黃嘌呤類 (Purine)：咖啡因、茶鹼、可可鹼",
-                years: ["110-2", "111-2", "113-1", "114-2", "115-2"],
                 origin: "咖啡 Coffea arabica（茜草科）、茶 Camellia sinensis（山茶科）、可樂果 Cola nitida（梧桐科）、瑪黛茶、瓜拿納",
                 family: "茜草科 / 山茶科 / 梧桐科 / 冬青科 / 無患子科",
                 part: "種子 / 葉",
                 constituents: "Caffeine（1,3,7-三甲基黃嘌呤，脂溶性最高、穿透 BBB 能力最強）；Theophylline（1,3-二甲基，支氣管擴張最強）；Theobromine（3,7-二甲基，可可主成分，利尿）",
                 use: "中樞興奮、支氣管氣喘、利尿、早產兒呼吸暫停",
-                notes: "【111-2、115-2 考點】Purine 環四個氮原子來源：Aspartic acid、Glutamine、Glycine（非 Serine）。零陵香豆 (Tonka bean) 含 coumarin，不含咖啡因。",
+                notes: "【重點】Purine 環四個氮原子來源：Aspartic acid、Glutamine、Glycine（非 Serine）。零陵香豆 (Tonka bean) 含 coumarin，不含咖啡因。",
                 structKey: "caffeine"
             },
 
@@ -1701,13 +1637,12 @@
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
                 name: "中藥經典、七情配伍、炮製法與道地藥材",
-                years: ["110-1", "110-2", "112-1", "112-2", "113-1", "113-2", "114-1", "114-2", "115-1", "115-2"],
                 origin: "《本草拾遺》（唐·陳藏器，首創十劑）、《炮炙論》（南北朝·雷斆）、《太平惠民和劑局方》（宋）、《飲膳正要》（元·忽思慧）",
                 family: "中藥總論與炮製學",
                 part: "炮製輔料與產地",
                 constituents: "半夏（天南星科，生用含尿黑酸 homogentisic acid 與草酸鈣針晶致麻舌，須水漂、生薑、明礬炮製）；葛根主含異黃酮 puerarin、daidzein（非 lignans）",
                 use: "減毒增效、改變藥性",
-                notes: "【113-2~115-2】相須：黃柏配知母；相惡：萊菔子惡人參。炒炭止血：荊芥炭、梔子（生用走氣分瀉火，炒黑入血分止血）。炙甘草用蜂蜜（非生薑）。四大懷藥（河南）：地黃、牛膝、山藥、菊花；山東東阿：阿膠；廣東新會：廣陳皮。",
+                notes: "【重點】相須：黃柏配知母；相惡：萊菔子惡人參。炒炭止血：荊芥炭、梔子（生用走氣分瀉火，炒黑入血分止血）。炙甘草用蜂蜜（非生薑）。四大懷藥（河南）：地黃、牛膝、山藥、菊花；山東東阿：阿膠；廣東新會：廣陳皮。",
                 structKey: null
             },
             {
@@ -1715,7 +1650,6 @@
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
                 name: "中藥易混淆科別、特殊藥用部位與關木通禁用",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "112-2", "113-1", "113-2", "114-1", "114-2", "115-1", "115-2"],
                 origin: "百合科（知母、麥門冬、天門冬、黃精、川貝母 F. cirrhosa / 浙貝母 F. thunbergii）；唇形科（黃芩、丹參、益母草，非芸香科）",
                 family: "多科別易混淆整理",
                 part: "特殊藥用部位",
@@ -1729,13 +1663,12 @@
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
                 name: "解表藥與清熱藥指標成分 (黃芩、黃連、龍膽、牡丹皮、知母等)",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "112-2", "113-1", "113-2", "114-1", "114-2", "115-1", "115-2"],
                 origin: "柴胡（繖形科）；黃芩；黃連 & 黃柏；龍膽；苦參；紫草；射干；金銀花；連翹；牡丹皮；知母",
                 family: "繖形科 / 唇形科 / 毛茛科 / 龍膽科",
                 part: "根、根莖、花蕾、果實、根皮",
                 constituents: "柴胡：saikosaponins A/D；黃芩：baicalein/baicalin；黃連/黃柏：berberine；龍膽：gentiopicroside（苦參才含 matrine）；紫草：shikonin（萘醌）；射干：tectoridin；金銀花：chlorogenic acid；牡丹皮：paeonol、paeoniflorin（單萜苷）；知母：mangiferin（C-苷）、timosaponin A-III",
                 use: "和解少陽、清熱燥濕、清熱瀉火解毒",
-                notes: "【113-1~115-2】升麻含 ferulic acid；荊芥含 d-menthone；紫蘇含 perillaldehyde；連翹含木脂素苷 forsythin 與 arctiin；蒲公英無止嘔作用。",
+                notes: "【重點】升麻含 ferulic acid；荊芥含 d-menthone；紫蘇含 perillaldehyde；連翹含木脂素苷 forsythin 與 arctiin；蒲公英無止嘔作用。",
                 structKey: "baicalin"
             },
             {
@@ -1743,13 +1676,12 @@
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
                 name: "化濕、溫裏、理氣、消食與止咳化痰藥",
-                years: ["110-1", "110-2", "112-1", "112-2", "113-1", "114-1", "114-2", "115-1", "115-2"],
                 origin: "蒼朮、厚朴（木蘭科）、陳皮（Citrus reticulata）、附子、麥芽、桔梗、胖大海、旋覆花、枇杷葉、桑白皮",
                 family: "菊科 / 木蘭科 / 芸香科 / 毛茛科 / 桑科",
                 part: "根莖、樹皮、果皮、子根、發芽果實、葉",
                 constituents: "蒼朮：β-eudesmol、atractylodin；厚朴：新木脂素 magnolol、honokiol；陳皮：hesperidin、d-limonene；附子：雙萜生物鹼 aconitine；桔梗：platycodin D、inulin；旋覆花：inulicin；枇杷葉：eriojaposide A；桑白皮：morusin",
                 use: "芳香化濕、行氣燥濕、回陽救逆、雙向調節乳汁、化痰止咳",
-                notes: "【114-2、115-2】蒼朮屬化濕藥，白朮屬補氣藥；香附屬理氣藥（非溫裏藥）；麥芽小劑量催乳、大劑量回乳；胖大海含 bassorin。",
+                notes: "【陷阱】蒼朮屬化濕藥，白朮屬補氣藥；香附屬理氣藥（非溫裏藥）；麥芽小劑量催乳、大劑量回乳；胖大海含 bassorin。",
                 structKey: null
             },
             {
@@ -1757,13 +1689,12 @@
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
                 name: "活血祛瘀與止血藥 (丹參、川芎、當歸、延胡索、益母草、牛膝等)",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "112-2", "113-1", "113-2", "114-1", "114-2", "115-1", "115-2"],
                 origin: "丹參（唇形科）、川芎、當歸、延胡索（罌粟科）、益母草（唇形科）、牛膝、紅花、血竭、水蛭、三七、艾葉",
                 family: "唇形科 / 繖形科 / 罌粟科 / 五加科",
                 part: "根、根莖、全草、花、樹脂、動物體",
                 constituents: "丹參：水溶性 magnesium lithospermate B、脂溶性 tanshinone IIA；川芎：ligustrazine、ligustilide；延胡索：l-tetrahydropalmatine；益母草：stachydrine、leonurine；牛膝：oleanolic acid、ecdysterone；紅花：carthamin（C-苷）；血竭：dracorubin；水蛭：hirudin（多肽占 49% 以上）；三七：dencichine",
                 use: "活血化瘀、擴張血管降壓、鎮痛、化瘀止血",
-                notes: "【114-2、115-2】牛膝具血管擴張降血壓作用（非血管收縮）；當歸補血湯由黃耆：當歸 = 5:1 組成；延胡索屬罌粟科（非百合科）。",
+                notes: "【陷阱】牛膝具血管擴張降血壓作用（非血管收縮）；當歸補血湯由黃耆：當歸 = 5:1 組成；延胡索屬罌粟科（非百合科）。",
                 structKey: "tanshinone"
             },
             {
@@ -1771,13 +1702,12 @@
                 cat: "tcm_herbs",
                 catLabel: "7. 中藥各論/炮製/藥典",
                 name: "補虛、安神、平肝藥 & 《臺灣中藥典》第四版指標成分規範",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "112-2", "113-1", "113-2", "114-1", "114-2", "115-1", "115-2"],
                 origin: "人參、黃耆、黃精、地黃、杜仲、淫羊藿、補骨脂、續斷、枸杞子、石斛、龜板、酸棗仁、遠志、鉤藤",
                 family: "五加科 / 豆科 / 百合科 / 玄參科 / 茜草科",
                 part: "根、塊根、樹皮、葉、果實、帶鉤莖枝",
                 constituents: "人參：dammarane 型 ginsenoside Rg1/Re/Rb1；黃耆：cycloartane 型 astragaloside IV；地黃：catalpol、水蘇糖 stachyose；杜仲：pinoresinol diglucoside；淫羊藿：icariin；續斷：cantleyine；枸杞：zeaxanthin、kukoamine A；石斛：dendrobine；酸棗仁：spinosin（C-苷）；遠志：onjisaponin E；鉤藤：rhynchophylline（無抗發炎作用）",
                 use: "補氣滋陰、補腎壯陽、安神益智、平肝息風",
-                notes: "【中藥典第四版必背】麻黃：ephedrine+pseudoephedrine ≥ 0.8%；甘草：glycyrrhizic acid ≥ 2.0%、liquiritin ≥ 0.5%；人參：Rg1+Re ≥ 0.30%、Rb1 ≥ 0.20%；丹參：tanshinone IIA ≥ 0.20%、salvianolic acid B ≥ 3.0%；銀杏葉：黃酮苷 ≥ 24%、內酯 ≥ 6%、銀杏酸 ginkgolic acid < 5 ppm【115-1】。龜板微量元素鋅 (Zn) 最豐富。",
+                notes: "【中藥典第四版必背】麻黃：ephedrine+pseudoephedrine ≥ 0.8%；甘草：glycyrrhizic acid ≥ 2.0%、liquiritin ≥ 0.5%；人參：Rg1+Re ≥ 0.30%、Rb1 ≥ 0.20%；丹參：tanshinone IIA ≥ 0.20%、salvianolic acid B ≥ 3.0%；銀杏葉：黃酮苷 ≥ 24%、內酯 ≥ 6%、銀杏酸 ginkgolic acid < 5 ppm。龜板微量元素鋅 (Zn) 最豐富。",
                 structKey: null
             },
 
@@ -1787,7 +1717,6 @@
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
                 name: "薄荷、麝香酚、樟腦、桉葉油、環烯醚萜 [單萜與揮發油製備]",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "113-1", "114-1", "114-2", "115-2"],
                 origin: "Peppermint / Spearmint；Thymus vulgaris；Cinnamomum camphora；Eucalyptus；龍膽/梔子/地黃",
                 family: "唇形科 / 樟科 / 桃金孃科",
                 part: "全草、葉、木部蒸餾揮發油",
@@ -1801,13 +1730,12 @@
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
                 name: "青蒿素、洋甘菊、紫杉醇、銀杏內酯、弗司可林、胡蘿蔔素",
-                years: ["110-1", "110-2", "111-2", "112-1", "112-2", "113-2", "114-1", "115-1", "115-2"],
                 origin: "Artemisia annua；Matricaria recutita；Taxus baccata；Ginkgo biloba；Coleus forskohlii",
                 family: "菊科 / 紅豆杉科 / 銀杏科 / 唇形科",
                 part: "全草 / 頭狀花序 / 針葉 / 葉 / 根",
                 constituents: "倍半萜：Artemisinin（過氧橋 + 內酯，衍生物 Artemether 脂溶性高）、Matricin → Chamazulene（藍色抗炎）、β-Cadinene（不含內酯）；雙萜：Taxol（6/8/6 三環，由 10-Deacetylbaccatin III 半合成）、Ginkgolides（雙萜內酯，anti-PAF）、Forskolin（雙萜無內酯，活化 adenylate cyclase 升 cAMP）；四萜：β-Carotene（由 Lycopene 兩端環化形成）、Vitamin A（Retinol，一級醇；Isotretinoin 具羧基）",
                 use: "抗瘧、抗發炎、抗癌、改善循環、降眼壓與血壓、治嚴重痤瘡",
-                notes: "【114-1、115-1、115-2】銀杏內酯 (Ginkgolide) 與弗司可林 (Forskolin) 皆屬「雙萜類」（非倍半萜）；10-Deacetylbaccatin III 無抗癌活性。",
+                notes: "【陷阱】銀杏內酯 (Ginkgolide) 與弗司可林 (Forskolin) 皆屬「雙萜類」（非倍半萜）；10-Deacetylbaccatin III 無抗癌活性。",
                 structKey: "artemisinin"
             },
             {
@@ -1815,13 +1743,12 @@
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
                 name: "丁香、桂皮、冬青、辣椒素、卡瓦、香豆素、鬼臼毒素、水飛薊",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "112-2", "113-1", "113-2", "114-1", "114-2", "115-1", "115-2"],
                 origin: "Shikimic acid pathway（PEP + D-erythrose 4-phosphate → shikimic → chorismic → prephenic → Phe/Tyr → cinnamic acid）",
                 family: "桃金孃科 / 樟科 / 茄科 / 繖形科 / 小檗科 / 菊科",
                 part: "花蕾、樹皮、果實、根莖",
                 constituents: "Eugenol（丁香牙科止痛）；Cinnamic aldehyde；Methyl salicylate；Capsaicin（耗竭 Substance P 止神經痛，不治乾癬）；Kavalactones（卡瓦抗焦慮，具肝毒性）；Dicumarol（拮抗 Vit K）；Psoralen / Methoxsalen（PUVA 治白斑與乾癬，不治白內障）；Khellin（Ammi visnaga 果實，Furochromone 擴張冠脈與解腎絞痛）；Podophyllotoxin（trans-lactone，半合成 Etoposide 抑 Topoisomerase II 停滯於 G2 期）；Silybin（flavonolignan 保肝）",
                 use: "局部止痛、抗凝血、光化學療法、抗癌、保肝",
-                notes: "【補強重點】黃酮類 Hesperidin（陳皮苷）與 Rutin（芸香苷，維生素 P）降低微血管通透性；Rutin 水解得 quercetin + glucose + rhamnose（Hyperoside 得 galactose）。",
+                notes: "【重點】黃酮類 Hesperidin（陳皮苷）與 Rutin（芸香苷，維生素 P）降低微血管通透性；Rutin 水解得 quercetin + glucose + rhamnose（Hyperoside 得 galactose）。",
                 structKey: "podophyllotoxin"
             },
             {
@@ -1829,13 +1756,12 @@
                 cat: "terpene_chemo",
                 catLabel: "8. 萜類/苯丙烷/樹脂",
                 name: "鞣質 (Tannins)、松香 (Rosin)、沒藥 (Myrrh) 與香膠 (Balsams)",
-                years: ["110-1", "110-2", "111-1", "111-2", "112-1", "112-2", "113-1", "113-2", "114-1", "115-1", "115-2"],
                 origin: "五倍子/沒食子（殼斗科）；Pinus（松香）；Commiphora molmol（橄欖科沒藥）；Myroxylon pereirae（秘魯香膠）；Storax（金縷梅科）；Mastic（漆樹科乳香）",
                 family: "殼斗科 / 松科 / 橄欖科 / 豆科 / 金縷梅科 / 漆樹科",
                 part: "蟲癭、樹幹分泌物、樹脂",
                 constituents: "鞣質可沉澱明膠、生物鹼、重金屬（不沉澱葡萄糖）；縮合型鞣質單體為 flavan-3-ol（catechin），與酸加熱聚合成不溶性紅色 phlobaphenes。Rosin（含 abietic acid 酸酐，作硬化劑）；Myrrh（oleo-gum-resin，含 commiphoric acids，字源阿拉伯語 bitter）；Sumatra benzoin（含 coniferyl cinnamate）",
                 use: "收斂止瀉、硬化劑、疥瘡與痔瘡外用、牙科塗料 (Mastic)",
-                notes: "【113-1、115-1、115-2】Rosin 屬 resin（非 balsam）；Myrrh 屬 oleo-gum-resin（非純 oleoresin）；Storax 屬 balsam（含肉桂酸/苯甲酸）。",
+                notes: "【陷阱】Rosin 屬 resin（非 balsam）；Myrrh 屬 oleo-gum-resin（非純 oleoresin）；Storax 屬 balsam（含肉桂酸/苯甲酸）。",
                 structKey: "abietic"
             },
 
@@ -1845,27 +1771,97 @@
                 cat: "biotech",
                 catLabel: "9. 生物技術藥物",
                 name: "重組人胰島素、單株抗體命名、限制酶與 PCR 條件",
-                years: ["115-1", "115-2"],
                 origin: "基因重組工程 / 融合瘤技術 (Hybridoma) / 細菌防禦系統",
                 family: "生物技術與生物製劑",
                 part: "重組蛋白質、抗體與核酸酶",
-                constituents: "1. 首個重組蛋白質藥物：Human Insulin (Humulin)【115-1】（首個單株抗體為 Muromonab-CD3）。2. 限制酶 (Restriction enzymes)：細菌產生之核酸內切酶，辨識並切斷雙股 DNA 4–8 個迴文序列（非 3 個），防禦噬菌體【115-2】。",
+                constituents: "1. 首個重組蛋白質藥物：Human Insulin (Humulin)（首個單株抗體為 Muromonab-CD3）。\n2. 限制酶 (Restriction enzymes)：細菌產生之核酸內切酶，辨識並切斷雙股 DNA 4–8 個迴文序列（非 3 個），防禦噬菌體。",
                 use: "糖尿病、自體免疫疾病、癌症標靶治療與分子診斷",
-                notes: "【補強重點】mAb 字尾：-momab（鼠源 100%）、-ximab（嵌合型 ~65% 人源）、-zumab（人源化 ~90-95% 人源）、-mumab/-umab（全人源 100%）。PCR 三步驟：變性 Denaturation (94–96°C) → 黏合 Annealing (50–65°C) → 延伸 Extension (72°C, Taq polymerase)。",
+                notes: "【重點】mAb 字尾：-momab（鼠源 100%）、-ximab（嵌合型 ~65% 人源）、-zumab（人源化 ~90-95% 人源）、-mumab/-umab（全人源 100%）。PCR 三步驟：變性 Denaturation (94–96°C) → 黏合 Annealing (50–65°C) → 延伸 Extension (72°C, Taq polymerase)。",
                 structKey: null
             }
         ];
 
         // ==================== 應用程式狀態管理 ====================
+        const STORAGE_KEY = 'brown_pharm_mastered_v12';
         let currentCategory = 'all';
         let searchQuery = '';
         let onlyStructFilter = false;
         let onlyUnmasteredFilter = false;
         let masteredHerbIds = new Set();
         let currentSmilesString = '';
+        let toastTimer = null;
 
-        // 載入本地儲存的精熟紀錄
-// ... existing code ... -->
+        // ==================== 本地儲存精熟進度 ====================
+        function loadMastery() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('brown_pharm_mastered_v11');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        masteredHerbIds = new Set(parsed);
+                    }
+                }
+            } catch (e) {
+                masteredHerbIds = new Set();
+            }
+            updateMasteryCounter();
+        }
+
+        function saveMastery() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredHerbIds)));
+            } catch (e) {
+                console.warn('無法寫入 localStorage:', e);
+            }
+            updateMasteryCounter();
+        }
+
+        function updateMasteryCounter() {
+            const counter = document.getElementById('mastery-counter');
+            if (!counter) return;
+            const validCount = HERB_DATA.filter(item => masteredHerbIds.has(item.id)).length;
+            counter.textContent = `${validCount} / ${HERB_DATA.length}`;
+        }
+
+        function toggleMastered(id) {
+            if (masteredHerbIds.has(id)) {
+                masteredHerbIds.delete(id);
+                showToast('📝 已取消精熟標記');
+            } else {
+                masteredHerbIds.add(id);
+                showToast('✅ 已標記為精熟！');
+            }
+            saveMastery();
+            renderCards();
+        }
+
+        // ==================== 分頁切換 ====================
+        function switchTab(tab) {
+            const viewCards = document.getElementById('view-cards');
+            const viewCompare = document.getElementById('view-compare');
+            const tabCards = document.getElementById('tab-cards');
+            const tabCompare = document.getElementById('tab-compare');
+
+            if (tab === 'compare') {
+                viewCards.classList.add('hidden');
+                viewCompare.classList.remove('hidden');
+                tabCards.classList.remove('tab-active');
+                tabCompare.classList.add('tab-active');
+            } else {
+                viewCompare.classList.add('hidden');
+                viewCards.classList.remove('hidden');
+                tabCompare.classList.remove('tab-active');
+                tabCards.classList.add('tab-active');
+            }
+        }
+
+        // ==================== 篩選與搜尋邏輯 ====================
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            updateCategoryPills(btn);
+            renderCards();
+        }
+
         function updateCategoryPills(activeBtn) {
             const pills = document.querySelectorAll('.cat-pill');
             pills.forEach((p, idx) => {
@@ -1886,8 +1882,226 @@
             }
         }
 
+        function handleSearch() {
+            const input = document.getElementById('search-input');
+            searchQuery = input ? input.value.trim().toLowerCase() : '';
+            renderCards();
+        }
+
+        function quickSearch(term) {
+            const input = document.getElementById('search-input');
+            if (input) {
+                input.value = term;
+            }
+            searchQuery = term.toLowerCase();
+            currentCategory = 'all';
+            updateCategoryPills(document.querySelectorAll('.cat-pill')[0]);
+            renderCards();
+        }
+
         function toggleStructFilter() {
-// ... existing code ... -->
+            onlyStructFilter = !onlyStructFilter;
+            const btn = document.getElementById('btn-struct-filter');
+            if (btn) {
+                if (onlyStructFilter) {
+                    btn.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                    btn.classList.add('bg-indigo-600', 'border-indigo-700', 'text-white');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'border-indigo-700', 'text-white');
+                    btn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                }
+            }
+            renderCards();
+        }
+
+        function toggleUnmasteredFilter() {
+            onlyUnmasteredFilter = !onlyUnmasteredFilter;
+            const btn = document.getElementById('btn-unmastered-filter');
+            if (btn) {
+                if (onlyUnmasteredFilter) {
+                    btn.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                    btn.classList.add('bg-emerald-600', 'border-emerald-700', 'text-white');
+                } else {
+                    btn.classList.remove('bg-emerald-600', 'border-emerald-700', 'text-white');
+                    btn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                }
+            }
+            renderCards();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            searchQuery = '';
+            onlyStructFilter = false;
+            onlyUnmasteredFilter = false;
+
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+
+            const structBtn = document.getElementById('btn-struct-filter');
+            if (structBtn) {
+                structBtn.classList.remove('bg-indigo-600', 'border-indigo-700', 'text-white');
+                structBtn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+            }
+
+            const unmasteredBtn = document.getElementById('btn-unmastered-filter');
+            if (unmasteredBtn) {
+                unmasteredBtn.classList.remove('bg-emerald-600', 'border-emerald-700', 'text-white');
+                unmasteredBtn.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+            }
+
+            updateCategoryPills(document.querySelectorAll('.cat-pill')[0]);
+            renderCards();
+            showToast('🔄 已重設所有篩選條件');
+        }
+
+        // ==================== 無化學結構卡片之 SVG 視覺圖示 ====================
+        function getCategoryVisualCard(cat) {
+            const presets = {
+                biosynthesis: {
+                    bg: "bg-emerald-50/80 border-emerald-200",
+                    tag: "代謝途徑示意圖",
+                    desc: "Acetyl-CoA / Malonyl-CoA 聚酮縮合與脂肪酸延伸路徑",
+                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="18" width="24" height="28" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+                        <text x="18" y="36" text-anchor="middle" fill="#065F46" font-size="10" font-weight="800">C2</text>
+                        <path d="M32 32H44" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="46" y="18" width="24" height="28" rx="6" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>
+                        <text x="58" y="36" text-anchor="middle" fill="#065F46" font-size="10" font-weight="800">C3</text>
+                        <path d="M72 32H84" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="88" cy="32" r="5" fill="#059669"/>
+                    </svg>`
+                },
+                polysaccharide: {
+                    bg: "bg-amber-50/80 border-amber-200",
+                    tag: "多醣鏈與樹膠膠體",
+                    desc: "糖苷鍵聚合之親水性高分子網狀結構（懸浮 / 增稠 / 膨脹瀉下）",
+                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="20,20 30,26 30,38 20,44 10,38 10,26" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                        <line x1="30" y1="32" x2="38" y2="32" stroke="#D97706" stroke-width="2"/>
+                        <polygon points="48,20 58,26 58,38 48,44 38,38 38,26" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                        <line x1="58" y1="32" x2="66" y2="32" stroke="#D97706" stroke-width="2"/>
+                        <polygon points="76,20 86,26 86,38 76,44 66,38 66,26" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                    </svg>`
+                },
+                lipid_oil: {
+                    bg: "bg-yellow-50/80 border-yellow-200",
+                    tag: "三酸甘油酯與固定油",
+                    desc: "甘油骨架結合長鏈飽和/不飽和脂肪酸（碘價、酸價、皂化價核心）",
+                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="12" width="14" height="40" rx="5" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+                        <path d="M24 20 L38 15 L52 22 L66 15 L84 20" stroke="#A16207" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24 32 L38 27 L52 34 L66 27 L84 32" stroke="#CA8A04" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24 44 L38 39 L52 46 L66 39 L84 44" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`
+                },
+                alkaloid: {
+                    bg: "bg-purple-50/80 border-purple-200",
+                    tag: "含氮生物鹼通論",
+                    desc: "具生理活性之鹼性含氮天然物（沉澱試劑鑑別與固醇生物鹼區分）",
+                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="34,14 50,23 50,41 34,50 18,41 18,23" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+                        <polygon points="62,20 76,28 76,42 62,50 50,41 50,23" fill="#E9D5FF" stroke="#7E22CE" stroke-width="2"/>
+                        <circle cx="50" cy="23" r="6" fill="#7E22CE"/>
+                        <text x="50" y="26.5" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="900">N</text>
+                    </svg>`
+                },
+                tcm_herbs: {
+                    bg: "bg-orange-50/80 border-orange-200",
+                    tag: "中藥炮製與藥典規範",
+                    desc: "基原鑑定、特殊藥用部位、炮製減毒增效與《臺灣中藥典》指標限量",
+                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 36 C24 49 35 54 48 54 C61 54 72 49 72 36 Z" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.2"/>
+                        <line x1="20" y1="36" x2="76" y2="36" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M56 34 L70 14" stroke="#9A3412" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M36 28 C36 20 44 16 48 22 C52 16 60 20 60 28" stroke="#15803D" stroke-width="2" fill="#DCFCE7"/>
+                    </svg>`
+                },
+                biotech: {
+                    bg: "bg-sky-50/80 border-sky-200",
+                    tag: "重組蛋白 · mAb · PCR",
+                    desc: "基因重組工程、單株抗體人源化命名規則與限制酶迴文切位",
+                    svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 20 C28 10, 42 54, 56 44 C68 36, 76 18, 84 22" stroke="#0284C7" stroke-width="2.5" fill="none"/>
+                        <path d="M14 44 C28 54, 42 10, 56 20 C68 28, 76 46, 84 42" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+                        <line x1="26" y1="22" x2="26" y2="42" stroke="#38BDF8" stroke-width="2"/>
+                        <line x1="48" y1="24" x2="48" y2="40" stroke="#38BDF8" stroke-width="2"/>
+                        <line x1="70" y1="22" x2="70" y2="42" stroke="#38BDF8" stroke-width="2"/>
+                    </svg>`
+                }
+            };
+            return presets[cat] || {
+                bg: "bg-amber-50/80 border-amber-200",
+                tag: "生藥核心重點圖卡",
+                desc: "基原、活性成分、藥理用途與易混淆陷阱總整理",
+                svg: `<svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="48" cy="32" r="20" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                    <path d="M48 18 C58 24 58 40 48 46 C38 40 38 24 48 18 Z" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+                </svg>`
+            };
+        }
+
+        // ==================== 渲染卡片列表 ====================
+        function renderCards() {
+            const container = document.getElementById('cards-container');
+            const countEl = document.getElementById('result-count');
+            const diagramBox = document.getElementById('biosynthesis-diagram-box');
+            if (!container) return;
+
+            // 決定是否顯示生合成關聯圖
+            if (diagramBox) {
+                const showDiagram = (currentCategory === 'all' || currentCategory === 'biosynthesis')
+                    && !searchQuery && !onlyStructFilter && !onlyUnmasteredFilter;
+                diagramBox.classList.toggle('hidden', !showDiagram);
+            }
+
+            const filtered = HERB_DATA.filter(item => {
+                if (currentCategory !== 'all' && item.cat !== currentCategory) return false;
+                if (onlyStructFilter && !item.structKey) return false;
+                if (onlyUnmasteredFilter && masteredHerbIds.has(item.id)) return false;
+
+                if (searchQuery) {
+                    const haystack = [
+                        item.name,
+                        item.catLabel,
+                        item.origin,
+                        item.family,
+                        item.part,
+                        item.constituents,
+                        item.use,
+                        item.notes
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            if (countEl) {
+                countEl.textContent = `共顯示 ${filtered.length} 筆重點`;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-amber-200 bear-shadow space-y-2">
+                        <div class="text-4xl">🔍</div>
+                        <p class="text-base font-black text-amber-950">找不到符合條件的生藥重點</p>
+                        <p class="text-sm text-amber-700">試試看更換關鍵字，或點擊「重設」回到全部章節。</p>
+                    </div>`;
+                return;
+            }
+
+            const inlineCanvases = [];
+
+            container.innerHTML = filtered.map(item => {
+                const isMastered = masteredHerbIds.has(item.id);
+                const structData = item.structKey ? STRUCTURE_DB[item.structKey] : null;
+                const formattedConstituents = item.constituents.replace(/\n/g, '<br>');
+
+                const structBtn = structData
+                    ? `<button onclick="openStructModal('${item.structKey}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold transition" title="放大檢視 2D 化學結構">🧪 結構</button>`
+                    : '';
+
+                let visualBlock = '';
                 if (structData) {
                     const canvasId = `card-canvas-${item.id}`;
                     inlineCanvases.push({ canvasId, smiles: structData.smiles });
@@ -2022,7 +2236,8 @@
         }
 
         function closeStructModal() {
-            document.getElementById('struct-modal').classList.add('hidden');
+            const modal = document.getElementById('struct-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function copySmiles() {
@@ -2044,7 +2259,17 @@
         }
 
         // ==================== Toast 提示工具 ====================
-// ... existing code ... -->
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
         // ==================== 初始化 ====================
         window.onload = function() {
             loadMastery();
