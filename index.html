@@ -534,7 +534,7 @@
     </main>
 
     <!-- 化學結構檢視視窗 (Modal) -->
-    <div id="struct-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeStructModal(event)">
+    <div id="struct-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeStructModal(event)">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 bear-shadow border-2 border-amber-300 space-y-3" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-2 border-b border-amber-100 pb-2.5">
                 <div>
@@ -1862,278 +1862,38 @@
         let onlyStructFilter = false;
         let onlyUnmasteredFilter = false;
         let masteredHerbIds = new Set();
+        let currentSmilesString = '';
 
         // 載入本地儲存的精熟紀錄
-        function loadMastery() {
-            try {
-                const saved = localStorage.getItem('brown_pharm_mastered_v12');
-                if (saved) {
-                    masteredHerbIds = new Set(JSON.parse(saved));
-                }
-            } catch (e) {
-                console.warn('無法讀取 localStorage', e);
-            }
-            updateMasteryCounter();
-        }
-
-        function saveMastery() {
-            try {
-                localStorage.setItem('brown_pharm_mastered_v12', JSON.stringify([...masteredHerbIds]));
-            } catch (e) {
-                console.warn('無法寫入 localStorage', e);
-            }
-            updateMasteryCounter();
-        }
-
-        function updateMasteryCounter() {
-            const el = document.getElementById('mastery-counter');
-            if (el) el.textContent = `${masteredHerbIds.size} / ${HERB_DATA.length}`;
-        }
-
-        // ==================== 分頁切換 ====================
-        function switchTab(tabName) {
-            ['cards', 'compare'].forEach(t => {
-                const view = document.getElementById(`view-${t}`);
-                const btn = document.getElementById(`tab-${t}`);
-                if (t === tabName) {
-                    view.classList.remove('hidden');
-                    btn.classList.add('tab-active');
-                } else {
-                    view.classList.add('hidden');
-                    btn.classList.remove('tab-active');
-                }
-            });
-        }
-
-        // ==================== 篩選與搜尋邏輯 ====================
-        function handleSearch() {
-            searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-            renderCards();
-        }
-
-        function quickSearch(term) {
-            const input = document.getElementById('search-input');
-            input.value = term;
-            searchQuery = term.toLowerCase();
-            currentCategory = 'all';
-            updateCategoryPills();
-            renderCards();
-            showToast(`🔍 已篩選「${term}」相關重點`);
-        }
-
-        function filterCategory(cat, btnEl) {
-            currentCategory = cat;
-            updateCategoryPills(btnEl);
-            renderCards();
-        }
-
+// ... existing code ... -->
         function updateCategoryPills(activeBtn) {
             const pills = document.querySelectorAll('.cat-pill');
             pills.forEach((p, idx) => {
-                p.classList.remove('bg-[#5C3A21]', 'text-white');
+                p.classList.remove('bg-[#5C3A21]', 'text-white', 'hover:bg-[#4A2E1A]');
                 if (idx === 1) {
-                    p.classList.add('bg-emerald-100', 'text-emerald-950');
+                    p.classList.add('bg-emerald-100', 'text-emerald-950', 'hover:bg-emerald-200');
                 } else {
-                    p.classList.add('bg-amber-100', 'text-amber-900');
+                    p.classList.add('bg-amber-100', 'text-amber-900', 'hover:bg-amber-200');
                 }
             });
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-amber-100', 'text-amber-900', 'bg-emerald-100', 'text-emerald-950');
-                activeBtn.classList.add('bg-[#5C3A21]', 'text-white');
-            } else if (pills.length > 0) {
-                pills[0].classList.remove('bg-amber-100', 'text-amber-900', 'bg-emerald-100', 'text-emerald-950');
-                pills[0].classList.add('bg-[#5C3A21]', 'text-white');
+            const targetBtn = activeBtn || pills[0];
+            if (targetBtn) {
+                targetBtn.classList.remove(
+                    'bg-amber-100', 'text-amber-900', 'hover:bg-amber-200',
+                    'bg-emerald-100', 'text-emerald-950', 'hover:bg-emerald-200'
+                );
+                targetBtn.classList.add('bg-[#5C3A21]', 'text-white', 'hover:bg-[#4A2E1A]');
             }
         }
 
         function toggleStructFilter() {
-            onlyStructFilter = !onlyStructFilter;
-            const btn = document.getElementById('btn-struct-filter');
-            btn.classList.toggle('bg-[#5C3A21]', onlyStructFilter);
-            btn.classList.toggle('text-white', onlyStructFilter);
-            btn.classList.toggle('bg-amber-50', !onlyStructFilter);
-            btn.classList.toggle('text-amber-900', !onlyStructFilter);
-            renderCards();
-        }
-
-        function toggleUnmasteredFilter() {
-            onlyUnmasteredFilter = !onlyUnmasteredFilter;
-            const btn = document.getElementById('btn-unmastered-filter');
-            btn.classList.toggle('bg-[#5C3A21]', onlyUnmasteredFilter);
-            btn.classList.toggle('text-white', onlyUnmasteredFilter);
-            btn.classList.toggle('bg-amber-50', !onlyUnmasteredFilter);
-            btn.classList.toggle('text-amber-900', !onlyUnmasteredFilter);
-            renderCards();
-        }
-
-        function resetFilters() {
-            document.getElementById('search-input').value = '';
-            searchQuery = '';
-            currentCategory = 'all';
-            onlyStructFilter = false;
-            onlyUnmasteredFilter = false;
-            updateCategoryPills();
-            ['btn-struct-filter', 'btn-unmastered-filter'].forEach(id => {
-                const b = document.getElementById(id);
-                b.classList.remove('bg-[#5C3A21]', 'text-white');
-                b.classList.add('bg-amber-50', 'text-amber-900');
-            });
-            renderCards();
-            showToast('🔄 已重設所有篩選條件');
-        }
-
-        function toggleMastered(id) {
-            if (masteredHerbIds.has(id)) {
-                masteredHerbIds.delete(id);
-            } else {
-                masteredHerbIds.add(id);
-                showToast('✅ 已標記為精熟！');
-            }
-            saveMastery();
-            renderCards();
-        }
-
-        // ==================== 分類專屬 SVG 視覺圖徽（供無化學結構卡搭配展示） ====================
-        function getCategoryVisualCard(cat) {
-            const visuals = {
-                biosynthesis: {
-                    bg: 'bg-emerald-50 border-emerald-200',
-                    tag: '生合成路徑圖示',
-                    desc: 'Acetyl-CoA → Malonyl-CoA 聚酮縮合與生合成調控',
-                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="4" y="18" width="46" height="24" rx="6" fill="#059669"/><text x="27" y="34" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Acetyl</text>
-                        <path d="M52 30 L68 30" stroke="#059669" stroke-width="2" stroke-linecap="round"/><polygon points="68,26 75,30 68,34" fill="#059669"/>
-                        <rect x="77" y="18" width="48" height="24" rx="6" fill="#10B981"/><text x="101" y="34" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Malonyl</text>
-                        <path d="M127 30 L141 30" stroke="#059669" stroke-width="2" stroke-linecap="round"/><polygon points="141,26 148,30 141,34" fill="#059669"/>
-                        <polygon points="163,14 176,22 176,38 163,46 150,38 150,22" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
-                        <text x="90" y="68" text-anchor="middle" fill="#065F46" font-size="10" font-weight="bold">Polyketide / 脂肪酸鏈延伸</text>
-                    </svg>`
-                },
-                polysaccharide: {
-                    bg: 'bg-amber-50 border-amber-200',
-                    tag: '多醣單糖鍵結示意圖',
-                    desc: '單糖單元 (Hexose / Uronic acid) 糖苷鍵聚合鏈',
-                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <polygon points="34,18 52,28 52,48 34,58 16,48 16,28" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                        <text x="34" y="42" text-anchor="middle" fill="#92400E" font-size="10" font-weight="bold">Gly</text>
-                        <path d="M52 38 Q66 28 76 38" fill="none" stroke="#B45309" stroke-width="2"/>
-                        <text x="64" y="27" text-anchor="middle" fill="#B45309" font-size="9" font-weight="bold">O</text>
-                        <polygon points="94,18 112,28 112,48 94,58 76,48 76,28" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
-                        <text x="94" y="42" text-anchor="middle" fill="#92400E" font-size="10" font-weight="bold">Gly</text>
-                        <path d="M112 38 Q126 28 136 38" fill="none" stroke="#B45309" stroke-width="2"/>
-                        <text x="124" y="27" text-anchor="middle" fill="#B45309" font-size="9" font-weight="bold">O</text>
-                        <polygon points="154,18 172,28 172,48 154,58 136,48 136,28" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-                        <text x="154" y="42" text-anchor="middle" fill="#92400E" font-size="10" font-weight="bold">Gly</text>
-                        <text x="90" y="75" text-anchor="middle" fill="#78350F" font-size="10" font-weight="bold">親水膠體 / 樹膠多醣鏈</text>
-                    </svg>`
-                },
-                lipid_oil: {
-                    bg: 'bg-yellow-50 border-yellow-300',
-                    tag: '三酸甘油酯結構示意',
-                    desc: '甘油骨架 + 三條長鏈脂肪酸 (TAG / 固定油與蠟)',
-                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="14" y="14" width="24" height="54" rx="6" fill="#F59E0B"/>
-                        <text x="26" y="45" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Gly</text>
-                        <path d="M38 22 L54 22 L64 16 L76 26 L88 16 L100 26 L112 16 L124 26 L138 18 L154 24" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
-                        <path d="M38 41 L54 41 L64 35 L76 45 L88 35 L100 45 L112 35 L124 45 L138 37 L154 43" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
-                        <path d="M38 60 L54 60 L64 54 L76 64 L88 54 L100 64 L112 54 L124 64 L138 56 L154 62" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
-                        <text x="96" y="79" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="bold">Triglyceride (TAG) 長鏈脂肪酸</text>
-                    </svg>`
-                },
-                alkaloid: {
-                    bg: 'bg-purple-50 border-purple-200',
-                    tag: '含氮生物鹼通論圖示',
-                    desc: '鹼性含氮雜環 · 通用沉澱試劑反應特徵',
-                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <polygon points="56,16 78,29 78,55 56,68 34,55 34,29" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2.2"/>
-                        <circle cx="78" cy="29" r="10" fill="#7E22CE"/><text x="78" y="33" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">N</text>
-                        <path d="M92 42 L114 42" stroke="#7E22CE" stroke-width="2"/><polygon points="114,38 121,42 114,46" fill="#7E22CE"/>
-                        <rect x="124" y="22" width="48" height="40" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
-                        <text x="148" y="39" text-anchor="middle" fill="#9A3412" font-size="9.5" font-weight="bold">橘紅沉澱</text>
-                        <text x="148" y="53" text-anchor="middle" fill="#C2410C" font-size="8.5">Dragendorff</text>
-                    </svg>`
-                },
-                tcm_herbs: {
-                    bg: 'bg-orange-50 border-orange-200',
-                    tag: '本草炮製與藥典規範',
-                    desc: '基原鑒別 · 傳統炮製減毒增效 · 《臺灣中藥典》指標',
-                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24 44 C24 62, 76 62, 76 44 Z" fill="#B45309"/>
-                        <rect x="20" y="39" width="60" height="6" rx="3" fill="#78350F"/>
-                        <path d="M62 39 L74 18" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M118 58 C118 34, 144 20, 158 20 C158 38, 144 58, 118 58 Z" fill="#10B981" stroke="#047857" stroke-width="1.8"/>
-                        <path d="M118 58 L148 28" stroke="#065F46" stroke-width="1.5"/>
-                        <text x="90" y="77" text-anchor="middle" fill="#7C2D12" font-size="9.5" font-weight="bold">中藥基原 · 炮製 · 指標限量</text>
-                    </svg>`
-                },
-                biotech: {
-                    bg: 'bg-sky-50 border-sky-200',
-                    tag: '基因工程與單株抗體',
-                    desc: '重組蛋白 · 限制酶迴文序列辨識 · Y型單株抗體',
-                    svg: `<svg viewBox="0 0 180 86" class="w-40 h-20 shrink-0" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 26 Q35 12 50 26 T80 26" fill="none" stroke="#0284C7" stroke-width="2.5"/>
-                        <path d="M20 42 Q35 56 50 42 T80 42" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
-                        <path d="M132 58 L132 38 L116 20 M132 38 L148 20" fill="none" stroke="#0369A1" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M124 34 L112 22 M140 34 L152 22" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
-                        <text x="90" y="76" text-anchor="middle" fill="#075985" font-size="9.5" font-weight="bold">DNA 重組 · mAb 抗體結構</text>
-                    </svg>`
-                }
-            };
-            return visuals[cat] || visuals.tcm_herbs;
-        }
-
-        // ==================== 渲染重點卡片 ====================
-        function renderCards() {
-            const container = document.getElementById('cards-container');
-            const diagramBox = document.getElementById('biosynthesis-diagram-box');
-            if (diagramBox) {
-                if ((currentCategory === 'all' || currentCategory === 'biosynthesis') && !onlyStructFilter) {
-                    diagramBox.classList.remove('hidden');
-                } else {
-                    diagramBox.classList.add('hidden');
-                }
-            }
-
-            const filtered = HERB_DATA.filter(item => {
-                if (onlyStructFilter && !item.structKey) return false;
-                if (onlyUnmasteredFilter && masteredHerbIds.has(item.id)) return false;
-                const matchCat = currentCategory === 'all' || item.cat === currentCategory;
-                const matchText = !searchQuery || [
-                    item.name, item.origin, item.family, item.part,
-                    item.constituents, item.use, item.notes, item.catLabel
-                ].some(field => (field || '').toLowerCase().includes(searchQuery));
-                return matchCat && matchText;
-            });
-
-            document.getElementById('result-count').textContent = `共顯示 ${filtered.length} / ${HERB_DATA.length} 筆重點`;
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-amber-200 bear-shadow">
-                        <div class="text-4xl mb-2">🐻❓</div>
-                        <p class="font-bold text-amber-950">找不到符合條件的生藥重點</p>
-                        <p class="text-xs text-amber-700 mt-1">請試著更換關鍵字或點擊「重設」按鈕</p>
-                    </div>`;
-                return;
-            }
-
-            const inlineCanvases = [];
-
-            container.innerHTML = filtered.map(item => {
-                const isMastered = masteredHerbIds.has(item.id);
-                const structData = item.structKey ? STRUCTURE_DB[item.structKey] : null;
-                const structBtn = structData
-                    ? `<button onclick="openStructModal('${item.structKey}')" class="px-3 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs sm:text-sm font-bold transition" title="放大檢視化學結構">🔍 放大結構</button>`
-                    : '';
-                const formattedConstituents = (item.constituents || '').replace(/\n/g, '<br>');
-
-                let visualBlock = '';
+// ... existing code ... -->
                 if (structData) {
                     const canvasId = `card-canvas-${item.id}`;
                     inlineCanvases.push({ canvasId, smiles: structData.smiles });
                     visualBlock = `
                     <div onclick="openStructModal('${item.structKey}')" class="cursor-pointer group rounded-xl bg-gradient-to-r from-indigo-50/70 via-white to-amber-50/60 border border-indigo-200/80 hover:border-indigo-400 p-3 flex flex-col sm:flex-row items-center gap-3 transition" title="點擊放大檢視結構與 SAR">
-                        <div class="bg-white rounded-lg border border-indigo-100 p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
+                        <div class="bg-white rounded-lg border border-indigo-100 p-1.5 flex items-center justify-center shrink-0 shadow-sm">
                             <canvas id="${canvasId}" width="210" height="115" class="max-w-full h-auto"></canvas>
                         </div>
                         <div class="min-w-0 flex-1 text-center sm:text-left space-y-1">
@@ -2193,12 +1953,71 @@
 
             // 批次繪製卡片內的迷你 2D 化學結構圖
             if (typeof SmilesDrawer !== 'undefined' && inlineCanvases.length > 0) {
-                const miniDrawer = new SmilesDrawer.Drawer({ width: 210, height: 115, padding: 10 });
-                inlineCanvases.forEach(({ canvasId, smiles }) => {
-                    SmilesDrawer.parse(smiles, function(tree) {
-                        miniDrawer.draw(tree, canvasId, 'light', false);
-                    }, function() {});
-                });
+                try {
+                    const miniDrawer = new SmilesDrawer.Drawer({ width: 210, height: 115, padding: 10 });
+                    inlineCanvases.forEach(({ canvasId, smiles }) => {
+                        SmilesDrawer.parse(smiles, function(tree) {
+                            try {
+                                miniDrawer.draw(tree, canvasId, 'light', false);
+                            } catch (drawErr) {
+                                console.warn('繪製縮圖失敗:', canvasId, drawErr);
+                            }
+                        }, function(parseErr) {
+                            console.warn('解析 SMILES 失敗:', canvasId, parseErr);
+                        });
+                    });
+                } catch (err) {
+                    console.warn('SmilesDrawer 初始化失敗:', err);
+                }
+            }
+        }
+
+        // ==================== 化學結構放大視窗 ====================
+        function openStructModal(key) {
+            const data = STRUCTURE_DB[key];
+            if (!data) {
+                showToast('⚠️ 找不到對應的化學結構資料');
+                return;
+            }
+
+            currentSmilesString = data.smiles;
+            document.getElementById('modal-struct-title').textContent = data.title;
+            document.getElementById('modal-struct-sar').textContent = data.sar;
+            document.getElementById('modal-smiles-code').textContent = data.smiles;
+
+            const modal = document.getElementById('struct-modal');
+            const canvas = document.getElementById('smiles-canvas');
+            const fallback = document.getElementById('smiles-fallback');
+
+            modal.classList.remove('hidden');
+
+            // 清除舊畫布內容
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+
+            if (typeof SmilesDrawer !== 'undefined') {
+                canvas.classList.remove('hidden');
+                fallback.classList.add('hidden');
+                try {
+                    const modalDrawer = new SmilesDrawer.Drawer({ width: 420, height: 260, padding: 16 });
+                    SmilesDrawer.parse(data.smiles, function(tree) {
+                        modalDrawer.draw(tree, 'smiles-canvas', 'light', false);
+                    }, function() {
+                        canvas.classList.add('hidden');
+                        fallback.textContent = '無法解析此 SMILES 結構字串。';
+                        fallback.classList.remove('hidden');
+                    });
+                } catch (err) {
+                    canvas.classList.add('hidden');
+                    fallback.textContent = '繪製 2D 化學結構時發生錯誤。';
+                    fallback.classList.remove('hidden');
+                }
+            } else {
+                canvas.classList.add('hidden');
+                fallback.textContent = '無法載入 2D 結構繪圖引擎，請確認網路連線。';
+                fallback.classList.remove('hidden');
             }
         }
 
@@ -2210,6 +2029,9 @@
             if (!currentSmilesString) return;
             const textarea = document.createElement('textarea');
             textarea.value = currentSmilesString;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.pointerEvents = 'none';
             document.body.appendChild(textarea);
             textarea.select();
             try {
@@ -2222,22 +2044,19 @@
         }
 
         // ==================== Toast 提示工具 ====================
-        let toastTimer = null;
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.add('hidden');
-            }, 2200);
-        }
-
+// ... existing code ... -->
         // ==================== 初始化 ====================
         window.onload = function() {
             loadMastery();
             renderCards();
         };
+
+        // 支援按 Esc 鍵快速關閉結構視窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeStructModal();
+            }
+        });
     </script>
 </body>
 </html>
